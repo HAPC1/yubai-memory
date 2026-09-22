@@ -1,0 +1,9 @@
+{
+  "last_report_path": "/home/ubuntu/.hermes/profiles/yubai/logs/curator/20260918-163252",
+  "last_run_at": "2026-09-18T16:32:52.542014+00:00",
+  "last_run_duration_seconds": 16.636487,
+  "last_run_summary": "auto: no changes; llm: skipped (consolidation off)",
+  "last_run_summary_shown_at": null,
+  "paused": false,
+  "run_count": 5
+}

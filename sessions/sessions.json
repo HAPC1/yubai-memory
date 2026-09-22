@@ -1,0 +1,41 @@
+{
+  "_README": "LEGACY MIRROR of the gateway routing index (the primary copy lives in the gateway_routing table in ~/.hermes/state.db). Maps messaging session keys (agent:main:<platform>:...) to active session IDs. This is NOT the session list. ALL sessions (CLI, TUI, and gateway) live in ~/.hermes/state.db and are shown by `hermes sessions list` and `/sessions`. Disable this file with `gateway.write_sessions_json: false` in config.yaml.",
+  "agent:main:weixin:dm:o9cq801NCqoXvraLH7GX0Bl9YcnI@im.wechat": {
+    "session_key": "agent:main:weixin:dm:o9cq801NCqoXvraLH7GX0Bl9YcnI@im.wechat",
+    "session_id": "20260821_094612_874fc77c",
+    "created_at": "2026-08-21T09:46:12.323503",
+    "updated_at": "2026-08-22T13:09:24.553322",
+    "display_name": null,
+    "platform": "weixin",
+    "chat_type": "dm",
+    "metadata": {},
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "total_tokens": 0,
+    "last_prompt_tokens": 124744,
+    "estimated_cost_usd": 0.0,
+    "cost_status": "unknown",
+    "expiry_finalized": false,
+    "suspended": false,
+    "resume_pending": false,
+    "resume_reason": null,
+    "last_resume_marked_at": null,
+    "is_fresh_reset": false,
+    "was_auto_reset": false,
+    "auto_reset_reason": null,
+    "reset_had_activity": true,
+    "prev_session_id": "20260820_143618_a3c1c305",
+    "origin": {
+      "platform": "weixin",
+      "chat_id": "o9cq801NCqoXvraLH7GX0Bl9YcnI@im.wechat",
+      "chat_name": null,
+      "chat_type": "dm",
+      "user_id": "o9cq801NCqoXvraLH7GX0Bl9YcnI@im.wechat",
+      "user_name": "o9cq801NCqoXvraLH7GX0Bl9YcnI@im.wechat",
+      "thread_id": null,
+      "chat_topic": null
+    }
+  }
+}
