@@ -1,7 +1,7 @@
 {
   "drive": {
     "attachment": 0.31694799631757287,
-    "curiosity": 0.3168244870386614,
+    "curiosity": 0.07299636181370758,
     "reflection": 0.2892609886015882,
     "duty": 0.2952190708215902,
     "social": 0.2962736500197339,
@@ -123,10 +123,48 @@
       "activation_count": 0,
       "last_accessed_at": 0.0,
       "id": "6167e9593391"
+    },
+    {
+      "text": "刚才和余白聊了欲望系统",
+      "drive": "attachment",
+      "kind": "flit",
+      "strength": 0.45,
+      "born_at": 1790150700.0197022,
+      "fed_count": 0,
+      "anchor": null,
+      "bucket_type": "dynamic",
+      "world": "default",
+      "chord_tag": null,
+      "valence": 0.5,
+      "arousal": 0.3,
+      "importance": 5.0,
+      "pinned": false,
+      "activation_count": 0,
+      "last_accessed_at": 0.0,
+      "id": "1b72e85ab2f0"
+    },
+    {
+      "text": "smoke_test_verify",
+      "drive": "curiosity",
+      "kind": "flit",
+      "strength": 0.3,
+      "born_at": 1790150872.3764303,
+      "fed_count": 0,
+      "anchor": null,
+      "bucket_type": "dynamic",
+      "world": "default",
+      "chord_tag": null,
+      "valence": 0.5,
+      "arousal": 0.3,
+      "importance": 5.0,
+      "pinned": false,
+      "activation_count": 0,
+      "last_accessed_at": 0.0,
+      "id": "f9ae17653bc8"
     }
   ],
   "last_tick": 1787241921.416516,
   "last_intent": null,
-  "last_action": null,
-  "last_action_at": null
+  "last_action": "web_search",
+  "last_action_at": 1790150872.3828244
 }
