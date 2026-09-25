@@ -1,6 +1,6 @@
 {
   "airtable": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:13.621513+00:00",
     "created_at": "2026-06-26T05:41:41.595350+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -8,7 +8,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -28,7 +28,7 @@
     "view_count": 1
   },
   "apple-notes": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:13.928216+00:00",
     "created_at": "2026-06-26T05:41:41.609015+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -36,12 +36,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "apple-reminders": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:14.194845+00:00",
     "created_at": "2026-06-26T05:41:41.621653+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -49,12 +49,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "architecture-diagram": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:14.484487+00:00",
     "created_at": "2026-06-26T05:41:41.632790+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -62,12 +62,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "arxiv": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:14.830023+00:00",
     "created_at": "2026-06-26T05:41:41.642497+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -75,7 +75,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -93,7 +93,7 @@
     "view_count": 0
   },
   "ascii-video": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:15.149865+00:00",
     "created_at": "2026-06-26T05:41:41.669036+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -101,7 +101,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -119,7 +119,7 @@
     "view_count": 0
   },
   "baoyu-infographic": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:15.478336+00:00",
     "created_at": "2026-06-26T05:41:41.690373+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -127,7 +127,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -183,12 +183,12 @@
     "last_viewed_at": null,
     "patch_count": 2,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 0,
     "view_count": 0
   },
   "claude-code": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:15.833997+00:00",
     "created_at": "2026-06-26T05:41:41.714503+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -196,12 +196,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "claude-design": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:16.131743+00:00",
     "created_at": "2026-06-26T05:41:41.723858+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -209,7 +209,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -227,7 +227,7 @@
     "view_count": 0
   },
   "codebase-inspection": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:16.458315+00:00",
     "created_at": "2026-06-26T05:41:41.737259+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -235,12 +235,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "codex": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:16.787161+00:00",
     "created_at": "2026-06-26T05:41:41.748333+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -248,7 +248,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -326,7 +326,7 @@
     "view_count": 0
   },
   "computer-use": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:17.067285+00:00",
     "created_at": "2026-06-26T05:41:41.771139+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -334,7 +334,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -347,12 +347,12 @@
     "last_viewed_at": "2026-08-21T08:47:10.608630+00:00",
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 1,
     "view_count": 1
   },
   "design-md": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:17.381394+00:00",
     "created_at": "2026-06-26T05:41:41.782347+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -360,7 +360,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -388,12 +388,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 0,
     "view_count": 0
   },
   "dogfood": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:17.753923+00:00",
     "created_at": "2026-06-26T05:41:41.794300+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -401,7 +401,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -460,7 +460,7 @@
     "view_count": 0
   },
   "findmy": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:18.066304+00:00",
     "created_at": "2026-06-26T05:41:41.831121+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -468,12 +468,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "gif-search": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:18.381315+00:00",
     "created_at": "2026-06-26T05:41:41.842618+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -481,7 +481,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -566,7 +566,7 @@
     "view_count": 1
   },
   "google-workspace": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:18.725322+00:00",
     "created_at": "2026-06-26T05:41:41.912219+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -574,7 +574,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -587,7 +587,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 0,
     "view_count": 0
   },
@@ -620,7 +620,7 @@
     "view_count": 20
   },
   "hermes-agent-skill-authoring": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:19.119377+00:00",
     "created_at": "2026-06-26T05:41:41.949551+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -628,7 +628,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -641,7 +641,7 @@
     "last_viewed_at": "2026-08-21T04:17:08.867526+00:00",
     "patch_count": 2,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 2,
     "view_count": 2
   },
@@ -654,7 +654,7 @@
     "last_viewed_at": "2026-08-21T05:05:50.482213+00:00",
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 1,
     "view_count": 1
   },
@@ -682,7 +682,7 @@
     "last_viewed_at": "2026-08-22T17:02:03.322625+00:00",
     "patch_count": 1,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 1,
     "view_count": 1
   },
@@ -695,7 +695,7 @@
     "last_viewed_at": "2026-08-22T04:19:53.979387+00:00",
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 1,
     "view_count": 1
   },
@@ -728,7 +728,7 @@
     "view_count": 12
   },
   "himalaya": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:19.587269+00:00",
     "created_at": "2026-06-26T05:41:41.960626+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -736,7 +736,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -769,7 +769,7 @@
     "view_count": 5
   },
   "imessage": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:19.889143+00:00",
     "created_at": "2026-06-26T05:41:41.999114+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -777,7 +777,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -790,7 +790,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 0,
     "view_count": 0
   },
@@ -849,7 +849,7 @@
     "view_count": 0
   },
   "llm-wiki": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:20.265984+00:00",
     "created_at": "2026-06-26T05:41:42.035991+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -857,12 +857,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "manim-video": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:20.595603+00:00",
     "created_at": "2026-06-26T05:41:42.047291+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -870,12 +870,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "maps": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:20.938625+00:00",
     "created_at": "2026-06-26T05:41:42.060385+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -883,7 +883,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -911,7 +911,7 @@
     "last_viewed_at": null,
     "patch_count": 2,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 0,
     "view_count": 0
   },
@@ -929,7 +929,7 @@
     "view_count": 0
   },
   "node-inspect-debugger": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:21.336352+00:00",
     "created_at": "2026-06-26T05:41:42.084697+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -937,12 +937,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "notion": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:21.701944+00:00",
     "created_at": "2026-06-26T05:41:42.096879+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -950,7 +950,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -963,7 +963,7 @@
     "last_viewed_at": "2026-08-21T08:34:38.096701+00:00",
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 3,
     "view_count": 3
   },
@@ -976,7 +976,7 @@
     "last_viewed_at": "2026-08-21T08:34:37.094591+00:00",
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 1,
     "view_count": 1
   },
@@ -989,7 +989,7 @@
     "last_viewed_at": "2026-08-21T08:47:11.614919+00:00",
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 1,
     "view_count": 1
   },
@@ -1007,7 +1007,7 @@
     "view_count": 0
   },
   "opencode": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:22.072189+00:00",
     "created_at": "2026-06-26T05:41:42.132224+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1015,7 +1015,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -1033,7 +1033,7 @@
     "view_count": 0
   },
   "p5js": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:22.366232+00:00",
     "created_at": "2026-06-26T05:41:42.157309+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1041,7 +1041,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -1054,7 +1054,7 @@
     "last_viewed_at": null,
     "patch_count": 1,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 0,
     "view_count": 0
   },
@@ -1067,7 +1067,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 0,
     "view_count": 0
   },
@@ -1098,7 +1098,7 @@
     "view_count": 0
   },
   "popular-web-designs": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:22.754937+00:00",
     "created_at": "2026-06-26T05:41:42.195204+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1106,12 +1106,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "powerpoint": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:23.173510+00:00",
     "created_at": "2026-06-26T05:41:42.209202+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1119,7 +1119,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -1167,7 +1167,7 @@
     "view_count": 0
   },
   "python-debugpy": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:23.587307+00:00",
     "created_at": "2026-06-26T05:41:42.232194+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1175,7 +1175,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -1193,7 +1193,7 @@
     "view_count": 0
   },
   "requesting-code-review": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:23.990428+00:00",
     "created_at": "2026-06-26T05:41:42.245192+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1201,7 +1201,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -1260,7 +1260,7 @@
     "view_count": 0
   },
   "simplify-code": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:24.392803+00:00",
     "created_at": "2026-06-26T05:41:42.296553+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1268,7 +1268,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -1301,7 +1301,7 @@
     "view_count": 1
   },
   "songsee": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:24.750442+00:00",
     "created_at": "2026-06-26T05:41:42.322937+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1309,12 +1309,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "songwriting-and-ai-music": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:25.060831+00:00",
     "created_at": "2026-06-26T05:41:42.333212+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1322,7 +1322,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -1357,7 +1357,7 @@
     "view_count": 2
   },
   "spike": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:25.420014+00:00",
     "created_at": "2026-06-26T05:41:42.348628+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1365,7 +1365,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -1385,7 +1385,7 @@
     "view_count": 21
   },
   "systematic-debugging": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:25.810335+00:00",
     "created_at": "2026-06-26T05:41:42.361006+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1393,12 +1393,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "teams-meeting-pipeline": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:26.174296+00:00",
     "created_at": "2026-06-26T05:41:42.374204+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1406,12 +1406,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "test-driven-development": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:26.554113+00:00",
     "created_at": "2026-06-26T05:41:42.384720+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1419,7 +1419,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
@@ -1432,7 +1432,7 @@
     "last_viewed_at": "2026-08-26T09:02:33.436101+00:00",
     "patch_count": 22,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 20,
     "view_count": 20
   },
@@ -1544,12 +1544,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "active",
+    "state": "stale",
     "use_count": 0,
     "view_count": 0
   },
   "xurl": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:26.959380+00:00",
     "created_at": "2026-06-26T05:41:42.420677+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1557,12 +1557,12 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
   "youtube-content": {
-    "archived_at": null,
+    "archived_at": "2026-09-25T16:35:27.309278+00:00",
     "created_at": "2026-06-26T05:41:42.434149+00:00",
     "created_by": null,
     "last_patched_at": null,
@@ -1570,7 +1570,7 @@
     "last_viewed_at": null,
     "patch_count": 0,
     "pinned": false,
-    "state": "stale",
+    "state": "archived",
     "use_count": 0,
     "view_count": 0
   },
