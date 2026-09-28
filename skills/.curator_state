@@ -1,9 +1,9 @@
 {
-  "last_report_path": "/home/ubuntu/.hermes/profiles/yubai/logs/curator/20260925-163512",
-  "last_run_at": "2026-09-25T16:35:12.384402+00:00",
-  "last_run_duration_seconds": 15.451508,
-  "last_run_summary": "auto: 17 marked stale, 40 archived; llm: skipped (consolidation off)",
+  "last_report_path": null,
+  "last_run_at": "2026-09-28T07:21:42.421668+00:00",
+  "last_run_duration_seconds": null,
+  "last_run_summary": "deferred first run — curator seeded, will run after one interval; use `hermes curator run --dry-run` to preview now",
   "last_run_summary_shown_at": null,
   "paused": false,
-  "run_count": 6
+  "run_count": 0
 }
