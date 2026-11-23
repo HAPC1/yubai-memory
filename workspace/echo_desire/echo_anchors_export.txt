@@ -1,4 +1,0 @@
-# Echo 情绪锚 · 导出
-## 念头: 读完了那份和弦情绪锚方案 [curiosity]
-> 读完一份跨模型方案 窗外天快黑了
-> Fmaj9 → C/E → Am add9 → G6sus4 ·60bpm ·mp
