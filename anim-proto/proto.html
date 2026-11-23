@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>动效原型 · 镜头切换 + scrub 转场</title>
+<style>
+:root{ --bg:#0d0c0f; --ink:#e8e4db; --dim:#8a857c; --accent:#c7481f; --line:rgba(232,228,219,.12); }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,8vw,120px);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.stage h2{font-size:clamp(28px,5vw,56px);font-weight:600;margin-bottom:14px}
+.stage p{color:var(--dim);max-width:560px;line-height:1.8}
+.tag{position:absolute;top:24px;right:32px;font-size:12px;letter-spacing:.2em;color:var(--dim)}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0%}
+/* 幕1: 术语淡入上移 */
+#s1 .fx{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+#s1.on .fx{opacity:1;transform:none}
+#s1 .fx:nth-child(3){transition-delay:.15s}
+/* 幕2: 横向推移 */
+#s2 .slide{display:flex;gap:20px}
+#s2 .card{flex:0 0 200px;height:260px;background:#161518;border:1px solid var(--line);border-radius:10px;will-change:transform}
+/* 幕3: scrub 通道 */
+#s3{min-height:250vh}
+#s3 .pinbox{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+#s3 .stamp{font-size:clamp(60px,16vw,220px);font-weight:900;color:var(--accent);letter-spacing:.05em;opacity:.92}
+#s3 .rail{position:absolute;bottom:16vh;left:0;right:0;text-align:center;color:var(--dim);font-size:14px;letter-spacing:.4em}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<section class="stage" id="s1">
+  <span class="tag">SCENE 1 · 特写 / 淡入上移</span>
+  <h2 class="fx">第一幕 · 我是谁</h2>
+  <p class="fx">术语淡入 + 上移， IntersectionObserver 触发，进入视口即播。这是"人物特写"的默认拍法。</p>
+</section>
+<section class="stage" id="s2">
+  <span class="tag">SCENE 2 · 推移 / 横移</span>
+  <h2>第二幕 · 能力群像</h2>
+  <p style="margin-bottom:28px">卡片随滚动横向位移（纯 JS 滚动驱动，非 GSAP 预览）。</p>
+  <div class="slide"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>
+</section>
+<section class="stage" id="s3">
+  <span class="tag">SCENE 3 · 章节转场 / scrub</span>
+  <div class="pinbox">
+    <div class="stamp">转场</div>
+    <div class="rail">↓ 继续滚动，滚动即播放（scrub 手感的 DOM 模拟）</div>
+  </div>
+</section>
+<script>
+// 1) 进度条 + 淡入
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{bar.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.35});
+document.querySelectorAll('.stage').forEach(s=>io.observe(s));
+// 2) 横移
+const slide=document.querySelector('#s2 .slide');
+addEventListener('scroll',()=>{
+  const r=document.querySelector('#s2').getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,-r.top/(r.height)));
+  slide.style.transform=`translateX(${-p*420}px)`;
+},{passive:true});
+// 3) scrub: stamp 缩放 + 透明度随幕内滚动
+const stamp=document.querySelector('#s3 .stamp');
+addEventListener('scroll',()=>{
+  const r=document.querySelector('#s3').getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  const q=1-Math.abs(p-.5)*2; // 中段最强
+  stamp.style.transform=`scale(${.6+q*.5}) rotate(${(p-.5)*8}deg)`;
+  stamp.style.opacity=.25+q*.7;
+},{passive:true});
+</script>
+</body>
+</html>
