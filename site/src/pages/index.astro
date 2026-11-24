@@ -1,0 +1,83 @@
+---
+
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="generator" content={Astro.generator} />
+  <title>七幕 · 骨架</title>
+</head>
+<body>
+  <main id="app">
+    <section class="act" id="act-0" data-act="0">
+      <div class="ph" data-slot="hero">[占位] 开场 · 个人信息</div>
+    </section>
+    <section class="act" id="act-1" data-act="1">
+      <div class="ph" data-slot="art">[占位] 教育</div>
+    </section>
+    <section class="act" id="act-2" data-act="2">
+      <div class="ph" data-slot="art">[占位] 技能</div>
+    </section>
+    <section class="act" id="act-3" data-act="3">
+      <div class="ph" data-slot="art">[占位] 实习</div>
+    </section>
+    <section class="act" id="act-4" data-act="4">
+      <div class="ph" data-slot="art">[占位] 项目 · 瀑布流</div>
+    </section>
+    <section class="act" id="act-5" data-act="5">
+      <div class="ph" data-slot="art">[占位] 学校经历</div>
+    </section>
+    <section class="act" id="act-6" data-act="6">
+      <div class="ph" data-slot="art">[占位] 个人评价 · 结尾</div>
+    </section>
+  </main>
+
+  <div id="act-indicator" aria-hidden="true">
+    <span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <script>
+import "../scripts/timeline.js";
+</script>
+</body>
+</html>
+
+<style is:global>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: auto; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+    background: #111; color: #eee;
+  }
+  main { width: 100%; }
+  .act {
+    height: 100vh;           /* 骨架阶段：一幕一屏，节奏感先靠高度 */
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .ph {
+    width: 60vw; height: 50vh;
+    background: #2a2a2a;
+    border: 1px dashed #555;
+    display: flex; align-items: center; justify-content: center;
+    color: #888; font-size: 18px; letter-spacing: 2px;
+    transition: background .3s;
+  }
+  .act.is-active .ph { background: #333; border-color: #777; color: #bbb; }
+  .act:nth-child(even) .ph { background: #222; }
+
+  #act-indicator {
+    position: fixed; right: 18px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  #act-indicator span {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #444; transition: all .25s;
+  }
+  #act-indicator span.on { background: #fff; transform: scale(1.3); }
+
+  /* 占位灰块入场动画的钩子：资产阶段替换成真图/视频 */
+  .act .ph { opacity: 0; transform: translateY(40px); }
+  .act.is-active .ph { opacity: 1; transform: translateY(0); transition: all .6s ease-out; }
+</style>
