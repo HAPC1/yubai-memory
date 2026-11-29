@@ -1,0 +1,324 @@
+---
+import { hero, stickers } from '../data/hero';
+import StickerBadge from './StickerBadge.astro';
+
+const backStickers = stickers.filter((s) => s.layer === 'back');
+const midStickers = stickers.filter((s) => s.layer === 'mid');
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+  <!-- 拖拽安全边界容器（避开顶部 68px 无框顶栏，允许贴纸自由拖入大字与人物/桌面背后） -->
+  <div class="drag-bounds" data-drag-bounds aria-hidden="true"></div>
+
+  <!-- L0 · z-10 纯净房间背景 -->
+  <div class="layer layer-bg" data-layer="bg" aria-hidden="true">
+    <img class="bg-backdrop" src={hero.bg.src} alt="" width={hero.bg.width} height={hero.bg.height} />
+    <div class="scene">
+      <img
+        class="scene-img scene-img--bg"
+        src={hero.bg.src}
+        alt=""
+        width={hero.bg.width}
+        height={hero.bg.height}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="top-veil"></div>
+  </div>
+
+  <!-- L1-a · z-15 后层氛围/涂鸦贴纸（位于房间后景之上、超大主标题之下） -->
+  <div class="layer layer-stickers-back" data-layer="stickers-back">
+    <div class="scene scene--stickers">
+      {backStickers.map((s) => <StickerBadge sticker={s} />)}
+    </div>
+  </div>
+
+  <!-- L2 · z-20 满幅压头巨字（夹在后层贴纸与中层贴纸/前景人物之间，鼠标完全穿透） -->
+  <div class="layer layer-title" data-layer="title">
+    <div class="title-scroll" data-title-scroll>
+      <h1 class="hero-title" id="hero-title" data-intro="title">
+        <span class="t-time">{hero.titleTime}</span>
+        <span class="t-gap"> </span>
+        <span class="t-word">{hero.titleWord}</span>
+      </h1>
+    </div>
+  </div>
+
+  <!-- L1-b · z-25 中层核心状态贴纸（压在主标题之上，钻入前景人物与书桌之后） -->
+  <div class="layer layer-stickers-mid" data-layer="stickers-mid">
+    <div class="scene scene--stickers">
+      {midStickers.map((s) => <StickerBadge sticker={s} />)}
+    </div>
+  </div>
+
+  <!-- L3 · z-30 透明前景主角 & 书桌遮挡层（强制 pointer-events: none 穿透拖拽） -->
+  <div class="layer layer-fg" data-layer="fg" aria-hidden="true">
+    <div class="scene">
+      <img
+        class="scene-img"
+        src={hero.fg.src}
+        alt=""
+        width={hero.fg.width}
+        height={hero.fg.height}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+
+  <p class="sr-only">{hero.srSummary}</p>
+
+  <!-- L4 · z-40 独立彩蛋气泡浮层（确保文字永远浮于前景与大字之上、清晰可读） -->
+  <p class="egg-popover" id="sticker-egg-popover" role="status" aria-live="polite" hidden data-egg-popover></p>
+
+  <!-- L4 · z-40 左下主 CTA -->
+  <a class="cta" href="#next" data-cta data-intro="cta">
+    <span>{hero.cta}</span>
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M10 3.5v12M4.5 10.5 10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 560px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #4b5563;
+    container-type: size;
+    container-name: hero;
+
+    /* 16:9 场景几何（cover + 视差 overscan + 人物居中） */
+    --sw: max(calc(100cqw + 16px), calc((100cqh + 16px) * 16 / 9));
+    --sh: calc(var(--sw) * 9 / 16);
+    --d: calc(100cqh - var(--sh));
+    --st: max(var(--d), calc(var(--d) * 0.4));
+    --sl: clamp(calc(100cqw - var(--sw) + 6px), calc(50cqw - var(--sw) * 0.495), -6px);
+    /* 人物头顶在场景中的纵向位置（实测新抱枕姿态头顶发丝位于 35.94%，精确压住巨字下缘 ~22%-26%） */
+    --head: calc(var(--st) + var(--sh) * 0.365);
+
+    /* 满幅海报级巨字：HAPC Vinyl 实测总进位 6.009em -> 14.6cqw 撑满 ~94% 视口宽度，左右保留克制呼吸边距 */
+    --fs: clamp(4.25rem, min(14.6cqw, 28cqh), 15.5rem);
+  }
+
+  .drag-bounds {
+    position: absolute;
+    inset: calc(var(--safe-top) + 56px) 16px 16px;
+    pointer-events: none;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .layer-bg {
+    z-index: var(--z-bg);
+  }
+
+  .layer-stickers-back {
+    z-index: var(--z-stickers-back);
+  }
+
+  .layer-title {
+    z-index: var(--z-title);
+  }
+
+  .layer-stickers-mid {
+    z-index: var(--z-stickers-mid);
+  }
+
+  .layer-fg {
+    z-index: var(--z-fg);
+  }
+
+  .scene {
+    position: absolute;
+    left: var(--sl);
+    top: var(--st);
+    width: var(--sw);
+    height: var(--sh);
+  }
+
+  .scene-img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .bg-backdrop {
+    display: none;
+  }
+
+  .top-veil {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 110px;
+    background: linear-gradient(to bottom, rgba(20, 22, 26, 0.34), transparent);
+  }
+
+  /* -------- 满幅压头巨字 -------- */
+  .title-scroll {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 30%;
+  }
+
+  .hero-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* 保证顶边不撞无框顶栏，同时下缘 ~22%-28% 落入前景人物发丝后方 */
+    top: max(calc(var(--safe-top) + 60px), calc(var(--head) - var(--fs) * 0.92 * 0.74));
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--fs);
+    line-height: 0.92;
+    letter-spacing: 0.008em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-display-light);
+    text-shadow: 0 12px 32px rgba(18, 20, 26, 0.26);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-title span {
+    display: inline;
+  }
+
+  /* -------- L4 · 独立彩蛋气泡浮层 -------- */
+  .egg-popover {
+    position: absolute;
+    z-index: var(--z-cta);
+    left: 0;
+    top: 0;
+    width: max-content;
+    max-width: min(330px, calc(100vw - 40px));
+    padding: 10px 15px;
+    border-radius: 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--line-editorial);
+    box-shadow: var(--shadow-card), 0 12px 28px rgba(24, 24, 27, 0.16);
+    color: var(--ink-primary);
+    font-family: var(--font-zh);
+    font-size: 1rem;
+    line-height: 1.5;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.92);
+    transition:
+      opacity 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
+  }
+
+  .egg-popover.is-open {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* -------- L4 · 左下主 CTA -------- */
+  .cta {
+    position: absolute;
+    z-index: var(--z-cta);
+    left: var(--safe-x);
+    bottom: var(--safe-bottom);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 22px 0 24px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    border: 1px solid var(--line-editorial);
+    color: var(--ink-primary);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(20, 21, 24, 0.14);
+    transition:
+      transform 0.25s var(--ease-out),
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.25s var(--ease-out);
+  }
+
+  .cta svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .cta:hover {
+    transform: translateY(-2px);
+    background: var(--burst-yellow);
+    border-color: var(--burst-yellow);
+    color: var(--ink-primary);
+    box-shadow: 0 12px 26px rgba(20, 21, 24, 0.18);
+  }
+
+  .cta:hover svg {
+    transform: translateY(2px);
+  }
+
+  /* -------- 移动端：场景贴底，上方墙面以虚化背景延展，双行满幅标题 -------- */
+  @media (max-width: 767px) {
+    .hero {
+      --sw: min(calc(100cqw * 2.375), calc(100cqh * 16 / 9));
+      --sl: clamp(calc(100cqw - var(--sw)), calc(50cqw - var(--sw) * 0.495), 0px);
+      /* 移动端 INTERVIEW 单行宽 3.588em -> 25cqw 占满 ~90% 屏宽 */
+      --fs: clamp(3.75rem, 25cqw, 6.75rem);
+    }
+
+    .bg-backdrop {
+      display: block;
+      position: absolute;
+      inset: -40px;
+      width: calc(100% + 80px);
+      max-width: none;
+      height: calc(100% + 80px);
+      object-fit: cover;
+      object-position: 54% 20%;
+      filter: blur(22px) brightness(0.95) saturate(0.92);
+    }
+
+    .scene-img--bg {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 18%, #000 38%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 18%, #000 38%);
+    }
+
+    .hero-title {
+      top: max(calc(var(--safe-top) + 210px), calc(var(--head) - var(--fs) * 0.92 * 1.72));
+      white-space: normal;
+      line-height: 0.9;
+    }
+
+    .hero-title .t-time,
+    .hero-title .t-word {
+      display: block;
+    }
+
+    .hero-title .t-gap {
+      display: none;
+    }
+
+    .scene--stickers {
+      inset: 0;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,165 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'article'> {
+  code: string;
+  image?: string;
+  imageAlt?: string;
+  artStyle?: '3d' | '2d';
+  clipPolygon?: string;
+  boil?: boolean;
+  gazeDepth?: number;
+  artClass?: string;
+}
+
+const {
+  code,
+  image,
+  imageAlt = '',
+  artStyle = '2d',
+  clipPolygon,
+  boil = false,
+  gazeDepth = 1,
+  class: className,
+  artClass,
+  style,
+  ...rest
+} = Astro.props;
+
+const panelStyle = [
+  clipPolygon ? `--panel-clip:${clipPolygon}` : '',
+  typeof style === 'string' ? style : '',
+]
+  .filter(Boolean)
+  .join(';');
+---
+
+<article
+  class:list={['c-panel', className]}
+  style={panelStyle || undefined}
+  data-panel-code={code}
+  data-art-style={artStyle}
+  data-gaze-panel
+  {...rest}
+>
+  <div
+    class:list={['c-panel-art', artClass]}
+    data-gaze-art
+    data-gaze-depth={gazeDepth}
+    data-boil={boil ? '' : undefined}
+  >
+    {
+      image && (
+        <img
+          class="c-panel-bg"
+          src={image}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+        />
+      )
+    }
+    {artStyle === '2d' && <div class="halftone-layer" aria-hidden="true" />}
+    <slot />
+  </div>
+</article>
+
+<style>
+  .c-panel {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: var(--panel-clip, none);
+    will-change: transform, opacity, filter;
+    transition: filter 0.28s var(--ease-snap);
+  }
+
+  :global([data-gaze-stage].has-hover-panel) .c-panel:not(.is-hovered) {
+    filter: brightness(0.92) saturate(0.94);
+  }
+
+  .c-panel.is-hovered {
+    filter: brightness(1.03) saturate(1.05);
+  }
+
+  .c-panel-art {
+    position: absolute;
+    inset: -4.5%;
+    width: 109%;
+    height: 109%;
+    will-change: transform;
+    overflow: hidden;
+    transition: scale 0.36s var(--ease-snap);
+  }
+
+  .c-panel.is-hovered .c-panel-art {
+    scale: 1.025;
+  }
+
+  .c-panel-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .halftone-layer {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--ink-primary) 14%, transparent) 1.35px,
+      transparent 1.6px
+    );
+    background-size: 10px 10px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .c-panel-art[data-boil] {
+    animation: comic-panel-boil 0.5s steps(3, end) infinite;
+  }
+
+  @keyframes comic-panel-boil {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    33% {
+      transform: translate3d(-1.5px, 1px, 0) rotate(-0.35deg);
+    }
+    66% {
+      transform: translate3d(1.5px, -1px, 0) rotate(0.35deg);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .c-panel {
+      position: relative;
+      inset: auto;
+      min-height: 300px;
+      clip-path: none !important;
+      border: 3px solid var(--ink-primary);
+      border-radius: 10px;
+      background: var(--bg-surface);
+    }
+
+    .c-panel-art {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-panel {
+      transition: none !important;
+    }
+
+    .c-panel-art[data-boil] {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+</style>

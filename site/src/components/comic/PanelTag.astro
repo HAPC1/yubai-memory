@@ -1,0 +1,189 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  code?: string;
+  badge?: string;
+  sfx?: string;
+  tone?: 'ink' | 'lime' | 'cobalt' | 'alert';
+  position?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center-top';
+  sfxClass?: string;
+}
+
+const {
+  code,
+  badge,
+  sfx,
+  tone = 'ink',
+  position = 'top-left',
+  class: className,
+  sfxClass,
+  ...rest
+} = Astro.props;
+
+const hasTag = Boolean(code || badge);
+---
+
+{
+  hasTag && (
+    <div
+      class:list={['panel-corner-tag', `tag--${tone}`, `tag--pos-${position}`, className]}
+      {...rest}
+    >
+      {code && <span class="tag-code">{code}</span>}
+      {badge && <span class="tag-badge">{badge}</span>}
+    </div>
+  )
+}
+
+{
+  sfx && (
+    <div class:list={['panel-sfx', `sfx--${tone}`, sfxClass]} aria-hidden="true">
+      {sfx}
+    </div>
+  )
+}
+
+<style>
+  .panel-corner-tag {
+    position: absolute;
+    z-index: var(--z-fg);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 2.5px solid var(--bg-surface);
+    outline: 2px solid var(--ink-primary);
+    outline-offset: -4px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: var(--shadow-sticker);
+    white-space: nowrap;
+    max-width: calc(100% - 24px);
+  }
+
+  .tag-badge {
+    font-family: var(--font-zh);
+    font-weight: 400;
+  }
+
+  /* 四种潮玩配色 */
+  .tag--ink {
+    background: var(--ink-primary);
+    color: var(--ink-display-light);
+  }
+
+  .tag--lime {
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+  }
+
+  .tag--cobalt {
+    background: var(--burst-cobalt);
+    color: var(--bg-surface);
+  }
+
+  .tag--alert {
+    background: var(--burst-alert);
+    color: var(--bg-surface);
+  }
+
+  /* 锚点定位 */
+  .tag--pos-top-left {
+    top: 8%;
+    left: 6%;
+    transform: rotate(-2.5deg);
+  }
+
+  .tag--pos-top-right {
+    top: 10%;
+    right: 6%;
+    transform: rotate(2.5deg);
+  }
+
+  .tag--pos-bottom-left {
+    bottom: 8%;
+    left: 6%;
+    transform: rotate(-1.5deg);
+  }
+
+  .tag--pos-bottom-right {
+    bottom: 8%;
+    right: 6%;
+    transform: rotate(1.5deg);
+  }
+
+  .tag--pos-center-top {
+    top: 6.5%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+  }
+
+  .panel-sfx {
+    position: absolute;
+    z-index: var(--z-title);
+    font-family: 'HAPC Punk', var(--font-display);
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    user-select: none;
+    pointer-events: none;
+    text-shadow: 3px 3px 0 var(--bg-surface), 5px 5px 0 var(--ink-primary);
+    transition: transform 0.22s var(--ease-punch);
+  }
+
+  :global(.c-panel.is-hovered) .panel-sfx {
+    transform: scale(1.06) rotate(-2deg);
+  }
+
+  .sfx--ink {
+    color: var(--ink-primary);
+  }
+
+  .sfx--lime {
+    color: var(--burst-yellow);
+    text-shadow: 3px 3px 0 var(--ink-primary);
+  }
+
+  .sfx--cobalt {
+    color: var(--burst-cobalt);
+  }
+
+  .sfx--alert {
+    color: var(--burst-alert);
+  }
+
+  @media (max-width: 767px) {
+    .panel-corner-tag {
+      font-size: 0.68rem;
+      padding: 4px 10px;
+    }
+
+    .tag--pos-top-left {
+      top: 12px;
+      left: 12px;
+    }
+
+    .tag--pos-top-right {
+      top: 12px;
+      right: 12px;
+    }
+
+    .tag--pos-bottom-left {
+      bottom: 12px;
+      left: 12px;
+    }
+
+    .tag--pos-bottom-right {
+      bottom: 12px;
+      right: 12px;
+    }
+
+    .tag--pos-center-top {
+      top: 12px;
+    }
+  }
+</style>

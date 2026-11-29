@@ -1,83 +1,126 @@
 ---
+import '../styles/tokens.css';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import RecruiterOverlay from '../components/RecruiterOverlay.astro';
+import { nextScreen } from '../data/hero';
+---
 
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="generator" content={Astro.generator} />
-  <title>七幕 · 骨架</title>
-</head>
-<body>
-  <main id="app">
-    <section class="act" id="act-0" data-act="0">
-      <div class="ph" data-slot="hero">[占位] 开场 · 个人信息</div>
-    </section>
-    <section class="act" id="act-1" data-act="1">
-      <div class="ph" data-slot="art">[占位] 教育</div>
-    </section>
-    <section class="act" id="act-2" data-act="2">
-      <div class="ph" data-slot="art">[占位] 技能</div>
-    </section>
-    <section class="act" id="act-3" data-act="3">
-      <div class="ph" data-slot="art">[占位] 实习</div>
-    </section>
-    <section class="act" id="act-4" data-act="4">
-      <div class="ph" data-slot="art">[占位] 项目 · 瀑布流</div>
-    </section>
-    <section class="act" id="act-5" data-act="5">
-      <div class="ph" data-slot="art">[占位] 学校经历</div>
-    </section>
-    <section class="act" id="act-6" data-act="6">
-      <div class="ph" data-slot="art">[占位] 个人评价 · 结尾</div>
-    </section>
-  </main>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content="YUBAI. · 正午午睡，14:30 面试 —— 七幕滚动叙事作品集" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>YUBAI. · 14:30 INTERVIEW</title>
 
-  <div id="act-indicator" aria-hidden="true">
-    <span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
+    <link rel="preload" href="/fonts/hapc/hapc-vinyl.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/specimen/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/zh/chill-round-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/hero-bg-room.webp" as="image" fetchpriority="high" />
 
-  <script>
-import "../scripts/timeline.js";
-</script>
-</body>
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim-pending');
+        setTimeout(function () {
+          document.documentElement.classList.remove('anim-pending');
+        }, 2500);
+      }
+    </script>
+  </head>
+  <body>
+    <Navbar />
+
+    <main>
+      <Hero />
+
+      <section class="next" id="next" aria-labelledby="next-title">
+        <div class="next-inner">
+          <p class="next-kicker">{nextScreen.kicker}</p>
+          <h2 class="next-title" id="next-title">{nextScreen.title}</h2>
+          <p class="next-note">{nextScreen.note}</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+            <a class="next-proto-link" href="/comic-proto/">进入漫画态分镜交互原型 →</a>
+            <a class="next-proto-link" href="/story/">进入七幕叙事框架（Act 00–06） →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <RecruiterOverlay />
+
+    <script>
+      import '../scripts/hero.js';
+    </script>
+  </body>
 </html>
 
-<style is:global>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: auto; }
-  body {
-    font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
-    background: #111; color: #eee;
+<style>
+  :global(html.is-recruiter),
+  :global(html.is-recruiter body) {
+    overflow: hidden;
   }
-  main { width: 100%; }
-  .act {
-    height: 100vh;           /* 骨架阶段：一幕一屏，节奏感先靠高度 */
-    display: flex; align-items: center; justify-content: center;
+
+  .next {
     position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 96px var(--safe-x);
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(rgba(20, 21, 24, 0.05) 1px, transparent 1.2px);
+    background-size: 14px 14px;
   }
-  .ph {
-    width: 60vw; height: 50vh;
-    background: #2a2a2a;
-    border: 1px dashed #555;
-    display: flex; align-items: center; justify-content: center;
-    color: #888; font-size: 18px; letter-spacing: 2px;
-    transition: background .3s;
-  }
-  .act.is-active .ph { background: #333; border-color: #777; color: #bbb; }
-  .act:nth-child(even) .ph { background: #222; }
 
-  #act-indicator {
-    position: fixed; right: 18px; top: 50%; transform: translateY(-50%);
-    display: flex; flex-direction: column; gap: 10px;
+  .next-inner {
+    max-width: 68ch;
+    text-align: center;
+    display: grid;
+    gap: 12px;
   }
-  #act-indicator span {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #444; transition: all .25s;
-  }
-  #act-indicator span.on { background: #fff; transform: scale(1.3); }
 
-  /* 占位灰块入场动画的钩子：资产阶段替换成真图/视频 */
-  .act .ph { opacity: 0; transform: translateY(40px); }
-  .act.is-active .ph { opacity: 1; transform: translateY(0); transition: all .6s ease-out; }
+  .next-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .next-title {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.22;
+  }
+
+  .next-note {
+    font-size: 1rem;
+    color: var(--ink-secondary);
+  }
+
+  .next-proto-link {
+    margin-top: 12px;
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--bg-surface);
+    font-family: var(--font-zh);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s var(--ease-out);
+  }
+
+  .next-proto-link:hover {
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+    transform: translateY(-2px);
+  }
 </style>

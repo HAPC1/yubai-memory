@@ -1,0 +1,403 @@
+---
+import { hero, type StickerData } from '../data/hero';
+
+interface Props {
+  sticker: StickerData;
+}
+
+const { sticker } = Astro.props;
+const style = [
+  `--dx:${sticker.desktop.x}%`,
+  `--dy:${sticker.desktop.y}%`,
+  `--mx:${sticker.mobile.x}%`,
+  `--my:${sticker.mobile.y}%`,
+  `--rot:${sticker.rotate}deg`,
+].join(';');
+---
+
+<div
+  class={`sticker-slot sticker-slot--${sticker.id} sticker-slot--${sticker.layer}`}
+  style={style}
+  data-sticker-slot
+  data-sticker={sticker.id}
+  data-sticker-layer={sticker.layer}
+  data-float={sticker.floatDuration}
+  data-egg-text={sticker.egg}
+  data-egg-side={sticker.bubbleSide}
+>
+  <div class="sticker-pop" data-sticker-pop data-intro="sticker">
+    <div class="sticker-float" data-sticker-float>
+      <button
+        class="sticker"
+        type="button"
+        aria-label={sticker.label}
+        aria-controls="sticker-egg-popover"
+        aria-expanded="false"
+        data-sticker-btn
+      >
+        <span class="sticker-face">
+          {
+            sticker.id === 'starburst' && (
+              <svg class="burst" viewBox="0 0 112 112" aria-hidden="true">
+                <path
+                  d="M56 6 66 31 93 17 81 43 107 54 81 66 95 92 67 80 56 106 45 80 18 93 31 66 5 55 31 44 19 18 45 31Z"
+                  fill="#FAF8F3"
+                  stroke="#FAF8F3"
+                  stroke-width="11"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M56 10 65 33 90 21 79 44 103 54 79 65 91 88 66 77 56 101 46 77 22 89 33 65 9 55 33 45 22 22 46 33Z"
+                  fill="#FFD23F"
+                  stroke="#18181B"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M56 26 61 44 79 39 68 54 84 63 66 66 71 84 56 72 41 84 46 66 28 63 44 54 33 39 51 44Z"
+                  fill="#FAF8F3"
+                  stroke="#18181B"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            )
+          }
+          {
+            sticker.id === 'polaroid' && (
+              <span class="polaroid">
+                <span class="polaroid-photo">
+                  <img src={hero.bg.src} alt="" width={160} height={116} loading="eager" decoding="async" draggable="false" />
+                </span>
+                <span class="polaroid-cap">13:14 · ROOM</span>
+              </span>
+            )
+          }
+          {
+            sticker.id === 'sleepy' && (
+              <span class="badge badge--sleepy">
+                <svg class="zz" viewBox="0 0 28 24" aria-hidden="true">
+                  <path d="M3 5h9L3 16h9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M16 3h7l-7 8h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="badge-text">
+                  SLEEPY
+                  <br />
+                  MODE
+                </span>
+              </span>
+            )
+          }
+          {
+            sticker.id === 'clock' && (
+              <span class="clock-wrap">
+                <span class="badge badge--clock">
+                  <svg class="clock-ico" viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.2" />
+                    <path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                  </svg>
+                  <span class="clock-time">13:14</span>
+                </span>
+                <svg class="clock-arrow" viewBox="0 0 96 64" aria-hidden="true">
+                  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="arrow-cut" d="M10 6c-6 18 2 34 18 34 12 0 12-14 2-13-10 1-6 22 14 26 14 3 28 0 40-5M70 40l14 8-12 9" />
+                    <path class="arrow-ink" d="M10 6c-6 18 2 34 18 34 12 0 12-14 2-13-10 1-6 22 14 26 14 3 28 0 40-5M70 40l14 8-12 9" />
+                  </g>
+                </svg>
+              </span>
+            )
+          }
+          {
+            sticker.id === 'battery' && (
+              <span class="badge badge--battery">
+                <svg class="battery" viewBox="0 0 52 26" aria-hidden="true">
+                  <rect x="2" y="2" width="42" height="22" rx="5" fill="#FAF8F3" stroke="#18181B" stroke-width="3" />
+                  <rect x="46" y="8.5" width="4" height="9" rx="1.5" fill="#18181B" />
+                  <rect class="battery-cell" x="6" y="6" width="9" height="14" rx="2" />
+                  <g stroke="rgba(24,24,27,0.14)" stroke-width="1">
+                    <path d="M19 6v14M28 6v14M37 6v14" />
+                  </g>
+                </svg>
+                <span class="battery-text">low-battery</span>
+              </span>
+            )
+          }
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sticker-slot {
+    position: absolute;
+    left: var(--dx);
+    top: var(--dy);
+    pointer-events: none;
+  }
+
+  .sticker-pop,
+  .sticker-float {
+    position: relative;
+  }
+
+  .sticker {
+    position: relative;
+    display: block;
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sticker:active {
+    cursor: grabbing;
+  }
+
+  .sticker-face {
+    display: block;
+    transform: rotate(var(--rot));
+    transition:
+      transform 0.32s var(--ease-out),
+      filter 0.32s var(--ease-out);
+    filter: drop-shadow(0 6px 7px rgba(24, 24, 27, 0.14));
+  }
+
+  .sticker:hover .sticker-face,
+  .sticker:focus-visible .sticker-face {
+    transform: translateY(-4px) scale(1.04) rotate(calc(var(--rot) + 3deg));
+    filter: drop-shadow(0 14px 13px rgba(24, 24, 27, 0.26));
+  }
+
+  /* -------- L1-a 后层氛围贴纸（z-15） -------- */
+  .burst {
+    width: clamp(76px, 7.6vw, 114px);
+    height: auto;
+    overflow: visible;
+  }
+
+  .polaroid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: clamp(98px, 9.4vw, 136px);
+    padding: 7px 7px 9px;
+    background: var(--bg-surface);
+    border: 1.5px solid rgba(24, 24, 27, 0.14);
+    border-radius: 6px;
+    box-shadow: 0 8px 18px rgba(24, 24, 27, 0.18);
+  }
+
+  .polaroid-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #27272a;
+  }
+
+  .polaroid-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 35%;
+    filter: contrast(1.04) saturate(1.1);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .polaroid-cap {
+    font-family: var(--font-mono);
+    font-size: clamp(0.5625rem, 0.68vw, 0.6875rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-secondary);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* -------- L1-b 中层白边模切徽章（z-25） -------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: var(--die-cut) solid var(--bg-surface);
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+
+  .badge--sleepy {
+    padding: 8px 14px 8px 10px;
+    background: var(--ink-primary);
+    color: var(--ink-display-light);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: clamp(0.95rem, 1.35vw, 1.35rem);
+    line-height: 0.98;
+    letter-spacing: 0.02em;
+    text-align: left;
+  }
+
+  .zz {
+    width: 1.35em;
+    height: auto;
+    color: var(--burst-yellow);
+    flex: none;
+  }
+
+  .clock-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .badge--clock {
+    padding: 6px 12px 6px 9px;
+    background: var(--bg-surface);
+    border-color: var(--bg-surface);
+    outline: 2.5px solid var(--ink-primary);
+    outline-offset: -7px;
+    color: var(--burst-cobalt);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(1rem, 1.5vw, 1.45rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .clock-ico {
+    width: 0.95em;
+    height: 0.95em;
+    color: var(--burst-cobalt);
+  }
+
+  .clock-time {
+    color: var(--ink-primary);
+  }
+
+  .clock-arrow {
+    position: absolute;
+    left: 38%;
+    top: calc(100% - 4px);
+    width: clamp(64px, 6.2vw, 96px);
+    height: auto;
+    overflow: visible;
+  }
+
+  .arrow-cut {
+    stroke: var(--bg-surface);
+    stroke-width: 9;
+  }
+
+  .arrow-ink {
+    stroke: var(--burst-cobalt);
+    stroke-width: 3;
+  }
+
+  .badge--battery {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px 6px;
+    background: var(--bg-surface);
+    outline: 2.5px solid var(--ink-primary);
+    outline-offset: -7px;
+  }
+
+  .battery {
+    width: clamp(44px, 4.2vw, 60px);
+    height: auto;
+  }
+
+  .battery-cell {
+    fill: var(--burst-alert);
+    animation: cell-pulse 1.8s ease-in-out infinite;
+    transform-origin: 10px 13px;
+  }
+
+  .battery-text {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(0.75rem, 0.95vw, 0.9rem);
+    color: var(--ink-primary);
+    letter-spacing: 0.01em;
+  }
+
+  @keyframes cell-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  /* low-battery 抖动彩蛋 */
+  .sticker-slot--battery.is-shaking .sticker-face {
+    animation: battery-shake 0.5s linear;
+  }
+
+  @keyframes battery-shake {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    20% {
+      translate: -4px 0;
+    }
+    40% {
+      translate: 4px 0;
+    }
+    60% {
+      translate: -3px 0;
+    }
+    80% {
+      translate: 2px 0;
+    }
+  }
+
+  /* -------- 移动端：收敛到安全带，关闭拖拽保留 Q 弹点击 -------- */
+  @media (max-width: 767px) {
+    .sticker-slot {
+      left: var(--mx);
+      top: var(--my);
+    }
+
+    .sticker {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .burst {
+      width: 68px;
+    }
+
+    .polaroid {
+      width: 82px;
+      padding: 5px 5px 7px;
+      gap: 4px;
+    }
+
+    .polaroid-cap {
+      font-size: 0.5rem;
+    }
+
+    .badge--sleepy {
+      font-size: 0.95rem;
+    }
+
+    .badge--clock {
+      font-size: 1rem;
+    }
+
+    .clock-arrow {
+      transform: rotate(28deg);
+      transform-origin: 18% 0;
+    }
+  }
+</style>

@@ -1,0 +1,196 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  variant: 'dual-spine' | 'y-fork' | 'marquee';
+  primaryColor?: string;
+  secondaryColor?: string;
+  marqueeText?: string;
+  spineId?: string;
+}
+
+const {
+  variant,
+  primaryColor = 'var(--burst-yellow)',
+  secondaryColor = 'var(--burst-cobalt)',
+  marqueeText = '// 13:14!! // 76 MINUTES TO 14:30 INTERVIEW // WAKE UP //',
+  spineId,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{
+  variant === 'dual-spine' && (
+    <svg
+      class:list={['spine-svg', 'spine-svg--dual', className]}
+      viewBox="0 0 1440 1000"
+      preserveAspectRatio="none"
+      data-spine-svg={spineId}
+      aria-hidden="true"
+    >
+      <g fill="none" stroke="var(--ink-primary)" stroke-width="15" stroke-linecap="square">
+        <path data-spine-path="left-core" d="M309.6 0 L511.2 1000" />
+        <path data-spine-path="right-core" d="M1144.8 0 L928.8 1000" />
+      </g>
+      <g fill="none" stroke-width="4.5" stroke-linecap="round">
+        <path data-spine-path="left-glow" stroke={primaryColor} d="M309.6 0 L511.2 1000" />
+        <path data-spine-path="right-glow" stroke={secondaryColor} d="M1144.8 0 L928.8 1000" />
+      </g>
+    </svg>
+  )
+}
+
+{
+  variant === 'y-fork' && (
+    <div class:list={['spine-y-wrap', className]} {...rest}>
+      <svg
+        class="spine-svg spine-svg--y"
+        viewBox="0 0 1440 1000"
+        preserveAspectRatio="none"
+        data-spine-svg={spineId}
+        aria-hidden="true"
+      >
+        <g
+          fill="none"
+          stroke="var(--ink-primary)"
+          stroke-width="15"
+          stroke-linejoin="miter"
+          stroke-linecap="square"
+        >
+          <path d="M511.2 0 L619.2 440 L720 560 L576 1000" />
+          <path d="M928.8 0 L820.8 440 L720 560" />
+        </g>
+        <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            data-spine-path="left-glow"
+            stroke={primaryColor}
+            d="M511.2 0 L619.2 440 L717 560 L573 1000"
+          />
+          <path
+            data-spine-path="right-glow"
+            stroke={secondaryColor}
+            d="M928.8 0 L820.8 440 L723 560 L579 1000"
+          />
+        </g>
+      </svg>
+      <div
+        class="spine-y-spark"
+        style={`--sp-primary:${primaryColor};--sp-secondary:${secondaryColor}`}
+        aria-hidden="true"
+      />
+    </div>
+  )
+}
+
+{
+  variant === 'marquee' && (
+    <div
+      class:list={['spine-marquee', className]}
+      style={`--mq-primary:${primaryColor};--mq-secondary:${secondaryColor}`}
+      role="region"
+      aria-label="节奏提示横条"
+      {...rest}
+    >
+      <div class="marquee-track">
+        <span class="marquee-item">{marqueeText}</span>
+        <span class="marquee-item" aria-hidden="true">{marqueeText}</span>
+        <span class="marquee-item" aria-hidden="true">{marqueeText}</span>
+        <span class="marquee-item" aria-hidden="true">{marqueeText}</span>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .spine-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-title);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .spine-y-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: var(--z-title);
+  }
+
+  .spine-y-spark {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    z-index: var(--z-stickers-mid);
+    width: 28px;
+    height: 28px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: linear-gradient(
+      135deg,
+      var(--sp-primary, var(--burst-yellow)) 0% 50%,
+      var(--sp-secondary, var(--burst-cobalt)) 50% 100%
+    );
+    border: 4px solid var(--bg-surface);
+    box-shadow: 0 0 0 3px var(--ink-primary);
+    pointer-events: none;
+  }
+
+  .spine-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--ink-primary);
+    color: var(--mq-primary, var(--burst-yellow));
+    border-top: 3px solid var(--ink-primary);
+    border-bottom: 3px solid var(--ink-primary);
+    box-shadow: inset 0 3px 0 var(--mq-primary, var(--burst-yellow)),
+      inset 0 -3px 0 var(--mq-secondary, var(--burst-cobalt));
+    padding: 10px 0;
+    z-index: var(--z-title);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 32px;
+    animation: spine-marquee-scroll 18s linear infinite;
+  }
+
+  .marquee-item {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  @keyframes spine-marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .spine-svg,
+    .spine-y-wrap {
+      display: none;
+    }
+
+    .marquee-item {
+      font-size: 0.76rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+</style>

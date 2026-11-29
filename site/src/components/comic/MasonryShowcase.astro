@@ -1,0 +1,275 @@
+---
+interface ShowcaseItem {
+  id: string;
+  title: string;
+  role: string;
+  metric?: string;
+  image?: string;
+  imageAlt?: string;
+  badge?: string;
+  tone?: 'mist' | 'mint' | 'butter' | 'lilac';
+  tags?: string[];
+}
+
+interface Props {
+  items: ShowcaseItem[];
+  heading?: string;
+  subheading?: string;
+}
+
+const {
+  items,
+  heading = 'ACT 04 // PROJECT SHOWCASE',
+  subheading,
+} = Astro.props;
+---
+
+<section class="masonry-showcase" data-act-scope="act-4" aria-label="幕 4 项目瀑布流">
+  <header class="showcase-head">
+    <span class="showcase-kicker">{heading}</span>
+    {subheading && <p class="showcase-sub">{subheading}</p>}
+  </header>
+
+  <div class="masonry-columns">
+    {
+      items.map((item) => {
+        const tone = item.tone ?? 'mist';
+        return (
+          <article class:list={['masonry-card', `masonry-card--${tone}`]} data-project-id={item.id}>
+            <div class="card-media">
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt={item.imageAlt ?? item.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div class="card-media-placeholder">
+                  <span>4:3 VISUAL SLOT</span>
+                </div>
+              )}
+              {item.badge && <span class="card-lime-badge">{item.badge}</span>}
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="card-role">{item.role}</span>
+                {item.metric && <span class="card-metric">{item.metric}</span>}
+              </div>
+              <h3 class="card-title">{item.title}</h3>
+              {item.tags && item.tags.length > 0 && (
+                <ul class="card-tags">
+                  {item.tags.map((tag) => (
+                    <li class="card-tag">{tag}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .masonry-showcase {
+    width: 100%;
+    padding: 40px var(--safe-x);
+    background: var(--bg-canvas);
+  }
+
+  .showcase-head {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .showcase-kicker {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--burst-yellow);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .showcase-sub {
+    font-family: var(--font-zh);
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .masonry-columns {
+    column-count: 3;
+    column-gap: 20px;
+  }
+
+  .masonry-card {
+    position: relative;
+    break-inside: avoid;
+    margin-bottom: 20px;
+    border-radius: var(--radius-card);
+    border: 3px solid var(--ink-primary);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 0.24s var(--ease-snap),
+      filter 0.24s var(--ease-snap),
+      box-shadow 0.24s var(--ease-snap);
+  }
+
+  .masonry-card--mist { background: var(--pastel-mist); }
+  .masonry-card--mint { background: var(--pastel-mint); }
+  .masonry-card--butter { background: var(--pastel-butter); }
+  .masonry-card--lilac { background: var(--pastel-lilac); }
+
+  .masonry-card:hover {
+    transform: translate(-2px, -4px);
+    filter: brightness(1.03);
+    box-shadow: 6px 8px 0 var(--ink-primary);
+  }
+
+  .card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-bottom: 2.5px solid var(--ink-primary);
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-media-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: var(--bg-canvas);
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .card-lime-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+    border: 2px solid var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    opacity: 0;
+    clip-path: inset(0% 100% 0% 0%);
+    transform: translateY(-4px);
+    transition:
+      opacity 0.18s var(--ease-snap),
+      clip-path 0.26s var(--ease-snap),
+      transform 0.26s var(--ease-punch);
+  }
+
+  .masonry-card:hover .card-lime-badge,
+  .masonry-card:focus-within .card-lime-badge {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0%);
+    transform: translateY(0);
+  }
+
+  .card-body {
+    padding: 16px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .card-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .card-role {
+    color: var(--ink-secondary);
+  }
+
+  .card-metric {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    border: 1.5px solid var(--ink-primary);
+    color: var(--ink-primary);
+  }
+
+  .card-title {
+    font-family: var(--font-zh);
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--ink-primary);
+  }
+
+  .card-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .card-tag {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+    border: 1.5px solid var(--line-editorial);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 1023px) {
+    .masonry-columns {
+      column-count: 2;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .masonry-showcase {
+      padding: 24px 12px;
+    }
+
+    .masonry-columns {
+      column-count: 1;
+    }
+
+    .card-lime-badge {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .masonry-card,
+    .card-lime-badge {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>

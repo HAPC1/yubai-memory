@@ -1,0 +1,5004 @@
+================================================================================
+FILE: D:\yubai-memory\site\src\data\comicProto.ts
+================================================================================
+// 开场漫画态分镜原型数据（v3 · Hero 单图顺滑变形入 P13 + 图二独立漫画框 + 全局黄蓝连续脊线 + P14 后手机升起 + P15 双格收拾&3D视频）
+
+export const comicMeta = {
+  routeTitle: 'YUBAI. · 满屏连贯分镜原型 v3（Hero 变形 → P13 → P14+手机 → P15 收拾/3D视频）',
+  actLabel: 'ACT 00 // 13:14 WAKE-UP SEQUENCE',
+  marqueeShock: '// 13:14!! // 76 MINUTES TO 14:30 INTERVIEW // WAKE UP // MOVE NOW //',
+};
+
+export const page13Data = {
+  left: {
+    code: '13-A',
+    badge: '6fps 抽帧震动',
+    sfx: 'BZZZ—',
+    title: '桌面手机连环震动',
+    sub: '木桌角落 · 屏幕骤亮弹出一条提醒缩略',
+    notifTitle: '日程提醒 · 14:30 面试',
+    notifTime: '13:14',
+    image: '/assets/shot-13a-phone-buzz-3d.jpg',
+  },
+  center: {
+    code: '13-B',
+    badge: 'HERO 画面自然入框',
+    caption: '正午斜光 · 抱着枕头趴睡的桌面主视角',
+  },
+  right: {
+    code: '13-C',
+    badge: '2.5D 指针深景',
+    sfx: 'TAP / SHOVE',
+    title: '迷糊瞥一眼，反手按掉',
+    sub: '「先滑掉……再眯五分钟就好……」',
+    image: '/assets/shot-13c-push-phone-3d.jpg',
+  },
+  pillTopLeft: {
+    tag: '13:14 · BUZZ',
+    text: '手机在桌角疯狂震动，屏幕弹出「14:30 面试」缩略通知……',
+  },
+  pillBottomRight: {
+    tag: 'DISMISS ->',
+    text: '半睁眼反手按掉通知，头又埋回枕头里。',
+  },
+};
+
+export const page14Data = {
+  topV: {
+    code: '14-A',
+    badge: '房间角落特写',
+    title: '正午斜光 · 窗台与书桌杂物',
+    sub: '黑胶唱片、未收的作品集草稿、滴答走动的座钟',
+    image: '/assets/shot-14a-noon-desk-3d.jpg',
+  },
+  left: {
+    code: '14-B',
+    badge: '瞬间卡壳',
+    sfx: 'WAIT…',
+    title: '大脑延迟 0.5 秒突然惊醒',
+    sub: '「等等……刚刚亮屏那串数字，是 13:14？！」',
+    image: '/assets/shot-14b-waking-grope-3d.jpg',
+  },
+  right: {
+    code: '14-C',
+    badge: '猛然抬头',
+    sfx: 'SNAP!!',
+    title: '一把掀开枕头猛抬头',
+    sub: '眼镜滑到鼻梁一半，反手捞向桌边手机',
+    image: '/assets/shot-05-wake-shock-3d.jpg',
+  },
+  pillLeft: {
+    tag: 'HOLD ON…',
+    text: '等等……刚才按掉的通知，写的是今天下午两点半？！',
+  },
+  pillRight: {
+    tag: 'SNAP UP!',
+    text: '猛然抬头抓过手机——眼镜直接滑到鼻梁一半。',
+  },
+};
+
+export const page14Phone = {
+  time: '13:14',
+  date: '周六 · 正午午休',
+  app: '日程提醒 · 紧急',
+  heading: '14:30 面试',
+  detail: '距开始仅剩 76 分钟 · 通勤 40 分钟 + 整理作品集资料',
+  alertBanner: '14:30 INTERVIEW · 76 MIN LEFT!',
+  pillTopRight: '13:14 // 距离 14:30 面试只剩 76 分钟!!',
+  pillBottomLeft: '换衣服 + 找眼镜 + 带齐 4 份纸质资料 + 赶地铁……',
+};
+
+export const page15Data = {
+  left: {
+    code: '15-A',
+    badge: '2D 漫画分镜 · 收拾东西',
+    sfx: 'GRAB ALL!!',
+    title: '狂扫桌面 · 4 份资料全塞进包',
+    sub: 'iPad、15¢ 耳机、JOJO 帆布包、4 份色标纸质作品集一把捞起',
+    image: '/assets/shot-06-desk-papers.webp',
+    checklist: [
+      { label: '01 个人与教育', color: 'cobalt' },
+      { label: '02 实习与撞墙', color: 'alert' },
+      { label: '03 核心作品集', color: 'yellow' },
+      { label: '04 校园与自评', color: 'mint' },
+    ],
+  },
+  right: {
+    code: '15-B',
+    badge: '3D 画风动作分镜位',
+    hudTop: 'REC ● 24FPS // 3D MOTION KEYFRAME',
+    title: '扑倒抢救 4 份文件 · 衔接三渲二特写',
+    sub: 'Stylized 3D 潮玩质感试看图已接入，紧接下方 P5R 总攻击式三渲二大特写',
+    ctaTag: 'NEXT BEAT -> P5R 3D→2D ALL-OUT CUT-IN',
+    image: '/assets/shot-03-trip-fall-3d.jpg',
+  },
+};
+
+export const page16Finisher = {
+  code: 'MINDSCAPE CINEMA // 绝区零影画节点交互（01–04）',
+  image: '/assets/shot-04-shock-face.webp',
+  pixelTitleTop: '13:14!!',
+  pixelTitleSub: 'WAKE UP!',
+  slamZh: '要迟到了!!',
+  badgeLabel: '4% BATT // 15¢ HP',
+};
+
+export interface MindscapeNode {
+  id: string;
+  num: string;
+  en: string;
+  zh: string;
+  accent: 'cobalt' | 'yellow' | 'alert' | 'mint';
+  headline: string;
+  summary: string;
+  bullets: string[];
+  tags: string[];
+}
+
+export const mindscapeNodes: MindscapeNode[] = [
+  {
+    id: 'identity',
+    num: '01',
+    en: 'WHO AM I',
+    zh: '身份卡片',
+    accent: 'cobalt',
+    headline: 'YUBAI // 22岁 · 交互设计与前端交叉创作者',
+    summary:
+      '喜欢把漫画分镜、潮玩实体材质感与高性能 Web 动效揉进同一个视口，让信息像故事一样自然展开。',
+    bullets: [
+      '角色锚点：黑色三七分狼尾、银丝细框眼镜、15¢ 头戴耳机、JOJO 帆布包',
+      '核心信条：叙事只是手段，信息清晰展示永远排在第一位',
+    ],
+    tags: ['Creative Dev', 'UI/UX', '22 y/o', 'Storyteller'],
+  },
+  {
+    id: 'mindset',
+    num: '02',
+    en: 'DESIGN VOICE',
+    zh: '创作理念',
+    accent: 'yellow',
+    headline: 'CONTROLLED CHAOS // 克制编辑感 × 街头爆色',
+    summary:
+      '日常阅读保持暖白纸面与细框秩序，仅在情绪峰值、交互彩蛋与贴纸瞬间释放高饱和视觉张力。',
+    bullets: [
+      '追求「翻开一本实体潮玩设定集」的触感与微阻尼反馈',
+      '拒绝为了炫技而遮挡正文，所有动效服务于阅读节奏',
+    ],
+    tags: ['Editorial', 'Tactile UI', 'ZZZ Inspired'],
+  },
+  {
+    id: 'status',
+    num: '03',
+    en: '13:14 STATUS',
+    zh: '此刻状态',
+    accent: 'alert',
+    headline: 'WAKE UP SNAP // 距离 14:30 面试仅剩 76 分钟',
+    summary:
+      '刚从正午午睡中被手机闹铃震醒，大脑正在 0.5 秒内完成从「迷糊」到「全速冲刺」的模式切换。',
+    bullets: [
+      '当前电量：4% BATT // 当前装备：水洗炭灰短袖 + 黑绳手环',
+      '下一步动作：扶正眼镜、再确认一眼手机，然后转向书桌收拾装备',
+    ],
+    tags: ['13:14', '76 MIN LEFT', 'High Alert'],
+  },
+  {
+    id: 'traits',
+    num: '04',
+    en: 'PERSONAL TRAITS',
+    zh: '性格标签',
+    accent: 'mint',
+    headline: 'DETAILS OBSESSED // 细节控与全链路推进者',
+    summary:
+      '既能坐在画板和分镜脚本前打磨视觉隐喻，也能在代码里把 `clip-path` 与物理拖拽曲线调到丝滑。',
+    bullets: [
+      '工作流偏好：先用原型验证节奏，再精修视觉资产与微交互',
+      '正在寻找能一起做有趣数字产品的团队（欢迎切至 RECRUITER 模式）',
+    ],
+    tags: ['Prototype First', 'Motion Craft', 'Team Player'],
+  },
+];
+
+export const postMindscapeBeats = [
+  {
+    code: 'BEAT 01',
+    badge: '动作微调',
+    title: '扶正滑落的银框眼镜',
+    sub: '食指把歪在鼻梁一半的金属镜框推回正位，视野瞬间清晰。',
+    tone: 'cobalt' as const,
+  },
+  {
+    code: 'BEAT 02',
+    badge: '二次确认',
+    title: '再看一眼手机确认没看错',
+    sub: '屏幕刺眼地写着「13:14 · 14:30 面试」——不是做梦，真的只剩 76 分钟！',
+    tone: 'alert' as const,
+  },
+  {
+    code: 'BEAT 03',
+    badge: '视线切换',
+    title: '猛地转头看向书桌',
+    sub: '目光扫过桌上的学历资料、贴纸 iPad 与耳机——进入第一人称桌面整理！',
+    tone: 'yellow' as const,
+  },
+];
+
+export const deskExploreData = {
+  narrativeTop: '视线扫向书桌——按住右侧「HOLD & MOVE」移动手掌，检查教育背景与技能装备。',
+  zones: [
+    {
+      id: 'edu',
+      badge: 'ZONE 01 // EDUCATION',
+      title: '教育背景 · 学历与研究方向',
+      accent: 'cobalt' as const,
+      x: 24,
+      y: 44,
+      propImage: '/assets/prop-paper-sheet-1.png',
+      propLabel: '学历档案 & 成绩单',
+      school: '数字媒体艺术 / 人机交互方向（本科 / 2021–2025）',
+      highlights: [
+        '主修方向：交互设计系统、网页动态叙事、三维可视化与前端开发',
+        '在校实践：主导 3 项跨学科创意网站与交互装置项目，获校级优秀毕设推荐',
+        '研究兴趣：漫画分镜语汇在现代 Web 叙事中的可用性与阅读效率平衡',
+      ],
+      chips: ['GPA Top 10%', '数字媒体艺术', '交互设计', '跨学科毕设'],
+    },
+    {
+      id: 'skills',
+      badge: 'ZONE 02 // SKILL STACK',
+      title: '技能特长 · 设计与工程双修',
+      accent: 'yellow' as const,
+      x: 72,
+      y: 48,
+      propImage: '/assets/prop-ipad-stickers.png',
+      propLabel: '贴纸 iPad & 15¢ 耳机',
+      school: '全链路落地能力：从分镜概念到高帧率前端交付',
+      highlights: [
+        '前端工程：Astro / React / TypeScript / Tailwind / CSS 现代布局与性能优化',
+        '动效交互：GSAP (ScrollTrigger / Draggable) / 2.5D 指针视差 / 微交互手感调校',
+        '视觉管线：Figma Design System / 风格化 3D PBR 提示词工程 / 分镜脚本编排',
+      ],
+      chips: ['Astro & TS', 'GSAP Motion', 'Figma System', 'AI Visual Pipeline'],
+    },
+  ],
+};
+
+export const rushTrioData = {
+  panels: [
+    {
+      code: 'RUSH 01',
+      badge: '拿资料 · 拿电脑',
+      title: '狂扫桌面：4 份资料 + iPad 全塞进包',
+      sub: '抓起贴满贴纸的 iPad、15¢ 耳机与 4 份色标纸质资料，一把塞进 JOJO 帆布包。',
+      image: '/assets/shot-06-desk-papers.webp',
+    },
+    {
+      code: 'RUSH 02',
+      badge: '玄关穿鞋',
+      title: '单脚踩鞋，手抓门把准备冲门',
+      sub: '一脚刚踩进黑色运动鞋，肩挎鼓囊囊的帆布包，重心前倾跨向玄关地垫。',
+      image: '/assets/shot-05-wake-shock-3d.jpg',
+    },
+    {
+      code: 'RUSH 03',
+      badge: '失衡摔倒',
+      title: '脚下一滑扑倒！4 份资料扇形飞散',
+      sub: '鞋带没系紧一脚绊倒，帆布包在半空甩开——4 份关键履历瞬间撒满地板！',
+      image: '/assets/shot-03-trip-fall-3d.jpg',
+    },
+  ],
+};
+
+export const pickupItems = [
+  { id: 'act-01', actLabel: '01 个人与教育', title: '教育背景与个人设定档案', x: 20, y: 66, rotate: -9, tone: 'mist' as const },
+  { id: 'act-02', actLabel: '02 实习与撞墙', title: '真实项目踩坑与迭代复盘', x: 46, y: 74, rotate: 6, tone: 'butter' as const },
+  { id: 'act-03', actLabel: '03 核心作品集', title: '代表作交互设计与工程实现', x: 74, y: 68, rotate: -4, tone: 'mint' as const },
+  { id: 'act-04', actLabel: '04 校园与自评', title: '校园竞赛、协作与自我评估', x: 26, y: 26, rotate: 8, tone: 'lilac' as const },
+];
+
+export const exitEndData = {
+  standUp: {
+    code: 'FINAL 01',
+    badge: '拾齐起身',
+    title: '拍拍灰站起身，拎紧 JOJO 帆布包',
+    sub: '4 份资料全部塞回包里，深吸一口气，抓起门把手。',
+  },
+  walkOut: {
+    code: 'FINAL 02 // END',
+    badge: '走出家门',
+    title: '推门迎向正午暖光——赶往 14:30 面试现场',
+    sub: '房门在身后轻轻合上，故事正式从房间走向真实世界。',
+  },
+};
+
+
+================================================================================
+FILE: D:\yubai-memory\site\src\scripts\comic-proto.js
+================================================================================
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Draggable } from 'gsap/Draggable';
+
+gsap.registerPlugin(ScrollTrigger, Draggable);
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fineDesktop = window.matchMedia('(pointer: fine) and (min-width: 768px)');
+const isMobile = () => window.innerWidth < 768;
+
+function prepStrokePath(path) {
+  if (!(path instanceof SVGPathElement)) return 0;
+  const len = path.getTotalLength();
+  gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+  return len;
+}
+
+/* ---------------------------------------------------------
+   1. ACT 0 · HERO 首屏单图顺滑变形进入 PAGE 13（Santioni 式自然分镜线入场）
+      - 0%：100% 纯净 Hero（零分镜线，贴纸可自由拖拽）
+      - 6%→38%：黄蓝双色粗分镜脊线自然滑下
+      - 14%→52%：同一张 Hero 画面平滑缩进中央倒梯形独立框，同时左右独立漫画框展开
+   --------------------------------------------------------- */
+function setupHeroToP13Morph() {
+  const track = document.querySelector('[data-hero-p13-track]');
+  const heroShell = document.querySelector('[data-p13-hero-shell]');
+  const heroWash = document.querySelector('[data-p13-hero-wash]');
+  const sideLeft = document.querySelector('[data-p13-side="left"]');
+  const sideRight = document.querySelector('[data-p13-side="right"]');
+  const borders = document.querySelector('[data-p13-borders]');
+  const node = document.querySelector('[data-p13-node]');
+  const reveals = [...document.querySelectorAll('[data-p13-reveal]')];
+  const pillL = document.querySelector('[data-p13-pill="left"]');
+  const pillR = document.querySelector('[data-p13-pill="right"]');
+  const spinePaths = [...document.querySelectorAll('[data-p13-spine]')];
+  const vinylPill = document.querySelector('[data-vinyl-pill]');
+  if (!track || !heroShell) return;
+
+  if (reduced || isMobile()) {
+    gsap.set([sideLeft, sideRight, borders, node, ...reveals, pillL, pillR], { opacity: 1 });
+    return;
+  }
+
+  spinePaths.forEach(prepStrokePath);
+  gsap.set(sideLeft, { xPercent: -10, opacity: 0 });
+  gsap.set(sideRight, { xPercent: 10, opacity: 0 });
+  gsap.set(pillL, { x: -36, opacity: 0 });
+  gsap.set(pillR, { x: 36, opacity: 0 });
+  gsap.set(node, { scale: 0.5, opacity: 0 });
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: track,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.65,
+      onUpdate(self) {
+        // 离开纯 Hero 首屏开始显露分镜线时，底部黑胶迷你进度胶囊平滑浮现
+        vinylPill?.classList.toggle('is-visible', self.progress >= 0.14);
+      },
+    },
+  });
+
+  // 0.05 -> 0.36：粗黑脊骨 + 黄蓝动能光条从顶到底自然滑下
+  tl.to(spinePaths, { strokeDashoffset: 0, duration: 0.31, ease: 'none', stagger: 0.015 }, 0.05)
+
+    // 0.12 -> 0.50：同一张 Hero 画面无缝收缩为中央倒梯形独立漫画框（图二精确坐标）
+    .to(
+      heroShell,
+      {
+        clipPath: 'polygon(23.2% 3.2%, 77.6% 3.2%, 62.6% 94.5%, 37.6% 94.5%)',
+        duration: 0.38,
+        ease: 'power2.inOut',
+      },
+      0.12,
+    )
+    .to(heroWash, { opacity: 1, duration: 0.28, ease: 'none' }, 0.22)
+
+    // 0.20 -> 0.52：左右两侧独立漫画框滑入显现 + 图二锐利独立框线浮现
+    .to(sideLeft, { xPercent: 0, opacity: 1, duration: 0.32, ease: 'power2.out' }, 0.2)
+    .to(sideRight, { xPercent: 0, opacity: 1, duration: 0.32, ease: 'power2.out' }, 0.2)
+    .to(borders, { opacity: 1, duration: 0.22, ease: 'none' }, 0.34)
+
+    // 0.44 -> 0.62：角标、Zzz、跨页暗色圆锚点与跨线圆角横条弹出
+    .to(reveals, { opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.44)
+    .to(node, { scale: 1, opacity: 1, duration: 0.16, ease: 'back.out(1.7)' }, 0.46)
+    .to(pillL, { x: 0, opacity: 1, duration: 0.16, ease: 'power3.out' }, 0.48)
+    .to(pillR, { x: 0, opacity: 1, duration: 0.16, ease: 'power3.out' }, 0.52)
+
+    // 0.68 -> 1.00：充分停顿赏味第 13 页与鼠标视差，随后顺滑滚入第 14 页
+    .to({}, { duration: 0.32 });
+}
+
+/* ---------------------------------------------------------
+   2. ACT 1 · PAGE 14 完整展示 → 巨型倾斜手机升起（图四完全展示后再升图三手机）
+   --------------------------------------------------------- */
+function setupP14ThenPhoneRise() {
+  const track = document.querySelector('[data-p14-phone-track]');
+  const scene = document.querySelector('[data-p14-scene]');
+  const spineGlows = [...document.querySelectorAll('[data-p14-spine]')];
+  const yNode = document.querySelector('[data-p14-y]');
+  const pillL = document.querySelector('[data-p14-pill="left"]');
+  const pillR = document.querySelector('[data-p14-pill="right"]');
+  const phone = document.querySelector('[data-phone-shell]');
+  const phoneScreen = document.querySelector('[data-phone-screen]');
+  const barTR = document.querySelector('[data-p14-bar="tr"]');
+  const barBL = document.querySelector('[data-p14-bar="bl"]');
+  const vinylPill = document.querySelector('[data-vinyl-pill]');
+  if (!track || !scene || !phone) return;
+
+  if (reduced) {
+    gsap.set(phone, { y: 0, scale: 1, rotation: -11, opacity: 1 });
+    phoneScreen?.classList.add('is-alert');
+    return;
+  }
+
+  spineGlows.forEach(prepStrokePath);
+  if (yNode) gsap.set(yNode, { scale: 0, rotation: 0 });
+  if (pillL) gsap.set(pillL, { x: -48, opacity: 0 });
+  if (pillR) gsap.set(pillR, { x: 48, opacity: 0 });
+
+  gsap.set(phone, { y: '112vh', scale: 0.9, rotation: -18, opacity: 0 });
+  gsap.set(barTR, { x: 150, opacity: 0 });
+  gsap.set(barBL, { x: -150, opacity: 0 });
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: track,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.68,
+      onUpdate(self) {
+        const alertOn = self.progress >= 0.70;
+        phoneScreen?.classList.toggle('is-alert', alertOn);
+        vinylPill?.classList.toggle('is-shock', alertOn);
+      },
+    },
+  });
+
+  // 0.00 -> 0.36：P14 完整展示阶段（黄蓝动能脊线沿 Y 字一路汇流至底部 40%，字幕条到位，画面无遮挡）
+  tl.to(spineGlows, { strokeDashoffset: 0, duration: 0.34, ease: 'none' }, 0)
+    .to(yNode, { scale: 1, rotation: 45, duration: 0.1, ease: 'back.out(2)' }, 0.16)
+    .to(pillL, { x: 0, opacity: 1, duration: 0.14, ease: 'power3.out' }, 0.08)
+    .to(pillR, { x: 0, opacity: 1, duration: 0.14, ease: 'power3.out' }, 0.14)
+
+    // 0.36 -> 0.44：给读者留出 P14 完全展露的呼吸停顿
+
+    // 0.44 -> 0.72：P14 展示完全后！巨型倾斜手机 (-11deg) 从底部升起压在 P14 上，双警报条射出
+    .to(scene, { filter: 'brightness(0.56) blur(2.5px)', scale: 0.975, duration: 0.26, ease: 'none' }, 0.44)
+    .to(phone, { y: 0, scale: 1.04, rotation: -11, opacity: 1, duration: 0.28, ease: 'power3.out' }, 0.44)
+    .to(barTR, { x: 0, opacity: 1, duration: 0.18, ease: 'power3.out' }, 0.54)
+    .to(barBL, { x: 0, opacity: 1, duration: 0.18, ease: 'power3.out' }, 0.56)
+
+    // 0.73 -> 0.85：警报红锁屏 + 高频震动强调 76 分钟倒计时
+    .to(phone, { rotation: -9.2, duration: 0.035, ease: 'none' }, 0.73)
+    .to(phone, { rotation: -12.6, duration: 0.035, ease: 'none' }, 0.765)
+    .to(phone, { rotation: -11, duration: 0.035, ease: 'none' }, 0.8)
+
+    // 0.85 -> 1.00：定格赏味，随后顺滑滚入 P15 双分镜页（收拾东西 × 3D 视频）
+    .to({}, { duration: 0.15 });
+}
+
+/* ---------------------------------------------------------
+   3. ACT 2 · PAGE 15 双分镜页（全局黄蓝脊骨无缝续接 + 收拾东西 / 3D 视频）
+   --------------------------------------------------------- */
+function setupP15TwoPanels() {
+  if (reduced) return;
+
+  const sheet15 = document.querySelector('#page-15');
+  const spineGlows = [...document.querySelectorAll('[data-p15-spine]')];
+  const leftP = document.querySelector('[data-p15-panel="left"]');
+  const rightP = document.querySelector('[data-p15-panel="right"]');
+  if (!sheet15) return;
+
+  spineGlows.forEach(prepStrokePath);
+
+  gsap.to(spineGlows, {
+    strokeDashoffset: 0,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: sheet15,
+      start: 'top 78%',
+      end: 'top 12%',
+      scrub: 0.5,
+    },
+  });
+
+  if (!isMobile() && leftP && rightP) {
+    gsap.from(leftP, {
+      x: -36,
+      opacity: 0.2,
+      duration: 0.6,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: sheet15, start: 'top 72%', toggleActions: 'play none none reverse' },
+    });
+    gsap.from(rightP, {
+      x: 36,
+      opacity: 0.2,
+      duration: 0.65,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: sheet15, start: 'top 66%', toggleActions: 'play none none reverse' },
+    });
+  }
+
+  document.querySelectorAll('[data-jagged]').forEach((el) => {
+    gsap.fromTo(
+      el,
+      { clipPath: 'inset(0 100% 0 0)' },
+      {
+        clipPath: 'inset(0 0% 0 0)',
+        duration: 0.65,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 86%', toggleActions: 'play none none reverse' },
+      },
+    );
+  });
+}
+
+/* ---------------------------------------------------------
+   4. Santioni Spirits 同源 GazeParallax 指针跟随漫画框系统
+      （仅桌面精细指针生效；保持跨页粗脊骨坐标精准不错位）
+   --------------------------------------------------------- */
+function setupSantioniGaze() {
+  if (reduced) return;
+
+  const qOpts = { duration: 0.65, ease: 'power3.out' };
+  const arts = [...document.querySelectorAll('[data-gaze-art]')].map((el) => ({
+    depth: Number(el.getAttribute('data-gaze-depth') || '1'),
+    x: gsap.quickTo(el, 'x', qOpts),
+    y: gsap.quickTo(el, 'y', qOpts),
+  }));
+  const fgs = [...document.querySelectorAll('[data-gaze-fg]')].map((el) => ({
+    depth: Number(el.getAttribute('data-gaze-depth') || '1'),
+    x: gsap.quickTo(el, 'x', qOpts),
+    y: gsap.quickTo(el, 'y', qOpts),
+  }));
+
+  const resetAll = () => {
+    arts.forEach((m) => (m.x(0), m.y(0)));
+    fgs.forEach((m) => (m.x(0), m.y(0)));
+  };
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!fineDesktop.matches || e.pointerType !== 'mouse') return;
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+
+      arts.forEach((m) => {
+        m.x(-nx * 24 * m.depth);
+        m.y(-ny * 16 * m.depth);
+      });
+      fgs.forEach((m) => {
+        m.x(nx * 14 * m.depth);
+        m.y(ny * 9 * m.depth);
+      });
+    },
+    { passive: true },
+  );
+
+  document.addEventListener('pointerleave', resetAll);
+  fineDesktop.addEventListener('change', (ev) => {
+    if (!ev.matches) resetAll();
+  });
+
+  // 悬停单格聚焦高亮（Santioni Interaction3D uHover）
+  document.querySelectorAll('[data-gaze-stage]').forEach((stage) => {
+    const panels = [...stage.querySelectorAll('[data-gaze-panel]')];
+    panels.forEach((panel) => {
+      panel.addEventListener('pointerenter', () => {
+        if (!fineDesktop.matches) return;
+        stage.classList.add('has-hover-panel');
+        panel.classList.add('is-hovered');
+      });
+      panel.addEventListener('pointerleave', () => {
+        panel.classList.remove('is-hovered');
+        if (!panels.some((p) => p.classList.contains('is-hovered'))) {
+          stage.classList.remove('has-hover-panel');
+        }
+      });
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   5. 底部黑胶进度胶囊（全局滚动进度 + 幕名切换）
+   --------------------------------------------------------- */
+function setupVinylProgress() {
+  const fill = document.querySelector('[data-vinyl-fill]');
+  const label = document.querySelector('[data-vinyl-label]');
+  const pill = document.querySelector('[data-vinyl-pill]');
+
+  if (fill) {
+    ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate(self) {
+        fill.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+        if (isMobile() && pill) {
+          pill.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6);
+        }
+      },
+    });
+  }
+
+  document.querySelectorAll('[data-stage-section]').forEach((sec) => {
+    ScrollTrigger.create({
+      trigger: sec,
+      start: 'top 52%',
+      end: 'bottom 52%',
+      onEnter: () => label && (label.textContent = sec.dataset.stageSection),
+      onEnterBack: () => label && (label.textContent = sec.dataset.stageSection),
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   6. 全局台词弹幕自由拖拽（与 Hero 贴纸同款物理手感，松手停留在拖放处）
+   --------------------------------------------------------- */
+function setupDraggableDialoguePills() {
+  if (reduced) return;
+
+  const pills = [...document.querySelectorAll('[data-draggable-pill]')];
+  if (!pills.length) return;
+
+  const drags = [];
+
+  pills.forEach((el) => {
+    const stageBounds =
+      el.closest('.hero-p13-sticky, .p14-phone-sticky, .mindscape-stage, section') ||
+      document.body;
+
+    let vx = 0;
+    let vy = 0;
+    let prevX = 0;
+    let prevY = 0;
+    let prevT = 0;
+
+    const [drag] = Draggable.create(el, {
+      type: 'x,y',
+      bounds: stageBounds,
+      edgeResistance: 0.88,
+      minimumMovement: 4,
+      zIndexBoost: true,
+      onPress() {
+        gsap.killTweensOf(el);
+        el.classList.add('is-dragging');
+        vx = 0;
+        vy = 0;
+        prevX = this.x;
+        prevY = this.y;
+        prevT = performance.now();
+      },
+      onDrag() {
+        const now = performance.now();
+        const dt = Math.max(8, now - prevT);
+        vx = (this.x - prevX) / dt;
+        vy = (this.y - prevY) / dt;
+        prevX = this.x;
+        prevY = this.y;
+        prevT = now;
+      },
+      onRelease() {
+        el.classList.remove('is-dragging');
+        if (!this.isDragging) return;
+
+        const slideX = Math.max(-36, Math.min(36, vx * 95));
+        const slideY = Math.max(-36, Math.min(36, vy * 95));
+        const br = stageBounds.getBoundingClientRect();
+        const elr = el.getBoundingClientRect();
+        const minDx = br.left - elr.left;
+        const maxDx = br.right - elr.right;
+        const minDy = br.top - elr.top;
+        const maxDy = br.bottom - elr.bottom;
+
+        gsap.to(el, {
+          x: this.x + Math.max(minDx, Math.min(maxDx, slideX)),
+          y: this.y + Math.max(minDy, Math.min(maxDy, slideY)),
+          duration: 0.42,
+          ease: 'power3.out',
+        });
+      },
+    });
+
+    if (!fineDesktop.matches) drag.disable();
+    drags.push(drag);
+  });
+
+  fineDesktop.addEventListener('change', (ev) => {
+    drags.forEach((d) => (ev.matches ? d.enable() : d.disable()));
+  });
+}
+
+/* ---------------------------------------------------------
+   7. 绝区零「影画节点 Mindscape Cinema」显影交互
+      - 点击或悬停节点：黑白线稿 -> 全彩显影 + 局部打光 + 切换右侧磨砂信息卡
+   --------------------------------------------------------- */
+function setupMindscapeCinema() {
+  const stage = document.querySelector('[data-mindscape-stage]');
+  if (!stage) return;
+
+  const btns = [...stage.querySelectorAll('[data-ms-node]')];
+  const panels = [...stage.querySelectorAll('[data-ms-panel]')];
+  const toggleBtn = stage.querySelector('[data-ms-toggle-develop]');
+  const devLabel = stage.querySelector('[data-ms-dev-label]');
+
+  const setDeveloped = (developed) => {
+    stage.setAttribute('data-developed', developed ? 'true' : 'false');
+    if (devLabel) {
+      devLabel.textContent = developed
+        ? '当前：全彩显影态（点击切回黑白线稿）'
+        : '当前：黑白线稿态（点击显影全彩）';
+    }
+  };
+
+  const activateNode = (nodeId, accent, develop = true) => {
+    if (accent) stage.setAttribute('data-accent', accent);
+    if (develop) setDeveloped(true);
+
+    btns.forEach((b) => {
+      const active = b.getAttribute('data-ms-node') === nodeId;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    panels.forEach((p) => {
+      const active = p.getAttribute('data-ms-panel') === nodeId;
+      p.classList.toggle('is-active', active);
+      p.hidden = !active;
+    });
+  };
+
+  btns.forEach((btn) => {
+    const id = btn.getAttribute('data-ms-node');
+    const accent = btn.getAttribute('data-ms-accent');
+    btn.addEventListener('click', () => activateNode(id, accent, true));
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') activateNode(id, accent, true);
+    });
+  });
+
+  toggleBtn?.addEventListener('click', () => {
+    const cur = stage.getAttribute('data-developed') === 'true';
+    setDeveloped(!cur);
+  });
+}
+
+/* ---------------------------------------------------------
+   8. Santioni 同款第一人称桌面（HOLD & MOVE 拖动探索教育背景 & 技能）
+   --------------------------------------------------------- */
+function setupSantioniHoldMoveDesk() {
+  const desk = document.querySelector('[data-santioni-desk]');
+  if (!desk) return;
+
+  const hand = desk.querySelector('[data-sd-hand]');
+  const zones = [...desk.querySelectorAll('[data-sd-zone]')];
+  const cards = [...desk.querySelectorAll('[data-sd-card]')];
+  const insets = [...desk.querySelectorAll('[data-sd-inset]')];
+
+  const setZone = (zoneId) => {
+    if (!zoneId) return;
+    desk.setAttribute('data-active-zone', zoneId);
+    zones.forEach((z) => z.classList.toggle('is-active', z.getAttribute('data-sd-zone') === zoneId));
+    insets.forEach((i) => i.classList.toggle('is-active', i.getAttribute('data-sd-inset') === zoneId));
+    cards.forEach((c) => {
+      const active = c.getAttribute('data-sd-card') === zoneId;
+      c.classList.toggle('is-active', active);
+      c.hidden = !active;
+    });
+  };
+
+  zones.forEach((z) => {
+    const id = z.getAttribute('data-sd-zone');
+    z.addEventListener('click', () => setZone(id));
+    z.addEventListener('pointerenter', () => setZone(id));
+  });
+
+  if (hand && !reduced) {
+    const stage = desk.querySelector('.sd-props-stage') || desk;
+    const detectClosestZone = () => {
+      const hr = hand.getBoundingClientRect();
+      const hx = hr.left + hr.width * 0.22;
+      const hy = hr.top + hr.height * 0.35;
+      let bestId = null;
+      let bestDist = Infinity;
+      zones.forEach((z) => {
+        const zr = z.getBoundingClientRect();
+        const zx = zr.left + zr.width / 2;
+        const zy = zr.top + zr.height / 2;
+        const d = Math.hypot(hx - zx, hy - zy);
+        if (d < bestDist) {
+          bestDist = d;
+          bestId = z.getAttribute('data-sd-zone');
+        }
+      });
+      if (bestId) setZone(bestId);
+    };
+
+    Draggable.create(hand, {
+      type: 'x,y',
+      bounds: stage,
+      edgeResistance: 0.85,
+      onDrag: detectClosestZone,
+      onRelease: detectClosestZone,
+    });
+  }
+}
+
+setupHeroToP13Morph();
+setupP14ThenPhoneRise();
+setupMindscapeCinema();
+setupSantioniHoldMoveDesk();
+setupP15TwoPanels();
+setupSantioniGaze();
+setupVinylProgress();
+setupDraggableDialoguePills();
+
+
+================================================================================
+FILE: D:\yubai-memory\site\src\components\comic\NarrativePill.astro
+================================================================================
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  tag: string;
+  text: string;
+  tone?: 'lime' | 'cobalt' | 'alert' | 'surface';
+  revealTrigger?: 'pin-freeze' | 'immediate';
+}
+
+const {
+  tag,
+  text,
+  tone = 'surface',
+  revealTrigger = 'pin-freeze',
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  class:list={['narrative-pill-slot', className]}
+  data-gaze-fg
+  {...rest}
+>
+  <div
+    class:list={['narrative-pill', `narrative-pill--${tone}`]}
+    data-narrative-pill
+    data-draggable-pill
+    data-reveal-trigger={revealTrigger}
+  >
+    <span class:list={['pill-badge', `pill-badge--${tone}`]}>{tag}</span>
+    <span class="pill-copy">{text}</span>
+  </div>
+</div>
+
+<style>
+  .narrative-pill-slot {
+    position: relative;
+    z-index: var(--z-fg);
+    display: inline-block;
+  }
+
+  .narrative-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
+    border: 3px solid var(--ink-primary);
+    box-shadow: 7px 8px 0 color-mix(in srgb, var(--ink-primary) 24%, transparent);
+    max-width: min(40vw, 470px);
+    will-change: transform, opacity, clip-path;
+  }
+
+  /* pin-freeze 模式：仅在定格瞬间从遮罩长出，不随滚动条实时乱弹 */
+  .narrative-pill[data-reveal-trigger='pin-freeze'] {
+    clip-path: inset(0% 100% 0% 0%);
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0) scale(0.97);
+    transition:
+      clip-path 0.42s var(--ease-snap),
+      opacity 0.24s var(--ease-snap),
+      transform 0.42s var(--ease-punch);
+  }
+
+  .narrative-pill[data-reveal-trigger='pin-freeze'].is-revealed,
+  .narrative-pill[data-reveal-trigger='immediate'] {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .pill-badge {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .pill-badge--lime {
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+  }
+
+  .pill-badge--cobalt {
+    background: var(--burst-cobalt);
+    color: var(--bg-surface);
+  }
+
+  .pill-badge--alert {
+    background: var(--burst-alert);
+    color: var(--bg-surface);
+  }
+
+  .pill-badge--surface {
+    background: var(--ink-primary);
+    color: var(--ink-display-light);
+  }
+
+  .pill-copy {
+    font-family: var(--font-zh);
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 767px) {
+    .narrative-pill {
+      max-width: calc(100vw - 40px);
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+    }
+
+    .pill-copy {
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .narrative-pill,
+    .narrative-pill[data-reveal-trigger='pin-freeze'] {
+      clip-path: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+
+================================================================================
+FILE: D:\yubai-memory\site\src\components\comic\PaperPickupLock.astro
+================================================================================
+---
+interface PickupItem {
+  id: string;
+  actLabel: string;
+  title: string;
+  x: number;
+  y: number;
+  rotate: number;
+  tone: 'mist' | 'mint' | 'butter' | 'lilac';
+}
+
+interface Props {
+  items: PickupItem[];
+  image?: string;
+  lockScroll?: boolean;
+}
+
+const {
+  items,
+  image = '/assets/shot-09-pick-papers.webp',
+  lockScroll = true,
+} = Astro.props;
+---
+
+<section
+  class="pickup-lock"
+  data-pickup-lock
+  data-lock-scroll={lockScroll ? 'true' : 'false'}
+  data-locked={lockScroll && items.length > 0 ? 'true' : 'false'}
+  data-total={items.length}
+  aria-label="拾取散落文件以解锁后续篇章"
+>
+  <div class="pickup-hud-bar">
+    <div class="pickup-status-pill">
+      <span class="pickup-dot" aria-hidden="true"></span>
+      <span class="pickup-progress-text" data-pickup-progress>
+        已拾取 0 / {items.length}
+      </span>
+    </div>
+    <div class="pickup-tray" data-pickup-tray aria-live="polite">
+      {
+        items.map((item) => (
+          <span
+            class:list={['tray-chip', `tray-chip--${item.tone}`]}
+            data-tray-chip={item.id}
+            data-picked="false"
+          >
+            {item.actLabel}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="pickup-arena">
+    <img
+      class="pickup-bg"
+      src={image}
+      alt="散落在地面的履历文件"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="pickup-grid-overlay" aria-hidden="true"></div>
+
+    {
+      items.map((item) => (
+        <button
+          type="button"
+          class:list={['paper-hotspot', `paper-hotspot--${item.tone}`]}
+          style={`--px:${item.x}%;--py:${item.y}%;--prot:${item.rotate}deg`}
+          data-pickup-btn={item.id}
+          data-state="unpicked"
+          aria-pressed="false"
+          aria-label={`拾取 ${item.actLabel}：${item.title}`}
+        >
+          <span class="paper-act">{item.actLabel}</span>
+          <span class="paper-title">{item.title}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- 移动端快捷拾取兜底列表（保证 >= 44x44px 触控热区） -->
+  <div class="pickup-mobile-list" aria-label="快捷拾取清单">
+    {
+      items.map((item) => (
+        <button
+          type="button"
+          class:list={['mobile-pickup-btn', `paper-hotspot--${item.tone}`]}
+          data-pickup-btn={item.id}
+          data-state="unpicked"
+          aria-pressed="false"
+        >
+          <span class="paper-act">{item.actLabel}</span>
+          <span class="paper-title">{item.title}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="pickup-unlock-banner" data-pickup-banner hidden>
+    <span class="unlock-badge">UNLOCKED</span>
+    <span class="unlock-copy">资料已收齐！向下滚动进入幕 0–6</span>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-pickup-lock]').forEach((root) => {
+    const total = Number(root.getAttribute('data-total') || '0');
+    const lockScroll = root.getAttribute('data-lock-scroll') === 'true';
+    const progressEl = root.querySelector('[data-pickup-progress]');
+    const bannerEl = root.querySelector('[data-pickup-banner]');
+    const pickedIds = new Set();
+
+    const syncLock = () => {
+      if (!lockScroll) return;
+      const isLocked = root.getAttribute('data-locked') === 'true';
+      document.documentElement.classList.toggle('is-pickup-locked', isLocked);
+    };
+
+    if (lockScroll && total > 0) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && root.getAttribute('data-locked') === 'true') {
+              syncLock();
+            }
+          }
+        },
+        { threshold: 0.45 },
+      );
+      io.observe(root);
+    }
+
+    const markPicked = (id) => {
+      if (!id || pickedIds.has(id)) return;
+      pickedIds.add(id);
+
+      root.querySelectorAll(`[data-pickup-btn="${id}"]`).forEach((btn) => {
+        btn.setAttribute('data-state', 'picked');
+        btn.setAttribute('aria-pressed', 'true');
+        btn.setAttribute('disabled', 'true');
+      });
+
+      const chip = root.querySelector(`[data-tray-chip="${id}"]`);
+      if (chip) chip.setAttribute('data-picked', 'true');
+
+      if (progressEl) {
+        progressEl.textContent = `已拾取 ${pickedIds.size} / ${total}`;
+      }
+
+      if (pickedIds.size >= total) {
+        root.setAttribute('data-locked', 'false');
+        document.documentElement.classList.remove('is-pickup-locked');
+        if (bannerEl) bannerEl.removeAttribute('hidden');
+        root.dispatchEvent(
+          new CustomEvent('comic:pickup-unlocked', {
+            bubbles: true,
+            detail: { total },
+          }),
+        );
+      }
+    };
+
+    root.querySelectorAll('[data-pickup-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-pickup-btn');
+        markPicked(id);
+      });
+    });
+  });
+</script>
+
+<style>
+  :global(html.is-pickup-locked),
+  :global(html.is-pickup-locked body) {
+    overflow: hidden;
+  }
+
+  .pickup-lock {
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    background: var(--bg-canvas);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+    padding: 20px var(--safe-x);
+  }
+
+  .pickup-hud-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: var(--z-fg);
+  }
+
+  .pickup-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--ink-display-light);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .pickup-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--burst-yellow);
+  }
+
+  .pickup-tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tray-chip {
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.35;
+    transform: scale(0.95);
+    transition: opacity 0.24s var(--ease-snap), transform 0.32s var(--ease-punch);
+  }
+
+  .tray-chip[data-picked='true'] {
+    opacity: 1;
+    transform: translateY(-2px) scale(1);
+    box-shadow: 0 3px 0 var(--ink-primary);
+  }
+
+  .tray-chip--mist { background: var(--pastel-mist); color: var(--ink-primary); }
+  .tray-chip--mint { background: var(--pastel-mint); color: var(--ink-primary); }
+  .tray-chip--butter { background: var(--pastel-butter); color: var(--ink-primary); }
+  .tray-chip--lilac { background: var(--pastel-lilac); color: var(--ink-primary); }
+
+  .pickup-arena {
+    position: relative;
+    width: 100%;
+    min-height: 62dvh;
+    border: 3px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--pastel-butter);
+  }
+
+  .pickup-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .pickup-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--ink-primary) 8%, transparent) 1px,
+      transparent 1.25px
+    );
+    background-size: 14px 14px;
+    pointer-events: none;
+  }
+
+  .paper-hotspot {
+    position: absolute;
+    left: var(--px);
+    top: var(--py);
+    min-width: 132px;
+    min-height: 54px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: var(--die-cut) solid var(--bg-surface);
+    outline: 2.5px solid var(--ink-primary);
+    box-shadow: var(--shadow-sticker);
+    display: grid;
+    gap: 2px;
+    text-align: left;
+    transform: translate(-50%, -50%) rotate(var(--prot, 0deg));
+    transition:
+      transform 0.24s var(--ease-out),
+      outline-color 0.2s var(--ease-out),
+      box-shadow 0.24s var(--ease-out),
+      opacity 0.3s var(--ease-out);
+    animation: paper-breathe 2.6s ease-in-out infinite;
+  }
+
+  .paper-hotspot--mist { background: var(--pastel-mist); color: var(--ink-primary); }
+  .paper-hotspot--mint { background: var(--pastel-mint); color: var(--ink-primary); }
+  .paper-hotspot--butter { background: var(--pastel-butter); color: var(--ink-primary); }
+  .paper-hotspot--lilac { background: var(--pastel-lilac); color: var(--ink-primary); }
+
+  .paper-hotspot:hover,
+  .paper-hotspot:focus-visible {
+    outline: 3px solid var(--burst-yellow);
+    box-shadow: var(--shadow-sticker-hover);
+    transform: translate(-50%, calc(-50% - 4px)) rotate(var(--prot, 0deg));
+    animation: none;
+  }
+
+  .paper-hotspot[data-state='picked'] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -95%) skewX(-6deg) scale(0.72) rotate(var(--prot, 0deg));
+    animation: none;
+  }
+
+  .paper-act {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .paper-title {
+    font-family: var(--font-zh);
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+  }
+
+  @keyframes paper-breathe {
+    0%, 100% {
+      box-shadow: var(--shadow-sticker);
+    }
+    50% {
+      box-shadow: 0 10px 20px color-mix(in srgb, var(--burst-cobalt) 22%, transparent);
+    }
+  }
+
+  .pickup-mobile-list {
+    display: none;
+  }
+
+  .pickup-unlock-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: var(--radius-card);
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+    border: 3px solid var(--ink-primary);
+    font-family: var(--font-zh);
+    font-weight: 400;
+  }
+
+  .pickup-unlock-banner[hidden] {
+    display: none;
+  }
+
+  .unlock-badge {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--burst-yellow);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 767px) {
+    .pickup-lock {
+      min-height: auto;
+      padding: 16px 12px;
+    }
+
+    .pickup-arena {
+      min-height: 44dvh;
+    }
+
+    .paper-hotspot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 10px;
+    }
+
+    .paper-title {
+      font-size: 0.78rem;
+    }
+
+    .pickup-mobile-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mobile-pickup-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--ink-primary);
+      display: grid;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .mobile-pickup-btn[data-state='picked'] {
+      opacity: 0.42;
+      text-decoration: line-through;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .paper-hotspot {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+
+================================================================================
+FILE: D:\yubai-memory\site\src\pages\comic-proto.astro
+================================================================================
+---
+import '../styles/tokens.css';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import RecruiterOverlay from '../components/RecruiterOverlay.astro';
+import ComicPanel from '../components/comic/ComicPanel.astro';
+import PanelTag from '../components/comic/PanelTag.astro';
+import NarrativePill from '../components/comic/NarrativePill.astro';
+import PaperPickupLock from '../components/comic/PaperPickupLock.astro';
+import {
+  comicMeta,
+  page13Data,
+  page14Data,
+  page14Phone,
+  page15Data,
+  page16Finisher,
+  mindscapeNodes,
+  postMindscapeBeats,
+  deskExploreData,
+  rushTrioData,
+  pickupItems,
+  exitEndData,
+} from '../data/comicProto';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{comicMeta.routeTitle}</title>
+    <link rel="preload" href="/fonts/hapc/hapc-vinyl.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hapc/hapc-punk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/specimen/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/specimen/space-mono-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/zh/chill-round-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/hero-bg-room.webp" as="image" fetchpriority="high" />
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim-pending');
+        setTimeout(function () {
+          document.documentElement.classList.remove('anim-pending');
+        }, 2500);
+      }
+    </script>
+  </head>
+  <body>
+    <Navbar />
+
+    <main class="proto-main">
+      <!-- =================================================================
+           ACT 0 · STICKY [HERO → PAGE 13] 单图变形剧场（230dvh）
+           - 0%：100% 纯净 Hero 首屏（抱枕趴睡 + 可拖拽贴纸，无分镜线）
+           - 12%→55%：黄蓝双色粗分镜脊线自然滑下切割，同一张 Hero 画面顺滑缩入中央倒梯形独立框，
+                      同时左右两侧独立漫画框（13-A 手机震动 / 13-C 按掉通知）展开
+           - 杜绝双份人物重复与上下硬断层！
+           ================================================================= -->
+      <section class="hero-p13-track" data-hero-p13-track data-stage-section="P13 · HERO 自然入框 / 手机震动 / 按掉通知">
+        <!-- 点击 Hero「Scroll to wake ↓」平滑滚动到此锚点，刚好完整展开第 13 页！ -->
+        <div id="next" class="p13-scroll-anchor" aria-hidden="true"></div>
+
+        <div class="hero-p13-sticky" data-gaze-stage="p13">
+          <!-- 暖白漫画纸底（让图二式的独立漫画框与粗脊线之间透出精致呼吸沟槽） -->
+          <div class="comic-paper-bg" aria-hidden="true"></div>
+
+          <!-- Panel 13-B · 中央倒梯形 = 真实 <Hero /> 本体！（0% 全屏 -> 55% 精准收进中央梯形独立框） -->
+          <div class="p13-hero-shell" data-p13-hero-shell>
+            <Hero />
+            <div class="p13-hero-comic-wash" data-p13-hero-wash aria-hidden="true"></div>
+            <PanelTag
+              code={page13Data.center.code}
+              badge={page13Data.center.badge}
+              tone="ink"
+              position="center-top"
+              class="tag--center-top"
+              data-p13-reveal
+            />
+            <div class="hero-carry-stamp" data-p13-reveal aria-hidden="true">Zzz…</div>
+          </div>
+
+          <!-- Panel 13-A · 左侧独立漫画框：书桌角落 6fps 抽帧震动手机 -->
+          <ComicPanel
+            code={page13Data.left.code}
+            artStyle="2d"
+            class="panel-13a"
+            artClass="art-13a"
+            data-p13-side="left"
+          >
+            <img
+              class="panel-bg-photo panel-bg-photo--13a"
+              src={page13Data.left.image}
+              alt="趴在浅灰白抱枕上熟睡、手指轻搭发光空白手机屏"
+              width={1024}
+              height={1024}
+              loading="eager"
+            />
+            <div class="panel-photo-wash panel-photo-wash--bottom" aria-hidden="true"></div>
+
+            <PanelTag
+              code={page13Data.left.code}
+              badge={page13Data.left.badge}
+              sfx={page13Data.left.sfx}
+              tone="lime"
+              position="top-left"
+              sfxClass="sfx-13a"
+            />
+
+            <div class="panel-footnote footnote-13a">
+              <strong>{page13Data.left.title}</strong>
+              <span>{page13Data.left.sub}</span>
+            </div>
+          </ComicPanel>
+
+          <!-- Panel 13-C · 右侧独立漫画框：瞥一眼反手按掉通知 -->
+          <ComicPanel
+            code={page13Data.right.code}
+            artStyle="2d"
+            class="panel-13c"
+            artClass="art-13c"
+            data-p13-side="right"
+          >
+            <img
+              class="panel-bg-photo panel-bg-photo--13c"
+              src={page13Data.right.image}
+              alt="头埋回抱枕，右手反手按掉发光手机"
+              width={768}
+              height={1376}
+              loading="eager"
+            />
+            <div class="panel-photo-wash panel-photo-wash--bottom" aria-hidden="true"></div>
+
+            <PanelTag
+              code={page13Data.right.code}
+              badge={page13Data.right.badge}
+              sfx={page13Data.right.sfx}
+              tone="cobalt"
+              position="top-right"
+              class="tag--right-top"
+              sfxClass="sfx-13c"
+            />
+
+            <div class="panel-footnote footnote-13c">
+              <strong>{page13Data.right.title}</strong>
+              <span>{page13Data.right.sub}</span>
+            </div>
+          </ComicPanel>
+
+          <!-- 图二核心结构 Layer A：三个独立闭合漫画框的锐利细墨框线（独立于粗脊线） -->
+          <svg
+            class="panel-borders-svg"
+            viewBox="0 0 1440 1000"
+            preserveAspectRatio="none"
+            data-p13-borders
+            aria-hidden="true"
+          >
+            <!-- 左独立漫画框 -->
+            <polygon points="23,32 282,32 481,945 23,945" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="miter" />
+            <!-- 中独立漫画框（Hero 梯形） -->
+            <polygon points="334,32 1117,32 901,945 541,945" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="miter" />
+            <!-- 右独立漫画框 -->
+            <polygon points="1172,32 1417,32 1417,945 959,945" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="miter" />
+          </svg>
+
+          <!-- 图二核心结构 Layer B：全局黄蓝连续粗脊骨（滚动驱动的视觉链接，顶部 21.5%/79.5% -> 底部 35.5%/64.5%） -->
+          <svg
+            class="spine-svg"
+            viewBox="0 0 1440 1000"
+            preserveAspectRatio="none"
+            data-spine-svg="p13"
+            aria-hidden="true"
+          >
+            <g fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="square">
+              <path data-p13-spine="left-core" d="M309.6 0 L511.2 1000" />
+              <path data-p13-spine="right-core" d="M1144.8 0 L928.8 1000" />
+            </g>
+            <!-- 全局黄蓝双色动能光条 -->
+            <g fill="none" stroke-width="4.5" stroke-linecap="round">
+              <path data-p13-spine="left-glow" stroke="#D2F400" d="M309.6 0 L511.2 1000" />
+              <path data-p13-spine="right-glow" stroke="#3B6EE8" d="M1144.8 0 L928.8 1000" />
+            </g>
+          </svg>
+
+          <!-- P13 底部左脊线暗色圆锚点（上半圆落于 P13 底，下半圆精准接续于 P14 顶） -->
+          <div class="seam-circle seam-circle--p13-bottom" data-p13-node aria-hidden="true">
+            <span class="sac-ring"></span>
+            <span class="sac-time">13:14</span>
+          </div>
+
+          <!-- 第 13 页跨分镜线悬浮圆角横条（严格对齐图二位置） -->
+          <NarrativePill
+            tag={page13Data.pillTopLeft.tag}
+            text={page13Data.pillTopLeft.text}
+            tone="lime"
+            revealTrigger="immediate"
+            class="straddle-pill pill-13-tl"
+            data-p13-pill="left"
+          />
+
+          <NarrativePill
+            tag={page13Data.pillBottomRight.tag}
+            text={page13Data.pillBottomRight.text}
+            tone="cobalt"
+            revealTrigger="immediate"
+            class="straddle-pill pill-13-br"
+            data-p13-pill="right"
+          />
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT 1 · STICKY [PAGE 14 完整展示 → 巨型倾斜手机升起] 剧场（290dvh）
+           - 承接 P13 底部 (35.5%, 64.5%) 黄蓝双粗脊线 -> Y 字汇聚 -> 底端 (40%)
+           - 0%→40%：完整呈现 P14 三格独立漫画框 + 黄蓝 Y 字动能脊线 + 左右字幕条
+           - 44%→84%：待 P14 完全展示后，巨型倾斜手机 (-11deg) 从底部升起压在 P14 之上，
+                      背后左右射出双警报横条！
+           ================================================================= -->
+      <section class="p14-phone-track" id="page-14" data-p14-phone-track data-stage-section="P14 · Y 字分叉完整展示 → 巨型手机升起">
+        <div class="p14-phone-sticky" data-gaze-stage="p14">
+          <div class="comic-paper-bg" aria-hidden="true"></div>
+
+          <!-- P14 三格独立漫画框主体（手机升起时整层轻压暗退后） -->
+          <div class="p14-scene" data-p14-scene>
+            <!-- Panel 14-A · 顶部 V 型独立漫画框：房间角落特写 -->
+            <article class="c-panel panel-14a" data-gaze-panel>
+              <div class="c-panel-art art-14a" data-gaze-art>
+                <img
+                  class="panel-bg-photo panel-bg-photo--14a"
+                  src={page14Data.topV.image}
+                  alt="正午斜光下的黑胶唱片墙、桌面文件与极简小座钟"
+                  width={1376}
+                  height={768}
+                  loading="lazy"
+                />
+                <div class="panel-photo-wash panel-photo-wash--bottom" aria-hidden="true"></div>
+                <div class="panel-corner-tag tag--ink tag--v-top">
+                  <span>{page14Data.topV.code}</span>
+                  <span>{page14Data.topV.badge}</span>
+                </div>
+                <div class="rc-copy rc-copy--photo">
+                  <strong>{page14Data.topV.title}</strong>
+                  <span>{page14Data.topV.sub}</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Panel 14-B · Y 字左独立漫画框：13:14? WAIT... -->
+            <article class="c-panel panel-14b" data-gaze-panel>
+              <div class="c-panel-art art-14b" data-gaze-art>
+                <img
+                  class="panel-bg-photo panel-bg-photo--14b"
+                  src={page14Data.left.image}
+                  alt="迷糊刚醒在桌面摸索，银框眼镜正挂在耳机上"
+                  width={896}
+                  height={1152}
+                  loading="lazy"
+                />
+                <div class="panel-photo-wash panel-photo-wash--bottom" aria-hidden="true"></div>
+                <div class="panel-corner-tag tag--cobalt tag--left-bot">
+                  <span>{page14Data.left.code}</span>
+                  <span>{page14Data.left.badge}</span>
+                </div>
+                <div class="stall-core stall-core--photo">
+                  <div class="stall-clock" data-boil>13:14?</div>
+                  <div class="panel-sfx sfx-14b">{page14Data.left.sfx}</div>
+                  <div class="panel-footnote footnote-14b">
+                    <strong>{page14Data.left.title}</strong>
+                    <span>{page14Data.left.sub}</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Panel 14-C · Y 字右独立漫画框：SNAP!! 猛抬头眼镜滑落 -->
+            <article class="c-panel panel-14c" data-gaze-panel>
+              <div class="c-panel-art art-14c" data-gaze-art>
+                <img
+                  class="panel-bg-photo panel-bg-photo--14c"
+                  src={page14Data.right.image}
+                  alt="双手撑桌猛然惊醒抬头，银框眼镜略歪"
+                  width={1024}
+                  height={1024}
+                  loading="lazy"
+                />
+                <div class="panel-photo-wash panel-photo-wash--bottom" aria-hidden="true"></div>
+                <div class="panel-corner-tag tag--alert tag--right-bot">
+                  <span>{page14Data.right.code}</span>
+                  <span>{page14Data.right.badge}</span>
+                </div>
+                <div class="snap-core snap-core--photo">
+                  <div class="panel-sfx sfx-14c">{page14Data.right.sfx}</div>
+                  <div class="panel-footnote footnote-14c">
+                    <strong>{page14Data.right.title}</strong>
+                    <span>{page14Data.right.sub}</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- P14 三个独立闭合漫画框的细墨框线 -->
+            <svg class="panel-borders-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="541,28 899,28 801,425 720,525 639,425" fill="none" stroke="#18181B" stroke-width="3.2" />
+              <polygon points="23,28 481,28 593,452 685,565 547,965 23,965" fill="none" stroke="#18181B" stroke-width="3.2" />
+              <polygon points="959,28 1417,28 1417,965 608,965 752,565 844,452" fill="none" stroke="#18181B" stroke-width="3.2" />
+            </svg>
+
+            <!-- P14 连续粗脊骨（原坐标承接 511.2 & 928.8 -> Y 汇聚 720,560 -> 贯通底端 576,1000） -->
+            <svg
+              class="spine-svg"
+              viewBox="0 0 1440 1000"
+              preserveAspectRatio="none"
+              data-spine-svg="p14"
+              aria-hidden="true"
+            >
+              <g fill="none" stroke="#18181B" stroke-width="15" stroke-linejoin="miter" stroke-linecap="square">
+                <path d="M511.2 0 L619.2 440 L720 560 L576 1000" />
+                <path d="M928.8 0 L820.8 440 L720 560" />
+              </g>
+              <!-- 全局黄蓝双色动能线：左臂黄 -> 汇合主干左缘黄；右臂蓝 -> 汇合主干右缘蓝 -->
+              <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                <path data-p14-spine="left-glow" stroke="#FFD23F" d="M511.2 0 L619.2 440 L717 560 L573 1000" />
+                <path data-p14-spine="right-glow" stroke="#2255E8" d="M928.8 0 L820.8 440 L723 560 L579 1000" />
+              </g>
+            </svg>
+
+            <!-- 承接 P13 底部暗色圆锚点的上半圆，视觉无缝拼成完整一圆 -->
+            <div class="seam-circle seam-circle--p14-top" aria-hidden="true">
+              <span class="sac-ring"></span>
+              <span class="sac-time">13:14</span>
+            </div>
+
+            <!-- Y 字汇聚黄蓝菱形节点 -->
+            <div class="spine-y-spark" data-p14-y aria-hidden="true"></div>
+
+            <!-- P14 左右破边圆角横条 -->
+            <NarrativePill
+              tag={page14Data.pillLeft.tag}
+              text={page14Data.pillLeft.text}
+              tone="cobalt"
+              revealTrigger="immediate"
+              class="straddle-pill pill-14-l"
+              data-p14-pill="left"
+            />
+
+            <NarrativePill
+              tag={page14Data.pillRight.tag}
+              text={page14Data.pillRight.text}
+              tone="alert"
+              revealTrigger="immediate"
+              class="straddle-pill pill-14-r"
+              data-p14-pill="right"
+            />
+          </div>
+
+          <!-- P14 完整展示后升起的前景层：巨型倾斜手机 + 左右双警报圆角横条（图三） -->
+          <div class="p14-phone-overlay" data-p14-phone-overlay>
+            <div class="p15-bar-slot p15-bar-slot--tr" data-p14-bar="tr">
+              <div class="p15-bar p15-bar--tr" data-draggable-pill>
+                <span class="p15-bar-dot"></span>
+                <span>{page14Phone.pillTopRight}</span>
+              </div>
+            </div>
+            <div class="p15-bar-slot p15-bar-slot--bl" data-p14-bar="bl">
+              <div class="p15-bar p15-bar--bl" data-draggable-pill>
+                <span class="p15-bar-dot"></span>
+                <span>{page14Phone.pillBottomLeft}</span>
+              </div>
+            </div>
+
+            <div class="giant-phone-wrap">
+              <div class="giant-phone" data-phone-shell>
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen" data-phone-screen>
+                  <div class="ps-status">
+                    <span>13:14</span>
+                    <span class="ps-batt">4%</span>
+                  </div>
+                  <div class="ps-clock-big">{page14Phone.time}</div>
+                  <div class="ps-date">{page14Phone.date}</div>
+
+                  <div class="ps-notif">
+                    <div class="ps-notif-head">
+                      <span class="ps-dot"></span>
+                      <span>{page14Phone.app}</span>
+                      <span class="ps-now">刚刚</span>
+                    </div>
+                    <strong class="ps-notif-title">{page14Phone.heading}</strong>
+                    <p class="ps-notif-body">{page14Phone.detail}</p>
+                  </div>
+
+                  <div class="ps-alert-chip">{page14Phone.alertBanner}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT 2 · 绝区零「影画节点 Mindscape Cinema」（置于 P14 警报与 P15 收拾之间）
+           - 入场默认高对比黑白线稿，点击/悬停左侧 01-04 胶片节点显影为全彩 + 局部打光
+           - 右侧深色磨砂信息卡清晰展示个人资料，不抢插画风头
+           ================================================================= -->
+      <div class="jagged-divider" data-jagged aria-hidden="true">
+        <svg viewBox="0 0 1440 92" preserveAspectRatio="none">
+          <path class="jag-blue" d="M0 32 L180 68 L280 20 L520 70 L640 18 L900 72 L1030 22 L1260 66 L1440 28" />
+          <path class="jag-yellow" d="M0 38 L180 74 L280 26 L520 76 L640 24 L900 78 L1030 28 L1260 72 L1440 34" />
+          <path class="jag-ink" d="M0 35 L180 71 L280 23 L520 73 L640 21 L900 75 L1030 25 L1260 69 L1440 31" />
+        </svg>
+      </div>
+
+      <section
+        class="mindscape-stage"
+        id="mindscape-cinema"
+        data-mindscape-stage
+        data-accent="cobalt"
+        data-developed="false"
+        data-stage-section="ACT 2 · 绝区零影画节点（01–04 显影交互）"
+      >
+        <div class="ms-bg-layer" aria-hidden="true">
+          <img
+            class="ms-portrait-img"
+            src={page16Finisher.image}
+            alt="主角 2D 影画特写"
+            width={1024}
+            height={1024}
+            loading="lazy"
+          />
+          <div class="ms-halftone" aria-hidden="true"></div>
+          <div class="ms-spotlight" aria-hidden="true"></div>
+          <div class="ms-vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="ms-shell">
+          <!-- 左侧：胶片齿孔节点栏（01–04） -->
+          <aside class="ms-film-rail" aria-label="影画信息节点">
+            <div class="ms-rail-head">
+              <span class="ms-rail-kicker">MINDSCAPE CINEMA</span>
+              <span class="ms-rail-sub">点击 / 悬停节点显影全彩资料</span>
+            </div>
+
+            <div class="ms-node-list" role="tablist" aria-label="个人信息节点">
+              {
+                mindscapeNodes.map((node, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={['ms-node-btn', `ms-node-btn--${node.accent}`, idx === 0 && 'is-active']}
+                    data-ms-node={node.id}
+                    data-ms-accent={node.accent}
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span class="ms-sprockets" aria-hidden="true">
+                      <i></i><i></i><i></i>
+                    </span>
+                    <span class="ms-node-num">{node.num}</span>
+                    <span class="ms-node-titles">
+                      <strong>{node.zh}</strong>
+                      <small>{node.en}</small>
+                    </span>
+                    <span class="ms-node-arrow" aria-hidden="true">→</span>
+                  </button>
+                ))
+              }
+            </div>
+
+            <button type="button" class="ms-toggle-develop" data-ms-toggle-develop>
+              <span class="ms-dev-dot"></span>
+              <span data-ms-dev-label>当前：黑白线稿态（点击显影全彩）</span>
+            </button>
+          </aside>
+
+          <!-- 中央：可拖拽爆发台词弹幕 + 前置全身衔接提示 -->
+          <div class="ms-center-stage">
+            <div class="ms-pre-slot-pill">
+              <span>PRE-BEAT // 前置全身分镜衔接位（惊醒弹射起身冲向门口）</span>
+            </div>
+
+            <div class="fin-slam-pill ms-slam-pill" data-draggable-pill>
+              <span class="fin-slam-zh">{page16Finisher.slamZh}</span>
+              <span class="fin-slam-meta">14:30 INTERVIEW // 76 MIN</span>
+            </div>
+          </div>
+
+          <!-- 右侧：深色磨砂信息卡（高可读性承载自我介绍） -->
+          <div class="ms-info-deck">
+            {
+              mindscapeNodes.map((node, idx) => (
+                <article
+                  class:list={['ms-info-card', `ms-info-card--${node.accent}`, idx === 0 && 'is-active']}
+                  data-ms-panel={node.id}
+                  role="tabpanel"
+                  hidden={idx !== 0}
+                >
+                  <div class="ms-card-top">
+                    <span class="ms-card-code">SELF-INTRO {node.num} // {node.en}</span>
+                    <span class="ms-card-status">ABOUT ME</span>
+                  </div>
+                  <h2 class="ms-card-title">{node.headline}</h2>
+                  <p class="ms-card-summary">{node.summary}</p>
+                  <ul class="ms-card-bullets">
+                    {node.bullets.map((b) => <li>{b}</li>)}
+                  </ul>
+                  <div class="ms-card-tags">
+                    {node.tags.map((t) => <span class="ms-tag-chip">{t}</span>)}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT 2.5 · 影画后三连过渡分镜（扶正眼镜 → 再看一眼手机 → 转头看向书桌）
+           ================================================================= -->
+      <section class="beats-strip" data-stage-section="ACT 2.5 · 扶正眼镜 → 确认手机 → 转头看桌">
+        <div class="beats-grid">
+          {
+            postMindscapeBeats.map((beat) => (
+              <article class={`beat-card beat-card--${beat.tone}`}>
+                <div class="beat-head">
+                  <span class="beat-code">{beat.code}</span>
+                  <span class="beat-badge">{beat.badge}</span>
+                </div>
+                <h3 class="beat-title">{beat.title}</h3>
+                <p class="beat-sub">{beat.sub}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT 3 · Santioni 同款第一人称交互桌面（HOLD & MOVE 探索教育背景与技能特长）
+           ================================================================= -->
+      <section
+        class="santioni-desk"
+        id="desk-explore"
+        data-santioni-desk
+        data-active-zone="edu"
+        data-stage-section="ACT 3 · 第一人称书桌（HOLD & MOVE 教育背景 & 技能）"
+      >
+        <div class="sd-wood-grain" aria-hidden="true"></div>
+
+        <!-- 左上角：Santioni 同款极简白色矩形叙事条 -->
+        <div class="sd-narrative-box" data-draggable-pill>
+          <span class="sd-narr-tag">FIRST-PERSON DESK</span>
+          <p>{deskExploreData.narrativeTop}</p>
+        </div>
+
+        <!-- 桌面两个实体探索区域（左：教育背景；右：技能特长） -->
+        <div class="sd-props-stage">
+          {
+            deskExploreData.zones.map((zone, idx) => (
+              <button
+                type="button"
+                class:list={['sd-zone-hotspot', `sd-zone-hotspot--${zone.accent}`, idx === 0 && 'is-active']}
+                style={`--zx:${zone.x}%;--zy:${zone.y}%;`}
+                data-sd-zone={zone.id}
+              >
+                <img class="sd-zone-prop" src={zone.propImage} alt={zone.propLabel} loading="lazy" />
+                <span class="sd-zone-label">
+                  <strong>{zone.badge}</strong>
+                  <small>{zone.propLabel}</small>
+                </span>
+              </button>
+            ))
+          }
+
+          <!-- 第一人称手部 + Santioni 同款 HOLD & MOVE 拖拽手柄 -->
+          <div class="sd-hand-rig" data-sd-hand>
+            <svg class="sd-hand-svg" viewBox="0 0 260 200" aria-hidden="true">
+              <path
+                d="M250,195 L155,142 C132,128 112,112 92,98 C74,86 58,82 44,92 C35,99 42,114 58,122 L88,136 C68,134 48,136 42,148 C37,158 50,168 72,168 L108,166 C94,174 86,184 94,192 C104,200 132,194 156,186 L236,198 Z"
+                fill="#E8C6AE"
+                stroke="#18181B"
+                stroke-width="4"
+                stroke-linejoin="round"
+              />
+              <path d="M168,148 C180,154 190,166 196,178" fill="none" stroke="#18181B" stroke-width="5" stroke-linecap="round" />
+            </svg>
+            <div class="sd-hold-circle" data-sd-handle>
+              <span>HOLD &amp;<br />MOVE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 左下角：Santioni 同款画中画小分镜框 + 详情展示卡 -->
+        <div class="sd-bottom-dock">
+          <div class="sd-inset-frame" aria-hidden="true">
+            {
+              deskExploreData.zones.map((zone, idx) => (
+                <img
+                  class:list={['sd-inset-img', idx === 0 && 'is-active']}
+                  data-sd-inset={zone.id}
+                  src={zone.propImage}
+                  alt=""
+                  loading="lazy"
+                />
+              ))
+            }
+            <span class="sd-inset-tag">INSET VIEW</span>
+          </div>
+
+          <div class="sd-detail-deck">
+            {
+              deskExploreData.zones.map((zone, idx) => (
+                <article
+                  class:list={['sd-detail-card', idx === 0 && 'is-active']}
+                  data-sd-card={zone.id}
+                  hidden={idx !== 0}
+                >
+                  <div class="sd-card-head">
+                    <span class={`sd-badge sd-badge--${zone.accent}`}>{zone.badge}</span>
+                    <h3>{zone.title}</h3>
+                    <p class="sd-school">{zone.school}</p>
+                  </div>
+                  <ul class="sd-bullets">
+                    {zone.highlights.map((h) => <li>{h}</li>)}
+                  </ul>
+                  <div class="sd-chips">
+                    {zone.chips.map((c) => <span>{c}</span>)}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT 4 · 出门冲刺三连（拿资料拿电脑 → 穿鞋 → 摔倒）+ 完整双分镜页
+           ================================================================= -->
+      <section class="rush-trio-strip" data-stage-section="ACT 4 · 拿资料电脑 → 穿鞋 → 摔倒">
+        <div class="rush-trio-grid">
+          {
+            rushTrioData.panels.map((p) => (
+              <article class="rush-card">
+                <div class="rush-media">
+                  <img src={p.image} alt={p.title} loading="lazy" />
+                  <span class="rush-code">{p.code} // {p.badge}</span>
+                </div>
+                <div class="rush-copy">
+                  <strong>{p.title}</strong>
+                  <p>{p.sub}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT 4B · PAGE 15 双分镜满屏页（狂扫桌面 × 扑倒甩飞文件）
+           ================================================================= -->
+      <section class="sheet-15" id="page-15" data-gaze-stage="p15" data-stage-section="P15 · 双分镜：收拾东西 × 3D 画风视频">
+        <div class="comic-paper-bg" aria-hidden="true"></div>
+
+        <!-- Panel 15-A · 左斜切独立漫画框：手忙脚乱收拾东西 -->
+        <article class="c-panel panel-15a" data-gaze-panel data-p15-panel="left">
+          <div class="c-panel-art art-15a" data-gaze-art>
+            <img
+              class="pack-bg-img"
+              src={page15Data.left.image}
+              alt="深木桌上摊开的 4 份色标简历资料"
+              width={1376}
+              height={768}
+              loading="lazy"
+            />
+            <div class="pack-wash" aria-hidden="true"></div>
+            <div class="halftone-layer"></div>
+
+            <div class="panel-corner-tag tag--yellow tag--15a">
+              <span>{page15Data.left.code}</span>
+              <span>{page15Data.left.badge}</span>
+            </div>
+
+            <!-- 真实 P2 透明道具错层飞入（随鼠标 2.5D 深度晃动） -->
+            <div class="pack-props-layer" data-gaze-fg>
+              <img
+                class="pack-prop pack-prop--tote"
+                src="/assets/prop-tote-jojo.png"
+                alt=""
+                width={680}
+                height={800}
+                loading="lazy"
+                aria-hidden="true"
+              />
+              <img
+                class="pack-prop pack-prop--ipad"
+                src="/assets/prop-ipad-stickers.png"
+                alt=""
+                width={760}
+                height={580}
+                loading="lazy"
+                aria-hidden="true"
+              />
+              <img
+                class="pack-prop pack-prop--sheet1"
+                src="/assets/prop-paper-sheet-1.png"
+                alt=""
+                width={627}
+                height={752}
+                loading="lazy"
+                aria-hidden="true"
+              />
+              <img
+                class="pack-prop pack-prop--sheet2"
+                src="/assets/prop-paper-sheet-2.png"
+                alt=""
+                width={600}
+                height={752}
+                loading="lazy"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div class="panel-sfx sfx-15a">{page15Data.left.sfx}</div>
+
+            <div class="pack-card">
+              <strong>{page15Data.left.title}</strong>
+              <p>{page15Data.left.sub}</p>
+              <ul class="pack-checklist">
+                {
+                  page15Data.left.checklist.map((item) => (
+                    <li class={`leg-pill leg-pill--${item.color}`}>
+                      <span class="leg-dot"></span>
+                      <span>{item.label}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel 15-B · 右斜切独立漫画框：3D 画风视频分镜位（衔接三渲二 P5R 总攻击特写） -->
+        <article class="c-panel panel-15b" data-gaze-panel data-p15-panel="right">
+          <div class="c-panel-art art-15b" data-gaze-art data-video-slot>
+            <img
+              class="panel-bg-photo panel-bg-photo--15b"
+              src={page15Data.right.image}
+              alt="倾斜广角扑倒抢救飞散的 4 份无字文件"
+              width={1024}
+              height={1024}
+              loading="lazy"
+            />
+            <div class="panel-photo-wash panel-photo-wash--hud" aria-hidden="true"></div>
+
+            <div class="panel-corner-tag tag--cobalt tag--15b">
+              <span>{page15Data.right.code}</span>
+              <span>{page15Data.right.badge}</span>
+            </div>
+
+            <!-- 3D 视频取景框 HUD（轻量保留四角信息，不遮挡主体动作） -->
+            <div class="v3d-hud v3d-hud--photo">
+              <div class="v3d-hud-top">
+                <span class="v3d-rec"><span class="v3d-rec-dot"></span>{page15Data.right.hudTop}</span>
+                <span class="v3d-tc">00:13:14:08</span>
+              </div>
+
+              <div class="v3d-hud-bottom">
+                <span class="v3d-next-chip">{page15Data.right.ctaTag}</span>
+                <span class="v3d-res">3D PBR // HERO × ZZZ</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- P15 两个独立闭合漫画框细墨框线 -->
+        <svg class="panel-borders-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="23,30 547,30 399,965 23,965" fill="none" stroke="#18181B" stroke-width="3.2" />
+          <polygon points="608,30 1417,30 1417,965 459,965" fill="none" stroke="#18181B" stroke-width="3.2" />
+        </svg>
+
+        <!-- P15 全局黄蓝连续粗脊骨（原坐标承接 P14 底端 x=576 -> 428，全局黄蓝不中断！） -->
+        <svg
+          class="spine-svg"
+          viewBox="0 0 1440 1000"
+          preserveAspectRatio="none"
+          data-spine-svg="p15"
+          aria-hidden="true"
+        >
+          <g fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="square">
+            <path d="M576 0 L428 1000" />
+          </g>
+          <g fill="none" stroke-width="4.5" stroke-linecap="round">
+            <path data-p15-spine="left-glow" stroke="#FFD23F" d="M573 0 L425 1000" />
+            <path data-p15-spine="right-glow" stroke="#2255E8" d="M579 0 L431 1000" />
+          </g>
+        </svg>
+      </section>
+
+      <!-- =================================================================
+           ACT 5 · 捡文件交互 → 起身 → 走出家门 → END
+           ================================================================= -->
+      <section class="pickup-end-wrap" data-stage-section="ACT 5 · 拾取 4 份文件 → 起身出门 → END">
+        <PaperPickupLock
+          items={pickupItems}
+          image="/assets/shot-03-trip-fall-3d.jpg"
+          lockScroll={false}
+        />
+
+        <div class="exit-end-grid">
+          <article class="exit-card">
+            <span class="exit-code">{exitEndData.standUp.code} // {exitEndData.standUp.badge}</span>
+            <h3>{exitEndData.standUp.title}</h3>
+            <p>{exitEndData.standUp.sub}</p>
+          </article>
+          <article class="exit-card exit-card--end">
+            <span class="exit-code">{exitEndData.walkOut.code} // {exitEndData.walkOut.badge}</span>
+            <h3>{exitEndData.walkOut.title}</h3>
+            <p>{exitEndData.walkOut.sub}</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="proto-footer-bar">
+        <a class="foot-btn" href="/story/">进入后续七幕叙事框架（Act 00–06） →</a>
+        <a class="foot-btn" href="#hero">回到顶部 Hero 首屏重看一遍</a>
+      </div>
+    </main>
+
+    <RecruiterOverlay />
+
+    <!-- DESIGN-SPEC 4.2 · 故事幕底部黑胶迷你进度胶囊（Hero 首屏自动隐藏，进入漫画态后浮现） -->
+    <aside class="vinyl-pill" aria-label="故事进度" data-vinyl-pill>
+      <svg class="vinyl-disc" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="12.5" fill="#18181B" stroke="#FAF8F3" stroke-width="1.5" />
+        <circle cx="14" cy="14" r="8" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+        <circle cx="14" cy="14" r="3.6" fill="#FFD23F" />
+        <circle cx="14" cy="14" r="1.2" fill="#18181B" />
+      </svg>
+      <div class="vinyl-meta">
+        <span class="vinyl-label" data-vinyl-label>P13 · HERO 自然入框</span>
+        <span class="vinyl-bar"><span class="vinyl-fill" data-vinyl-fill></span></span>
+      </div>
+      <span class="vinyl-clock">13:14</span>
+    </aside>
+
+    <script>
+      import '../scripts/hero.js';
+      import '../scripts/comic-proto.js';
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(html.is-recruiter),
+  :global(html.is-recruiter body) {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  /* 公共漫画浅灰潮玩网格底 */
+  .comic-paper-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(rgba(20, 21, 24, 0.05) 1px, transparent 1.25px);
+    background-size: 14px 14px;
+    pointer-events: none;
+  }
+
+  /* =====================================================================
+     ACT 0 · STICKY [HERO → PAGE 13] 单图自然入框剧场（230dvh）
+     ===================================================================== */
+  .hero-p13-track {
+    position: relative;
+    height: 230vh;
+    height: 230dvh;
+  }
+
+  .p13-scroll-anchor {
+    position: absolute;
+    top: 112vh;
+    top: 112dvh;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .hero-p13-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg-canvas);
+  }
+
+  /* 中央 Hero 容器：0% 时完全满屏，滚动后被 clip-path 自然收进图二中央梯形独立框 */
+  .p13-hero-shell {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    will-change: clip-path;
+  }
+
+  .p13-hero-comic-wash {
+    position: absolute;
+    inset: 0;
+    z-index: 35;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(circle at 50% 48%, transparent 44%, rgba(24, 24, 27, 0.24) 100%),
+      radial-gradient(rgba(24, 24, 27, 0.14) 1.2px, transparent 1.5px);
+    background-size: 100% 100%, 12px 12px;
+  }
+
+  /* 所有独立漫画框：精准使用带边距的 polygon 坐标，配合 panel-borders-svg 形成图二风格独立框 */
+  .c-panel {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    will-change: transform, opacity, filter;
+    transition: filter 0.35s var(--ease-out);
+  }
+
+  [data-gaze-stage].has-hover-panel .c-panel:not(.is-hovered) {
+    filter: brightness(0.93) saturate(0.95);
+  }
+
+  .c-panel.is-hovered {
+    filter: brightness(1.03) saturate(1.05);
+  }
+
+  /* P13 左右独立漫画框（与粗脊骨保持精致暖白沟槽） */
+  .panel-13a {
+    clip-path: polygon(1.6% 3.2%, 19.6% 3.2%, 33.4% 94.5%, 1.6% 94.5%);
+    z-index: 6;
+    opacity: 0;
+  }
+
+  .panel-13c {
+    clip-path: polygon(81.4% 3.2%, 98.4% 3.2%, 98.4% 94.5%, 66.6% 94.5%);
+    z-index: 6;
+    opacity: 0;
+  }
+
+  /* P14 三个独立漫画框 */
+  .panel-14a {
+    clip-path: polygon(37.6% 2.8%, 62.4% 2.8%, 55.6% 42.5%, 50% 52.5%, 44.4% 42.5%);
+    z-index: 6;
+  }
+
+  .panel-14b {
+    clip-path: polygon(1.6% 2.8%, 33.4% 2.8%, 41.2% 45.2%, 47.6% 56.5%, 38.0% 96.5%, 1.6% 96.5%);
+    z-index: 5;
+  }
+
+  .panel-14c {
+    clip-path: polygon(66.6% 2.8%, 98.4% 2.8%, 98.4% 96.5%, 42.2% 96.5%, 52.2% 56.5%, 58.6% 45.2%);
+    z-index: 5;
+  }
+
+  /* P15 两个独立漫画框 */
+  .panel-15a {
+    clip-path: polygon(1.6% 3%, 38.0% 3%, 27.7% 96.5%, 1.6% 96.5%);
+    z-index: 6;
+  }
+
+  .panel-15b {
+    clip-path: polygon(42.2% 3%, 98.4% 3%, 98.4% 96.5%, 31.9% 96.5%);
+    z-index: 6;
+  }
+
+  /* 格内画布层：放大 1.09 留出 Santioni GazeParallax 反向深景位移余量 */
+  .c-panel-art {
+    position: absolute;
+    inset: -4.5%;
+    width: 109%;
+    height: 109%;
+    will-change: transform;
+    overflow: hidden;
+  }
+
+  .halftone-layer {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(24, 24, 27, 0.14) 1.35px, transparent 1.6px);
+    background-size: 10px 10px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .halftone-layer--light {
+    background-image: radial-gradient(rgba(250, 248, 243, 0.2) 1.4px, transparent 1.6px);
+    opacity: 0.34;
+  }
+
+  /* 图二两层线条 SVG：独立框细墨线 (z-20) + 全局黄蓝粗脊骨 (z-24) */
+  .panel-borders-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  [data-p13-borders] {
+    opacity: 0;
+  }
+
+  .spine-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 24;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* 跨页暗色圆锚点（P13 底部半圆 + P14 顶部半圆精准对拼） */
+  .seam-circle {
+    position: absolute;
+    left: 35.5%;
+    z-index: 26;
+    width: clamp(78px, 7.2vw, 108px);
+    height: clamp(78px, 7.2vw, 108px);
+    border-radius: 50%;
+    background: var(--ink-primary);
+    border: 4px solid var(--bg-surface);
+    box-shadow: 0 0 0 4px var(--ink-primary), 0 12px 28px rgba(24, 24, 27, 0.32);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .seam-circle--p13-bottom {
+    bottom: 0;
+    transform: translate(-50%, 50%);
+    opacity: 0;
+  }
+
+  .seam-circle--p14-top {
+    top: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .sac-ring {
+    position: absolute;
+    inset: 7px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 210, 63, 0.72);
+    animation: spin-slow 12s linear infinite;
+  }
+
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+
+  .sac-time {
+    font-family: var(--font-mono);
+    font-size: clamp(0.74rem, 1vw, 0.92rem);
+    font-weight: 700;
+    color: var(--burst-yellow);
+    letter-spacing: 0.04em;
+  }
+
+  /* Y 字汇聚节点（黄蓝撞色菱形，保持全局黄蓝视觉纪律） */
+  .spine-y-spark {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    z-index: 26;
+    width: 28px;
+    height: 28px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: linear-gradient(135deg, var(--burst-yellow) 0% 50%, var(--burst-cobalt) 50% 100%);
+    border: 4px solid var(--bg-surface);
+    box-shadow: 0 0 0 3px var(--ink-primary);
+    pointer-events: none;
+  }
+
+  /* 角落模切号签 */
+  .panel-corner-tag {
+    position: absolute;
+    z-index: 38;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 2.5px solid var(--bg-surface);
+    outline: 2px solid var(--ink-primary);
+    outline-offset: -4px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 5px 12px rgba(24, 24, 27, 0.22);
+  }
+
+  .panel-corner-tag span:last-child {
+    font-family: var(--font-zh);
+    font-weight: 400;
+  }
+
+  .tag--yellow { top: 8%; left: 6%; background: var(--burst-yellow); color: var(--ink-primary); transform: rotate(-3deg); }
+  .tag--ink { background: var(--ink-primary); color: var(--ink-display-light); }
+  .tag--cobalt { background: var(--burst-cobalt); color: var(--ink-display-light); }
+  .tag--alert { background: var(--burst-alert); color: var(--ink-display-light); }
+
+  .tag--center-top { top: 6.5%; left: 50%; transform: translateX(-50%) rotate(-1.5deg); opacity: 0; }
+  .tag--right-top { top: 13%; right: 5.5%; transform: rotate(3deg); }
+  .tag--v-top { top: 7%; left: 50%; transform: translateX(-50%); }
+  .tag--left-bot { top: 9%; left: 6.5%; transform: rotate(-2.5deg); }
+  .tag--right-bot { top: 13%; right: 5.5%; transform: rotate(2.5deg); }
+  .tag--15a { top: 7.5%; left: 6%; transform: rotate(-2.5deg); }
+  .tag--15b { top: 10%; right: 5.5%; transform: rotate(2deg); }
+
+  .panel-sfx {
+    position: absolute;
+    font-family: 'HAPC Punk', var(--font-display);
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .panel-footnote {
+    position: absolute;
+    display: grid;
+    gap: 4px;
+    max-width: 23ch;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(250, 248, 243, 0.94);
+    border: 2px solid var(--ink-primary);
+    box-shadow: 4px 5px 0 rgba(24, 24, 27, 0.22);
+  }
+
+  .panel-footnote strong {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: 0.98rem;
+    color: var(--ink-primary);
+  }
+
+  .panel-footnote span {
+    font-size: 0.8125rem;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  /* ---- Panel 13-A: 桌边震动手机 ---- */
+  .art-13a {
+    background: linear-gradient(155deg, #27201b 0%, #3d3128 52%, #1d1815 100%);
+  }
+
+  .desk-stripe {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -26deg,
+      rgba(255, 210, 63, 0.06) 0 18px,
+      transparent 18px 42px
+    );
+  }
+
+  .buzz-cluster {
+    position: absolute;
+    left: 14%;
+    top: 49%;
+    transform: translate(-18%, -50%);
+    display: grid;
+    place-items: center;
+    animation: boil-jitter 0.34s steps(1) infinite;
+  }
+
+  @keyframes boil-jitter {
+    0% { transform: translate(-18%, -50%) rotate(-5deg); }
+    33% { transform: translate(calc(-18% - 3px), calc(-50% + 2px)) rotate(-3deg); }
+    66% { transform: translate(calc(-18% + 3px), calc(-50% - 2px)) rotate(-7deg); }
+  }
+
+  .buzz-waves {
+    position: absolute;
+    width: 200px;
+    height: 130px;
+  }
+
+  .thumb-phone {
+    width: 106px;
+    height: 194px;
+    border-radius: 20px;
+    background: #121216;
+    border: 3px solid var(--bg-surface);
+    padding: 8px;
+    box-shadow: 0 0 40px rgba(255, 210, 63, 0.42), 8px 10px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .thumb-phone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #faf8f3 0%, #dce6f0 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .tp-time {
+    font-family: 'HAPC Vinyl', var(--font-display);
+    font-size: 1.65rem;
+    line-height: 1;
+    color: var(--ink-primary);
+  }
+
+  .tp-chip {
+    font-family: var(--font-zh);
+    font-size: 0.68rem;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: var(--burst-alert);
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .sfx-13a {
+    left: 6%;
+    top: 29%;
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    color: var(--burst-yellow);
+    text-shadow: 4px 4px 0 var(--ink-primary);
+    transform: rotate(-10deg);
+  }
+
+  .footnote-13a {
+    left: 6%;
+    bottom: 11%;
+    max-width: 18ch;
+  }
+
+  .hero-carry-stamp {
+    position: absolute;
+    z-index: 38;
+    left: 50%;
+    bottom: 13%;
+    transform: translateX(-50%) rotate(-5deg);
+    font-family: 'HAPC Punk', var(--font-display);
+    font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+    color: var(--ink-display-light);
+    text-shadow: 4px 4px 0 var(--ink-primary);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* ---- Panel 13-C: 看一眼按掉通知 ---- */
+  .art-13c {
+    background: linear-gradient(150deg, var(--pastel-mist) 0%, var(--bg-surface) 58%, var(--pastel-butter) 100%);
+  }
+
+  .kinetic-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dismiss-scene {
+    position: absolute;
+    right: 6.5%;
+    top: 44%;
+    transform: translateY(-50%);
+    width: min(22vw, 275px);
+    display: grid;
+    gap: 12px;
+    justify-items: end;
+  }
+
+  .dismiss-card {
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-family: var(--font-zh);
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dismiss-card--ghost {
+    background: rgba(24, 24, 27, 0.1);
+    border: 2px dashed rgba(24, 24, 27, 0.35);
+    color: var(--ink-secondary);
+    transform: translateX(-24px) rotate(-6deg);
+  }
+
+  .dismiss-card--active {
+    background: var(--ink-primary);
+    color: var(--ink-display-light);
+    border: 3px solid var(--bg-surface);
+    box-shadow: 6px 6px 0 var(--burst-cobalt);
+    transform: rotate(-3deg);
+  }
+
+  .dc-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--burst-yellow);
+  }
+
+  .dc-arrow {
+    font-family: var(--font-mono);
+    color: var(--burst-yellow);
+    font-weight: 700;
+  }
+
+  .dismiss-hand-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+    background: rgba(250, 248, 243, 0.88);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-editorial);
+  }
+
+  .prop-13c-hp {
+    position: absolute;
+    right: 4%;
+    bottom: 18%;
+    width: clamp(88px, 9.5vw, 142px);
+    height: auto;
+    transform: rotate(14deg);
+    filter: drop-shadow(6px 10px 14px rgba(24, 24, 27, 0.25));
+    pointer-events: none;
+  }
+
+  .sfx-13c {
+    right: 7.5%;
+    top: 23%;
+    font-size: clamp(1.65rem, 2.9vw, 2.55rem);
+    color: var(--burst-cobalt);
+    text-shadow: 3px 3px 0 var(--bg-surface);
+    transform: rotate(6deg);
+  }
+
+  .footnote-13c {
+    right: 7%;
+    bottom: 24%;
+    max-width: 18ch;
+  }
+
+  /* ---- 跨分镜线悬浮圆角横条 ---- */
+  .straddle-pill {
+    position: absolute;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: rgba(250, 248, 243, 0.96);
+    border: 3px solid var(--ink-primary);
+    box-shadow: 7px 8px 0 rgba(24, 24, 27, 0.24);
+    max-width: min(40vw, 470px);
+    will-change: transform, opacity;
+  }
+
+  .pill-badge {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .pill-badge--yellow { background: var(--burst-yellow); color: var(--ink-primary); }
+  .pill-badge--cobalt { background: var(--burst-cobalt); color: var(--ink-display-light); }
+  .pill-badge--alert { background: var(--burst-alert); color: var(--ink-display-light); }
+
+  .pill-copy {
+    font-family: var(--font-zh);
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: var(--ink-primary);
+  }
+
+  .pill-13-tl { top: 13%; left: 10%; opacity: 0; }
+  .pill-13-br { bottom: 11%; right: 7%; opacity: 0; }
+  .pill-14-l { top: 23%; left: -14px; padding-left: 28px; }
+  .pill-14-r { top: 68%; right: -14px; padding-right: 28px; }
+
+  /* =====================================================================
+     ACT 1 · STICKY [PAGE 14 完整展示 → 巨型手机升起] 剧场（290dvh）
+     ===================================================================== */
+  .p14-phone-track {
+    position: relative;
+    height: 290vh;
+    height: 290dvh;
+    background: var(--bg-canvas);
+  }
+
+  .p14-phone-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg-canvas);
+  }
+
+  .p14-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    will-change: transform, filter;
+  }
+
+  /* ---- Panel 14-A ---- */
+  .art-14a {
+    background: linear-gradient(180deg, #f3e4cd 0%, #faf8f3 75%, #dce6f0 100%);
+  }
+
+  .sunbeam-wedge {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255, 210, 63, 0.34) 0%, transparent 56%);
+  }
+
+  .room-corner-collage {
+    position: absolute;
+    top: 13.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(17.5vw, 224px);
+    display: grid;
+    place-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .rc-prop {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 14px rgba(24, 24, 27, 0.22));
+  }
+
+  .rc-badge {
+    width: clamp(54px, 5vw, 76px);
+    left: 4%;
+    top: -4px;
+    transform: rotate(-14deg);
+  }
+
+  .rc-sheet {
+    width: clamp(62px, 5.6vw, 84px);
+    right: 2%;
+    top: 6px;
+    transform: rotate(16deg);
+  }
+
+  .rc-copy {
+    position: relative;
+    z-index: 2;
+    margin-top: 52px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    background: rgba(250, 248, 243, 0.94);
+    border: 2px solid var(--ink-primary);
+    display: grid;
+    gap: 3px;
+  }
+
+  .rc-copy strong {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: 0.9rem;
+  }
+
+  .rc-copy span {
+    font-size: 0.74rem;
+    color: var(--ink-secondary);
+  }
+
+  /* ---- Panel 14-B ---- */
+  .art-14b {
+    background: linear-gradient(155deg, #1b2852 0%, #2349a8 52%, #18181b 100%);
+  }
+
+  .stall-core {
+    position: absolute;
+    left: 7%;
+    top: 46%;
+    transform: translateY(-24%);
+    width: min(33vw, 430px);
+    display: grid;
+    gap: 14px;
+  }
+
+  .stall-clock {
+    font-family: 'HAPC Vinyl', var(--font-display);
+    font-size: clamp(3.4rem, 7vw, 6rem);
+    line-height: 0.88;
+    color: var(--burst-yellow);
+    text-shadow: 6px 6px 0 var(--ink-primary);
+    animation: boil-jitter-plain 0.42s steps(1) infinite;
+  }
+
+  @keyframes boil-jitter-plain {
+    0% { transform: translate(0, 0) rotate(-3deg); }
+    33% { transform: translate(-2px, 2px) rotate(-1.8deg); }
+    66% { transform: translate(2px, -1px) rotate(-4.2deg); }
+  }
+
+  .sfx-14b {
+    position: static;
+    font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+    color: var(--ink-display-light);
+    text-shadow: 3px 3px 0 var(--burst-alert);
+  }
+
+  .footnote-14b {
+    position: static;
+    max-width: 26ch;
+  }
+
+  /* ---- Panel 14-C ---- */
+  .art-14c {
+    background: linear-gradient(135deg, var(--pastel-blush) 0%, var(--pastel-butter) 52%, #ffd23f 100%);
+  }
+
+  .snap-rays {
+    position: absolute;
+    inset: -10%;
+    background: repeating-conic-gradient(
+      from 12deg at 64% 48%,
+      rgba(35, 73, 168, 0.12) 0deg 9deg,
+      transparent 9deg 18deg
+    );
+  }
+
+  .snap-core {
+    position: absolute;
+    right: 6.5%;
+    top: 20%;
+    width: min(34vw, 440px);
+    display: grid;
+    gap: 10px;
+    justify-items: end;
+    text-align: right;
+  }
+
+  .slip-glasses {
+    width: clamp(146px, 15.5vw, 224px);
+    height: auto;
+    filter: drop-shadow(6px 8px 0 rgba(24, 24, 27, 0.25));
+    animation: boil-jitter-plain 0.36s steps(1) infinite;
+  }
+
+  .sfx-14c {
+    position: static;
+    font-size: clamp(2.3rem, 4.6vw, 4rem);
+    color: var(--burst-alert);
+    text-shadow: 5px 5px 0 var(--ink-primary);
+    transform: rotate(-5deg);
+  }
+
+  .footnote-14c {
+    position: static;
+    text-align: left;
+    max-width: 25ch;
+  }
+
+  /* ---- P14 展示完后升起的巨型倾斜手机前景层（图三） ---- */
+  .p14-phone-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 35;
+    pointer-events: none;
+  }
+
+  .p15-bar-slot {
+    position: absolute;
+    z-index: 16;
+    will-change: transform, opacity;
+  }
+
+  .p15-bar-slot--tr {
+    top: 23%;
+    left: 51%;
+  }
+
+  .p15-bar-slot--bl {
+    bottom: 18%;
+    right: 52%;
+  }
+
+  .p15-bar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border-radius: 14px;
+    border: 3px solid var(--ink-primary);
+    font-family: var(--font-zh);
+    font-size: clamp(0.9rem, 1.3vw, 1.06rem);
+    box-shadow: 7px 8px 0 rgba(24, 24, 27, 0.28);
+    white-space: nowrap;
+  }
+
+  .p15-bar-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--burst-alert);
+    flex: none;
+  }
+
+  .p15-bar--tr {
+    padding-left: clamp(88px, 9.5vw, 148px);
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+  }
+
+  .p15-bar--bl {
+    padding-right: clamp(78px, 8vw, 124px);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  /* ---- 全局台词弹幕：Hero 贴纸同款可拖拽质感 ---- */
+  [data-draggable-pill] {
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: box-shadow 0.18s ease, filter 0.18s ease;
+  }
+
+  [data-draggable-pill]:hover {
+    box-shadow: 10px 12px 0 rgba(24, 24, 27, 0.32);
+    filter: brightness(1.02);
+  }
+
+  [data-draggable-pill].is-dragging {
+    cursor: grabbing;
+    box-shadow: 14px 16px 0 rgba(24, 24, 27, 0.36);
+  }
+
+  .giant-phone-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+  }
+
+  .giant-phone {
+    position: relative;
+    width: clamp(260px, 24vw, 344px);
+    aspect-ratio: 9 / 17.6;
+    border-radius: 42px;
+    background: linear-gradient(160deg, #27272c 0%, #111114 100%);
+    padding: 13px;
+    border: 4px solid var(--bg-surface);
+    box-shadow:
+      0 32px 64px rgba(24, 24, 27, 0.52),
+      16px 18px 0 rgba(24, 24, 27, 0.32);
+    will-change: transform, opacity;
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 82px;
+    height: 18px;
+    border-radius: 999px;
+    background: #0d0d10;
+    z-index: 3;
+  }
+
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient(180deg, #faf8f3 0%, #ebe5d6 100%);
+    padding: 36px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink-primary);
+    overflow: hidden;
+    transition: background 0.32s var(--ease-out);
+  }
+
+  .phone-screen.is-alert {
+    background: linear-gradient(180deg, #220b0a 0%, #4e1412 100%);
+    color: var(--ink-display-light);
+  }
+
+  .ps-status {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+
+  .ps-batt { color: var(--burst-alert); }
+
+  .ps-clock-big {
+    margin-top: 12px;
+    text-align: center;
+    font-family: 'HAPC Vinyl', var(--font-display);
+    font-size: clamp(3.1rem, 4.4vw, 4.2rem);
+    line-height: 0.92;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ps-date {
+    text-align: center;
+    font-size: 0.8125rem;
+    opacity: 0.72;
+    margin-bottom: 16px;
+  }
+
+  .ps-notif {
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--ink-primary);
+    border: 2px solid var(--ink-primary);
+    border-radius: 16px;
+    padding: 12px 13px;
+    display: grid;
+    gap: 5px;
+    box-shadow: 4px 5px 0 rgba(24, 24, 27, 0.18);
+  }
+
+  .ps-notif-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+  }
+
+  .ps-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--burst-alert);
+  }
+
+  .ps-now { margin-left: auto; }
+
+  .ps-notif-title {
+    font-family: var(--font-zh);
+    font-size: 1.08rem;
+    font-weight: 400;
+  }
+
+  .ps-notif-body {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  .ps-alert-chip {
+    margin-top: auto;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--burst-alert);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s, transform 0.25s;
+  }
+
+  .phone-screen.is-alert .ps-alert-chip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* =====================================================================
+     ACT 2 · PAGE 15 双分镜满屏页（左：收拾东西漫画格 | 右：3D 画风视频槽）
+     ===================================================================== */
+  .sheet-15 {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 660px;
+    overflow: hidden;
+    background: var(--bg-canvas);
+  }
+
+  /* ---- 15-A: 收拾东西漫画格 ---- */
+  .art-15a {
+    background: #231e19;
+  }
+
+  .pack-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 28% 55%;
+    filter: saturate(1.1) contrast(1.06) brightness(0.76);
+  }
+
+  .pack-wash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(24, 24, 27, 0.32) 0%, rgba(35, 73, 168, 0.22) 55%, rgba(24, 24, 27, 0.68) 100%);
+  }
+
+  .pack-props-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .pack-prop {
+    position: absolute;
+    height: auto;
+    filter: drop-shadow(8px 12px 18px rgba(0, 0, 0, 0.42));
+  }
+
+  .pack-prop--tote {
+    left: 4%;
+    top: 22%;
+    width: clamp(118px, 13vw, 185px);
+    transform: rotate(-12deg);
+  }
+
+  .pack-prop--ipad {
+    left: 14%;
+    top: 39%;
+    width: clamp(132px, 14.5vw, 210px);
+    transform: rotate(9deg);
+  }
+
+  .pack-prop--sheet1 {
+    left: 22%;
+    top: 16%;
+    width: clamp(78px, 8vw, 118px);
+    transform: rotate(16deg);
+  }
+
+  .pack-prop--sheet2 {
+    left: 6%;
+    top: 52%;
+    width: clamp(74px, 7.5vw, 110px);
+    transform: rotate(-18deg);
+  }
+
+  .sfx-15a {
+    left: 6%;
+    top: 15%;
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    color: var(--burst-yellow);
+    text-shadow: 5px 5px 0 var(--ink-primary);
+    transform: rotate(-6deg);
+  }
+
+  .pack-card {
+    position: absolute;
+    left: 5.5%;
+    bottom: 9%;
+    width: min(26vw, 350px);
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(250, 248, 243, 0.95);
+    border: 2.5px solid var(--ink-primary);
+    box-shadow: 7px 8px 0 rgba(24, 24, 27, 0.3);
+    display: grid;
+    gap: 8px;
+  }
+
+  .pack-card strong {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: 1.02rem;
+  }
+
+  .pack-card p {
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .pack-checklist {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .leg-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-canvas);
+    border: 1px solid var(--line-editorial);
+    font-size: 0.72rem;
+  }
+
+  .leg-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .leg-pill--cobalt .leg-dot { background: var(--burst-cobalt); }
+  .leg-pill--alert .leg-dot { background: var(--burst-alert); }
+  .leg-pill--yellow .leg-dot { background: var(--burst-yellow); }
+  .leg-pill--mint .leg-dot { background: var(--burst-mint); }
+
+  /* ---- 15-B: 3D 画风视频分镜位 ---- */
+  .art-15b {
+    background: radial-gradient(circle at 66% 48%, #263975 0%, #151b2e 52%, #0e1018 100%);
+    color: var(--ink-display-light);
+  }
+
+  .v3d-perspective {
+    position: absolute;
+    inset: 0;
+    perspective: 720px;
+    overflow: hidden;
+  }
+
+  .v3d-grid-floor,
+  .v3d-grid-ceil {
+    position: absolute;
+    left: 10%;
+    right: -10%;
+    height: 55%;
+    background-image:
+      linear-gradient(to right, rgba(255, 210, 63, 0.16) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, rgba(34, 85, 232, 0.28) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+  }
+
+  .v3d-grid-floor {
+    bottom: -10%;
+    transform-origin: bottom center;
+    transform: rotateX(68deg);
+    animation: grid-rush 3.2s linear infinite;
+  }
+
+  .v3d-grid-ceil {
+    top: -10%;
+    transform-origin: top center;
+    transform: rotateX(-68deg);
+    opacity: 0.55;
+    animation: grid-rush 3.2s linear infinite;
+  }
+
+  @keyframes grid-rush {
+    from { background-position: 0 0; }
+    to { background-position: 0 56px; }
+  }
+
+  .v3d-ring {
+    position: absolute;
+    left: 68%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    border-radius: 18px;
+    border: 2px solid rgba(255, 210, 63, 0.34);
+    pointer-events: none;
+  }
+
+  .v3d-ring--1 { width: 220px; height: 135px; border-color: rgba(255, 210, 63, 0.52); }
+  .v3d-ring--2 { width: 410px; height: 250px; border-color: rgba(34, 85, 232, 0.45); }
+  .v3d-ring--3 { width: 640px; height: 390px; border-color: rgba(250, 248, 243, 0.18); }
+
+  .v3d-scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 0 1px,
+      transparent 1px 4px
+    );
+    pointer-events: none;
+  }
+
+  .v3d-hud {
+    position: absolute;
+    inset: 17.5% 7% 13.5% 42%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 4;
+  }
+
+  .v3d-hud-top,
+  .v3d-hud-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+  }
+
+  .v3d-rec {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(24, 24, 27, 0.72);
+    border: 1.5px solid rgba(255, 210, 63, 0.55);
+    color: var(--burst-yellow);
+  }
+
+  .v3d-rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--burst-alert);
+    box-shadow: 0 0 10px var(--burst-alert);
+  }
+
+  .v3d-tc,
+  .v3d-res {
+    color: rgba(246, 242, 231, 0.68);
+  }
+
+  .v3d-center-stage {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 28px 30px;
+    border-radius: 18px;
+    background: rgba(14, 16, 24, 0.68);
+    border: 2px solid rgba(250, 248, 243, 0.24);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+  }
+
+  .v3d-play-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .v3d-play-pill svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .v3d-title {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+    color: var(--ink-display-light);
+  }
+
+  .v3d-sub {
+    max-width: 44ch;
+    font-size: 0.9rem;
+    color: rgba(246, 242, 231, 0.78);
+    line-height: 1.6;
+  }
+
+  .v3d-next-chip {
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--burst-cobalt);
+    color: var(--ink-display-light);
+    font-weight: 700;
+    border: 2px solid var(--bg-surface);
+  }
+
+  /* =====================================================================
+     Dandadan 锯齿分隔带 & P16 三渲二特写衔接占位参考区
+     ===================================================================== */
+  .jagged-divider {
+    position: relative;
+    width: 100%;
+    height: 76px;
+    overflow: hidden;
+    background: var(--bg-canvas);
+  }
+
+  .jagged-divider svg { width: 100%; height: 100%; }
+
+  .jag-blue,
+  .jag-yellow,
+  .jag-ink {
+    fill: none;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+
+  .jag-blue { stroke: var(--burst-cobalt); stroke-width: 4; opacity: 0.85; }
+  .jag-yellow { stroke: var(--burst-yellow); stroke-width: 4.5; opacity: 0.95; }
+  .jag-ink { stroke: var(--ink-primary); stroke-width: 5; }
+
+  .finisher-preview {
+    position: relative;
+    min-height: 92dvh;
+    background: var(--ink-primary);
+    overflow: hidden;
+  }
+
+  .p16-finisher-card {
+    position: relative;
+    min-height: 92dvh;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .fin-left-zone {
+    position: absolute;
+    inset: 0 42% 0 0;
+    background: linear-gradient(155deg, #1de0b0 0%, var(--burst-mint) 54%, #0f9676 100%);
+    padding: clamp(72px, 10vh, 118px) 6% 72px clamp(38px, 5vw, 84px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    overflow: hidden;
+  }
+
+  .fin-pixel-grid {
+    position: absolute;
+    inset: -20%;
+    transform: rotate(-10deg);
+    background-image:
+      linear-gradient(to right, rgba(24, 24, 27, 0.14) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(24, 24, 27, 0.14) 2px, transparent 2px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  .fin-stage-badge {
+    position: relative;
+    z-index: 4;
+    align-self: start;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--ink-primary);
+    color: var(--burst-yellow);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .fin-headline {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    gap: 2px;
+    transform: rotate(-7deg);
+    transform-origin: left center;
+  }
+
+  .fin-word {
+    font-family: 'HAPC Punk', var(--font-display);
+    line-height: 0.88;
+    color: var(--burst-yellow);
+    -webkit-text-stroke: 3px var(--ink-primary);
+    text-shadow: 5px 5px 0 var(--ink-primary), 9px 9px 0 rgba(224, 58, 46, 0.85);
+  }
+
+  .fin-word--top { font-size: clamp(3.2rem, 7vw, 6.2rem); }
+  .fin-word--sub { font-size: clamp(2rem, 4vw, 3.6rem); color: var(--bg-surface); }
+
+  .fin-note {
+    position: relative;
+    z-index: 4;
+    max-width: 34ch;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(250, 248, 243, 0.94);
+    border: 2.5px solid var(--ink-primary);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-primary);
+  }
+
+  .foot-btn {
+    position: relative;
+    z-index: 4;
+    align-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--bg-surface);
+    text-decoration: none;
+    font-family: var(--font-zh);
+  }
+
+  .fin-right-zone {
+    position: absolute;
+    inset: 0 0 0 38%;
+    z-index: 6;
+  }
+
+  .fin-ink-sweep {
+    position: absolute;
+    inset: 0 0 0 18%;
+    background: var(--ink-primary);
+    clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  .fin-pixel-tear {
+    position: absolute;
+    left: -2%;
+    top: 0;
+    width: clamp(130px, 17vw, 240px);
+    height: 100%;
+    z-index: 7;
+    pointer-events: none;
+  }
+
+  .fin-hero-cutin {
+    position: absolute;
+    inset: 6% 3% 10% 10%;
+    z-index: 9;
+    display: grid;
+    place-items: center;
+  }
+
+  .fin-cutin-frame {
+    position: relative;
+    width: min(50vw, 720px);
+    height: min(76vh, 660px);
+    clip-path: polygon(12% 3%, 99% 0%, 96% 96%, 4% 100%, 0% 62%);
+    background: var(--bg-surface);
+    padding: 7px;
+  }
+
+  .fin-shock-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 24%;
+    clip-path: inherit;
+    display: block;
+  }
+
+  .fin-halftone-overlay {
+    position: absolute;
+    inset: 7px;
+    clip-path: inherit;
+    background-image: radial-gradient(rgba(224, 58, 46, 0.2) 1.5px, transparent 1.7px);
+    background-size: 9px 9px;
+    mix-blend-mode: multiply;
+    opacity: 0.4;
+  }
+
+  .fin-slam-pill {
+    position: absolute;
+    right: 4%;
+    bottom: 2%;
+    z-index: 12;
+    display: grid;
+    gap: 2px;
+    padding: 12px 22px;
+    background: var(--burst-alert);
+    color: var(--bg-surface);
+    border: 4px solid var(--bg-surface);
+    outline: 3px solid var(--ink-primary);
+    box-shadow: 9px 10px 0 var(--ink-primary);
+    transform: rotate(-4deg);
+  }
+
+  .fin-slam-zh {
+    font-family: var(--font-zh);
+    font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+    line-height: 1.04;
+    text-shadow: 4px 4px 0 var(--ink-primary);
+  }
+
+  .fin-slam-meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--burst-yellow);
+  }
+
+  /* =====================================================================
+     故事幕底部黑胶迷你进度胶囊（Hero 隐藏，进入漫画态后浮现）
+     ===================================================================== */
+  .vinyl-pill {
+    position: fixed;
+    left: 50%;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    transform: translate(-50%, 90px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: var(--z-nav);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px 8px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(250, 248, 243, 0.94);
+    border: 1.5px solid rgba(24, 24, 27, 0.22);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 24px rgba(24, 24, 27, 0.16);
+    transition: transform 0.35s var(--ease-out), opacity 0.35s var(--ease-out), background 0.3s, color 0.3s;
+  }
+
+  .vinyl-pill.is-visible {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .vinyl-pill.is-shock {
+    background: rgba(24, 24, 27, 0.94);
+    color: var(--ink-display-light);
+    border-color: var(--burst-yellow);
+  }
+
+  .vinyl-disc {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    animation: spin-slow 6s linear infinite;
+  }
+
+  .vinyl-meta {
+    display: grid;
+    gap: 4px;
+    min-width: 170px;
+  }
+
+  .vinyl-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .vinyl-bar {
+    display: block;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(24, 24, 27, 0.14);
+    overflow: hidden;
+  }
+
+  .vinyl-pill.is-shock .vinyl-bar { background: rgba(255, 255, 255, 0.22); }
+
+  .vinyl-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--burst-cobalt);
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  .vinyl-pill.is-shock .vinyl-fill { background: var(--burst-yellow); }
+
+  .vinyl-clock {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* =====================================================================
+     移动端适配（< 768px · 收敛为紧咬竖屏独立漫画框，0px 横向溢出）
+     ===================================================================== */
+  @media (max-width: 767px) {
+    .hero-p13-track {
+      height: auto;
+    }
+
+    .hero-p13-sticky {
+      position: relative;
+      height: auto;
+      display: grid;
+      gap: 12px;
+      padding-bottom: 12px;
+    }
+
+    .p13-hero-shell {
+      position: relative;
+      inset: auto;
+      height: 100dvh;
+      clip-path: none !important;
+    }
+
+    .panel-13a,
+    .panel-13c {
+      position: relative;
+      inset: auto;
+      height: 48dvh;
+      min-height: 320px;
+      margin: 0 12px;
+      clip-path: none !important;
+      opacity: 1 !important;
+      border: 3px solid var(--ink-primary);
+      border-radius: 10px;
+    }
+
+    .p14-phone-track {
+      height: 240dvh;
+    }
+
+    .p14-scene {
+      display: grid;
+      grid-template-rows: 26dvh 37dvh 37dvh;
+      gap: 8px;
+      padding: 8px 12px;
+    }
+
+    .panel-14a,
+    .panel-14b,
+    .panel-14c {
+      position: relative;
+      inset: auto;
+      clip-path: none !important;
+      border: 3px solid var(--ink-primary);
+      border-radius: 10px;
+    }
+
+    .sheet-15 {
+      height: auto;
+      min-height: 0;
+      display: grid;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .panel-15a,
+    .panel-15b {
+      position: relative;
+      inset: auto;
+      height: 62dvh;
+      min-height: 400px;
+      clip-path: none !important;
+      border: 3px solid var(--ink-primary);
+      border-radius: 10px;
+    }
+
+    .c-panel-art {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .panel-bg-photo--13a,
+    .panel-bg-photo--13c,
+    .panel-bg-photo--14a,
+    .panel-bg-photo--14b,
+    .panel-bg-photo--14c,
+    .panel-bg-photo--15b {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .buzz-cluster {
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes boil-jitter {
+      0% { transform: translate(-50%, -50%) rotate(-5deg); }
+      33% { transform: translate(calc(-50% - 2px), calc(-50% + 1px)) rotate(-3deg); }
+      66% { transform: translate(calc(-50% + 2px), calc(-50% - 1px)) rotate(-7deg); }
+    }
+
+    .dismiss-scene,
+    .stall-core,
+    .snap-core,
+    .room-corner-collage {
+      left: 50%;
+      right: auto;
+      width: 84vw;
+      transform: translate(-50%, -50%);
+      top: 52%;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .pack-card {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: auto;
+    }
+
+    .sfx-15a {
+      top: 19%;
+    }
+
+    .tag--15b {
+      top: 5%;
+      right: 12px;
+    }
+
+    .v3d-hud {
+      inset: 18% 14px 16px 14px;
+    }
+
+    .panel-borders-svg,
+    .spine-svg,
+    .seam-circle,
+    .spine-y-spark,
+    .straddle-pill {
+      display: none;
+    }
+
+    .p15-bar {
+      font-size: 0.78rem;
+      padding: 9px 14px;
+      white-space: normal;
+      max-width: 78vw;
+    }
+
+    .p15-bar-slot--tr { top: 10%; left: 16px; }
+    .p15-bar-slot--bl { bottom: 10%; right: 16px; left: auto; }
+    .p15-bar--tr { padding-left: 14px; }
+    .p15-bar--bl { padding-right: 14px; }
+
+    .giant-phone {
+      width: 214px;
+      border-radius: 32px;
+      padding: 10px;
+    }
+
+    .phone-screen {
+      border-radius: 22px;
+      padding: 28px 12px 12px;
+    }
+
+    .ps-clock-big { font-size: 2.5rem; }
+    .ps-notif-body { display: none; }
+
+    .p16-finisher-card {
+      display: grid;
+      min-height: 0;
+    }
+
+    .fin-left-zone,
+    .fin-right-zone {
+      position: relative;
+      inset: auto;
+    }
+
+    .fin-pixel-tear { display: none; }
+    .fin-hero-cutin { position: relative; inset: auto; padding: 24px 16px 64px; }
+    .fin-cutin-frame { width: 92vw; height: 52dvh; }
+    .vinyl-meta { min-width: 118px; }
+  }
+
+  /* ---- 试看分镜底图与压暗衬底（P13-A / P14-C / P15-B） ---- */
+  /* 注意：.c-panel-art 为全视口画布，外层用 clip-path 裁切，故底图须按各框包围盒定位 */
+  .panel-bg-photo {
+    position: absolute;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .panel-bg-photo--13a {
+    left: 1%;
+    top: 2%;
+    width: 34%;
+    height: 94%;
+    object-position: 46% 52%;
+  }
+
+  .panel-bg-photo--13c {
+    left: 66%;
+    top: 2%;
+    width: 33%;
+    height: 94%;
+    object-position: 50% 58%;
+  }
+
+  .panel-bg-photo--14a {
+    left: 37%;
+    top: 2%;
+    width: 26%;
+    height: 52%;
+    object-position: 62% 58%;
+  }
+
+  .panel-bg-photo--14b {
+    left: 1%;
+    top: 2%;
+    width: 47%;
+    height: 95%;
+    object-position: 48% 22%;
+  }
+
+  .panel-bg-photo--14c {
+    left: 42%;
+    top: 2%;
+    width: 57%;
+    height: 95%;
+    object-position: 52% 28%;
+  }
+
+  .panel-bg-photo--15b {
+    left: 32%;
+    top: 2%;
+    width: 67%;
+    height: 95%;
+    object-position: 48% 50%;
+  }
+
+  .rc-copy--photo {
+    position: absolute;
+    left: 50%;
+    bottom: 53%;
+    transform: translateX(-50%);
+    width: 20%;
+    text-align: center;
+    color: var(--ink-display-light);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+    z-index: 6;
+  }
+
+  .stall-core--photo {
+    top: auto;
+    bottom: 6%;
+  }
+
+  .stall-core--photo .footnote-14b {
+    color: var(--ink-display-light);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+  }
+
+  .panel-photo-wash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .panel-photo-wash--bottom {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 24, 27, 0.14) 0%,
+      rgba(24, 24, 27, 0.04) 48%,
+      rgba(24, 24, 27, 0.72) 100%
+    );
+  }
+
+  .panel-photo-wash--hud {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 16, 24, 0.42) 0%,
+      rgba(14, 16, 24, 0.05) 35%,
+      rgba(14, 16, 24, 0.08) 70%,
+      rgba(14, 16, 24, 0.56) 100%
+    );
+  }
+
+  .snap-core--photo {
+    top: auto;
+    bottom: 6%;
+    right: 6%;
+  }
+
+  .snap-core--photo .footnote-14c {
+    color: var(--ink-display-light);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  }
+
+  .v3d-hud--photo {
+    justify-content: space-between;
+  }
+
+  /* =========================================================
+     ACT 2 · 绝区零「影画节点 Mindscape Cinema」样式
+     ========================================================= */
+  .mindscape-stage {
+    position: relative;
+    min-height: 100dvh;
+    background: #101218;
+    color: var(--ink-display-light);
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    padding: clamp(64px, 7vh, 88px) clamp(20px, 3.6vw, 56px);
+  }
+
+  .ms-bg-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .ms-portrait-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -48%) scale(1.04);
+    width: min(74vw, 960px);
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    filter: grayscale(1) contrast(1.42) brightness(0.84);
+    opacity: 0.48;
+    transition:
+      filter 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.52s ease,
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mindscape-stage[data-developed='true'] .ms-portrait-img {
+    filter: grayscale(0) contrast(1.06) saturate(1.16) brightness(0.95);
+    opacity: 0.82;
+    transform: translate(-50%, -48%) scale(1.06);
+  }
+
+  .ms-halftone {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1.2px);
+    background-size: 12px 12px;
+    opacity: 0.36;
+  }
+
+  .ms-spotlight {
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+    transition: background 0.45s ease, opacity 0.45s ease;
+    background: radial-gradient(circle at 48% 45%, rgba(34, 85, 232, 0.36) 0%, transparent 56%);
+  }
+
+  .mindscape-stage[data-developed='true'] .ms-spotlight {
+    opacity: 0.72;
+  }
+
+  .mindscape-stage[data-accent='cobalt'] .ms-spotlight {
+    background: radial-gradient(circle at 48% 42%, rgba(34, 85, 232, 0.42) 0%, transparent 58%);
+  }
+
+  .mindscape-stage[data-accent='yellow'] .ms-spotlight {
+    background: radial-gradient(circle at 48% 42%, rgba(255, 210, 63, 0.34) 0%, transparent 58%);
+  }
+
+  .mindscape-stage[data-accent='alert'] .ms-spotlight {
+    background: radial-gradient(circle at 48% 42%, rgba(224, 58, 46, 0.42) 0%, transparent 58%);
+  }
+
+  .mindscape-stage[data-accent='mint'] .ms-spotlight {
+    background: radial-gradient(circle at 48% 42%, rgba(22, 193, 152, 0.36) 0%, transparent 58%);
+  }
+
+  .ms-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(16, 18, 24, 0.88) 0%,
+      rgba(16, 18, 24, 0.24) 44%,
+      rgba(16, 18, 24, 0.24) 62%,
+      rgba(16, 18, 24, 0.86) 100%
+    );
+  }
+
+  .ms-shell {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(250px, 290px) minmax(180px, 1fr) minmax(340px, 440px);
+    gap: clamp(16px, 2.4vw, 32px);
+    align-items: center;
+  }
+
+  /* 左侧胶片齿孔节点栏 */
+  .ms-film-rail {
+    display: grid;
+    gap: 12px;
+    padding: 16px 14px;
+    border-radius: 16px;
+    background: rgba(18, 20, 26, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(16px);
+  }
+
+  .ms-rail-head {
+    display: grid;
+    gap: 3px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+  }
+
+  .ms-rail-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--burst-yellow);
+  }
+
+  .ms-rail-sub {
+    font-family: var(--font-zh);
+    font-size: 0.78rem;
+    color: rgba(246, 242, 231, 0.72);
+  }
+
+  .ms-node-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .ms-node-btn {
+    position: relative;
+    display: grid;
+    grid-template-columns: 10px auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-display-light);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .ms-node-btn:hover,
+  .ms-node-btn.is-active {
+    transform: translateX(6px);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .ms-node-btn--cobalt.is-active { border-color: var(--burst-cobalt); box-shadow: -4px 0 0 var(--burst-cobalt); }
+  .ms-node-btn--yellow.is-active { border-color: var(--burst-yellow); box-shadow: -4px 0 0 var(--burst-yellow); }
+  .ms-node-btn--alert.is-active { border-color: var(--burst-alert); box-shadow: -4px 0 0 var(--burst-alert); }
+  .ms-node-btn--mint.is-active { border-color: var(--burst-mint); box-shadow: -4px 0 0 var(--burst-mint); }
+
+  .ms-sprockets {
+    display: grid;
+    gap: 3px;
+  }
+
+  .ms-sprockets i {
+    display: block;
+    width: 6px;
+    height: 4px;
+    border-radius: 1px;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .ms-node-num {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: rgba(246, 242, 231, 0.9);
+  }
+
+  .ms-node-titles {
+    display: grid;
+    gap: 1px;
+  }
+
+  .ms-node-titles strong {
+    font-family: var(--font-zh);
+    font-size: 0.95rem;
+  }
+
+  .ms-node-titles small {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: rgba(246, 242, 231, 0.62);
+  }
+
+  .ms-node-arrow {
+    font-family: var(--font-mono);
+    opacity: 0.45;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .ms-node-btn.is-active .ms-node-arrow {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+
+  .ms-toggle-develop {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(246, 242, 231, 0.85);
+    font-family: var(--font-zh);
+    font-size: 0.76rem;
+    cursor: pointer;
+  }
+
+  .ms-dev-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .mindscape-stage[data-developed='true'] .ms-dev-dot {
+    background: var(--burst-mint);
+    box-shadow: 0 0 8px var(--burst-mint);
+  }
+
+  /* 中央衔接占位与爆发弹幕 */
+  .ms-center-stage {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    pointer-events: none;
+  }
+
+  .ms-pre-slot-pill {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(16, 18, 24, 0.74);
+    border: 1px dashed rgba(255, 210, 63, 0.55);
+    color: rgba(255, 210, 63, 0.92);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  .ms-slam-pill {
+    position: relative;
+  }
+
+  /* 右侧深色磨砂信息卡 */
+  .ms-info-deck {
+    position: relative;
+  }
+
+  .ms-info-card {
+    padding: clamp(20px, 2.4vw, 28px);
+    border-radius: 18px;
+    background: rgba(18, 20, 26, 0.84);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+    display: grid;
+    gap: 14px;
+    animation: ms-card-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ms-info-card[hidden] {
+    display: none;
+  }
+
+  @keyframes ms-card-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .ms-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  .ms-card-code {
+    color: var(--burst-yellow);
+    font-weight: 700;
+  }
+
+  .ms-card-status {
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(246, 242, 231, 0.85);
+  }
+
+  .ms-card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+    line-height: 1.25;
+    color: var(--ink-display-light);
+  }
+
+  .ms-card-summary {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: rgba(246, 242, 231, 0.88);
+  }
+
+  .ms-card-bullets {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 8px;
+    font-family: var(--font-zh);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(246, 242, 231, 0.8);
+  }
+
+  .ms-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .ms-tag-chip {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.07);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: rgba(246, 242, 231, 0.9);
+  }
+
+  .proto-footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    padding: 28px 20px 84px;
+    background: var(--bg-canvas);
+    border-top: 2px solid rgba(24, 24, 27, 0.1);
+  }
+
+  /* =========================================================
+     ACT 2.5 · 影画后三连过渡分镜（扶正眼镜 → 再看手机 → 转头看桌）
+     ========================================================= */
+  .beats-strip {
+    padding: clamp(28px, 4vw, 48px) clamp(18px, 3vw, 44px);
+    background: var(--bg-canvas);
+    border-top: 3px solid var(--ink-primary);
+    border-bottom: 3px solid var(--ink-primary);
+  }
+
+  .beats-grid {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(14px, 2vw, 24px);
+  }
+
+  .beat-card {
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--bg-surface);
+    border: 3px solid var(--ink-primary);
+    box-shadow: 6px 7px 0 rgba(24, 24, 27, 0.2);
+    display: grid;
+    gap: 8px;
+  }
+
+  .beat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .beat-code {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--ink-display-light);
+  }
+
+  .beat-card--cobalt .beat-code { background: var(--burst-cobalt); }
+  .beat-card--alert .beat-code { background: var(--burst-alert); }
+  .beat-card--yellow .beat-code { background: var(--burst-yellow); color: var(--ink-primary); }
+
+  .beat-badge { color: var(--ink-secondary); }
+
+  .beat-title {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 1.08rem;
+    color: var(--ink-primary);
+  }
+
+  .beat-sub {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+
+  /* =========================================================
+     ACT 3 · Santioni 同款第一人称 HOLD & MOVE 交互桌面
+     ========================================================= */
+  .santioni-desk {
+    position: relative;
+    min-height: 100dvh;
+    background: #5b1815;
+    color: var(--ink-primary);
+    overflow: hidden;
+    padding: clamp(24px, 3.2vw, 44px);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 18px;
+  }
+
+  .sd-wood-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        86deg,
+        rgba(18, 8, 8, 0.26) 0 3px,
+        transparent 3px 28px,
+        rgba(18, 8, 8, 0.16) 28px 30px,
+        transparent 30px 66px
+      ),
+      radial-gradient(circle at 50% 42%, #75221d 0%, #4b120f 75%, #2f0b09 100%);
+  }
+
+  .sd-narrative-box {
+    position: relative;
+    z-index: 8;
+    justify-self: start;
+    max-width: min(440px, 86vw);
+    padding: 12px 18px;
+    background: #faf8f3;
+    border: 2.5px solid #18181b;
+    box-shadow: 6px 6px 0 rgba(18, 8, 8, 0.45);
+    display: grid;
+    gap: 4px;
+  }
+
+  .sd-narr-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--burst-alert);
+  }
+
+  .sd-narrative-box p {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--ink-primary);
+  }
+
+  .sd-props-stage {
+    position: relative;
+    z-index: 4;
+    min-height: 360px;
+  }
+
+  .sd-zone-hotspot {
+    position: absolute;
+    left: var(--zx);
+    top: var(--zy);
+    transform: translate(-50%, -50%);
+    background: none;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    transition: transform 0.24s ease, filter 0.24s ease;
+  }
+
+  .sd-zone-hotspot:hover,
+  .sd-zone-hotspot.is-active {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  .sd-zone-prop {
+    width: clamp(130px, 16vw, 220px);
+    height: auto;
+    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.5));
+    transition: filter 0.25s ease;
+  }
+
+  .sd-zone-hotspot.is-active .sd-zone-prop {
+    filter: drop-shadow(0 0 18px rgba(255, 210, 63, 0.62)) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.55));
+  }
+
+  .sd-zone-label {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(250, 248, 243, 0.94);
+    border: 2px solid #18181b;
+    box-shadow: 4px 5px 0 rgba(18, 8, 8, 0.45);
+    display: grid;
+    text-align: center;
+  }
+
+  .sd-zone-label strong {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--burst-cobalt);
+  }
+
+  .sd-zone-hotspot--yellow .sd-zone-label strong {
+    color: #b45309;
+  }
+
+  .sd-zone-label small {
+    font-family: var(--font-zh);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .sd-hand-rig {
+    position: absolute;
+    right: 6%;
+    bottom: 6%;
+    width: clamp(200px, 22vw, 310px);
+    z-index: 12;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .sd-hand-rig:active { cursor: grabbing; }
+
+  .sd-hand-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(10px 14px 18px rgba(0, 0, 0, 0.52));
+    pointer-events: none;
+  }
+
+  .sd-hold-circle {
+    position: absolute;
+    left: 6%;
+    top: 30%;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: #faf8f3;
+    border: 2.5px solid #18181b;
+    box-shadow: 4px 5px 0 rgba(18, 8, 8, 0.48);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #18181b;
+    pointer-events: none;
+  }
+
+  .sd-bottom-dock {
+    position: relative;
+    z-index: 8;
+    display: grid;
+    grid-template-columns: minmax(180px, 260px) 1fr;
+    gap: 18px;
+    align-items: end;
+  }
+
+  .sd-inset-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border: 2.5px solid #18181b;
+    background: #2f0b09;
+    box-shadow: 6px 6px 0 rgba(18, 8, 8, 0.45);
+    overflow: hidden;
+  }
+
+  .sd-inset-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .sd-inset-img.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .sd-inset-tag {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    padding: 2px 7px;
+    background: #18181b;
+    color: #faf8f3;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .sd-detail-card {
+    padding: 18px 22px;
+    border-radius: 14px;
+    background: rgba(250, 248, 243, 0.96);
+    border: 3px solid #18181b;
+    box-shadow: 8px 9px 0 rgba(18, 8, 8, 0.42);
+    display: grid;
+    gap: 10px;
+  }
+
+  .sd-detail-card[hidden] { display: none; }
+
+  .sd-card-head {
+    display: grid;
+    gap: 4px;
+  }
+
+  .sd-badge {
+    justify-self: start;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .sd-badge--cobalt { background: var(--burst-cobalt); color: #faf8f3; }
+  .sd-badge--yellow { background: var(--burst-yellow); color: #18181b; }
+
+  .sd-card-head h3 {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 1.15rem;
+  }
+
+  .sd-school {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+  }
+
+  .sd-bullets {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 5px;
+    font-family: var(--font-zh);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .sd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sd-chips span {
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid rgba(24, 24, 27, 0.22);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background: var(--bg-canvas);
+  }
+
+  /* =========================================================
+     ACT 4 · 出门冲刺三连（拿资料电脑 → 穿鞋 → 摔倒）
+     ========================================================= */
+  .rush-trio-strip {
+    padding: clamp(28px, 3.6vw, 46px) clamp(18px, 3vw, 44px);
+    background: var(--bg-canvas);
+    border-top: 3px solid var(--ink-primary);
+    border-bottom: 3px solid var(--ink-primary);
+  }
+
+  .rush-trio-grid {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(14px, 2vw, 24px);
+  }
+
+  .rush-card {
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-surface);
+    border: 3px solid var(--ink-primary);
+    box-shadow: 6px 7px 0 rgba(24, 24, 27, 0.22);
+    display: grid;
+    grid-template-rows: 220px auto;
+  }
+
+  .rush-media {
+    position: relative;
+    overflow: hidden;
+    background: #18181b;
+  }
+
+  .rush-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rush-code {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(24, 24, 27, 0.88);
+    color: var(--burst-yellow);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .rush-copy {
+    padding: 14px 16px;
+    display: grid;
+    gap: 5px;
+  }
+
+  .rush-copy strong {
+    font-family: var(--font-zh);
+    font-size: 0.98rem;
+  }
+
+  .rush-copy p {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  /* =========================================================
+     ACT 5 · 捡文件交互 + 起身出门 END
+     ========================================================= */
+  .pickup-end-wrap {
+    padding: clamp(28px, 4vw, 52px) clamp(16px, 3vw, 40px);
+    background: var(--bg-canvas);
+    display: grid;
+    gap: 28px;
+    justify-items: center;
+  }
+
+  .exit-end-grid {
+    width: 100%;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .exit-card {
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: var(--bg-surface);
+    border: 3px solid var(--ink-primary);
+    box-shadow: 7px 8px 0 rgba(24, 24, 27, 0.2);
+    display: grid;
+    gap: 8px;
+  }
+
+  .exit-card--end {
+    background: #18181b;
+    color: var(--ink-display-light);
+  }
+
+  .exit-code {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--burst-cobalt);
+  }
+
+  .exit-card--end .exit-code { color: var(--burst-yellow); }
+
+  .exit-card h3 {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 1.08rem;
+  }
+
+  .exit-card p {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    opacity: 0.84;
+  }
+
+  @media (max-width: 960px) {
+    .beats-grid,
+    .rush-trio-grid,
+    .exit-end-grid,
+    .sd-bottom-dock {
+      grid-template-columns: 1fr;
+    }
+
+    .ms-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .ms-center-stage {
+      min-height: 140px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .buzz-cluster,
+    .stall-clock,
+    .slip-glasses,
+    .sac-ring,
+    .vinyl-disc,
+    .v3d-grid-floor,
+    .v3d-grid-ceil {
+      animation: none !important;
+    }
+  }
+</style>
+
+

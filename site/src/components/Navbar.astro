@@ -1,0 +1,224 @@
+---
+import { nav } from '../data/hero';
+---
+
+<header class="nav" data-nav data-intro="nav">
+  <a class="nav-brand nav-fade" href="#top" data-nav-top>{nav.brand}</a>
+
+  <nav class="nav-links nav-fade" aria-label="主导航">
+    {
+      nav.links.map((link) => (
+        <a href={link.href} data-nav-action={link.action}>
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <button
+    class="mode-toggle"
+    type="button"
+    aria-pressed="false"
+    aria-controls="recruiter"
+    aria-label="切换 RECRUITER 极速简历视图"
+    data-mode-toggle
+  >
+    <span class="mode-opt mode-story" aria-hidden="true">STORY</span>
+    <span class="mode-sep" aria-hidden="true">|</span>
+    <span class="mode-opt mode-recruiter" aria-hidden="true">RECRUITER</span>
+    <span class="mode-track" aria-hidden="true"><span class="mode-knob"></span></span>
+  </button>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: var(--safe-top) var(--safe-x) auto;
+    z-index: var(--z-nav);
+    height: 52px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    pointer-events: none;
+    color: var(--ink-display-light);
+  }
+
+  .nav > a,
+  .nav > nav,
+  .nav > button {
+    position: relative;
+    pointer-events: auto;
+  }
+
+  :global(html.is-recruiter) .nav {
+    z-index: calc(var(--z-overlay) + 1);
+  }
+
+  .nav-fade {
+    transition:
+      opacity 0.35s var(--ease-out),
+      transform 0.35s var(--ease-out);
+  }
+
+  .nav.is-receded .nav-fade {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+  }
+
+  .nav-brand {
+    justify-self: start;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-shadow: 0 1px 10px rgba(18, 20, 26, 0.35);
+    padding: 10px 4px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: clamp(20px, 3vw, 44px);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    opacity: 0.82;
+    padding: 12px 2px;
+    text-shadow: 0 1px 10px rgba(18, 20, 26, 0.35);
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover {
+    opacity: 1;
+  }
+
+  .mode-toggle {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 8px 0 16px;
+    border-radius: var(--radius-pill);
+    background: rgba(24, 24, 27, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--ink-display-light);
+    transition: background 0.25s;
+  }
+
+  .mode-toggle:hover {
+    background: rgba(24, 24, 27, 0.56);
+  }
+
+  .mode-opt {
+    transition: opacity 0.25s;
+  }
+
+  .mode-story {
+    font-weight: 700;
+  }
+
+  .mode-recruiter {
+    opacity: 0.55;
+  }
+
+  .mode-sep {
+    opacity: 0.4;
+  }
+
+  .mode-track {
+    position: relative;
+    width: 40px;
+    height: 24px;
+    margin-left: 4px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .mode-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .mode-toggle[aria-pressed='true'] .mode-knob {
+    transform: translateX(16px);
+    background: var(--burst-cobalt-vivid);
+  }
+
+  .mode-toggle[aria-pressed='true'] .mode-story {
+    font-weight: 400;
+    opacity: 0.55;
+  }
+
+  .mode-toggle[aria-pressed='true'] .mode-recruiter {
+    font-weight: 700;
+    opacity: 1;
+  }
+
+  /* 叠在浅灰潮玩 RECRUITER 视图上时，顶栏切换为浅色磨砂胶囊 */
+  :global(html.is-recruiter) .nav {
+    color: var(--ink-primary);
+  }
+
+  :global(html.is-recruiter) .nav-fade {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :global(html.is-recruiter) .mode-toggle {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: var(--line-editorial);
+    color: var(--ink-primary);
+  }
+
+  :global(html.is-recruiter) .mode-track {
+    background: rgba(20, 21, 24, 0.08);
+    border-color: var(--line-editorial);
+  }
+
+  @media (max-width: 767px) {
+    .nav {
+      grid-template-columns: 1fr auto;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .mode-toggle {
+      padding: 0 6px 0 12px;
+      gap: 6px;
+      font-size: 0.6875rem;
+    }
+
+    .mode-track {
+      width: 36px;
+    }
+
+    .mode-toggle[aria-pressed='true'] .mode-knob {
+      transform: translateX(12px);
+    }
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  tag: string;
+  text: string;
+  tone?: 'lime' | 'cobalt' | 'alert' | 'surface';
+  revealTrigger?: 'pin-freeze' | 'immediate';
+}
+
+const {
+  tag,
+  text,
+  tone = 'surface',
+  revealTrigger = 'pin-freeze',
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  class:list={['narrative-pill-slot', className]}
+  data-gaze-fg
+  {...rest}
+>
+  <div
+    class:list={['narrative-pill', `narrative-pill--${tone}`]}
+    data-narrative-pill
+    data-draggable-pill
+    data-reveal-trigger={revealTrigger}
+  >
+    <span class:list={['pill-badge', `pill-badge--${tone}`]}>{tag}</span>
+    <span class="pill-copy">{text}</span>
+  </div>
+</div>
+
+<style>
+  .narrative-pill-slot {
+    position: relative;
+    z-index: var(--z-fg);
+    display: inline-block;
+  }
+
+  .narrative-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
+    border: 3px solid var(--ink-primary);
+    box-shadow: 7px 8px 0 color-mix(in srgb, var(--ink-primary) 24%, transparent);
+    max-width: min(40vw, 470px);
+    will-change: transform, opacity, clip-path;
+  }
+
+  /* pin-freeze 模式：仅在定格瞬间从遮罩长出，不随滚动条实时乱弹 */
+  .narrative-pill[data-reveal-trigger='pin-freeze'] {
+    clip-path: inset(0% 100% 0% 0%);
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0) scale(0.97);
+    transition:
+      clip-path 0.42s var(--ease-snap),
+      opacity 0.24s var(--ease-snap),
+      transform 0.42s var(--ease-punch);
+  }
+
+  .narrative-pill[data-reveal-trigger='pin-freeze'].is-revealed,
+  .narrative-pill[data-reveal-trigger='immediate'] {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .pill-badge {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .pill-badge--lime {
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+  }
+
+  .pill-badge--cobalt {
+    background: var(--burst-cobalt);
+    color: var(--bg-surface);
+  }
+
+  .pill-badge--alert {
+    background: var(--burst-alert);
+    color: var(--bg-surface);
+  }
+
+  .pill-badge--surface {
+    background: var(--ink-primary);
+    color: var(--ink-display-light);
+  }
+
+  .pill-copy {
+    font-family: var(--font-zh);
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 767px) {
+    .narrative-pill {
+      max-width: calc(100vw - 40px);
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+    }
+
+    .pill-copy {
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .narrative-pill,
+    .narrative-pill[data-reveal-trigger='pin-freeze'] {
+      clip-path: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>

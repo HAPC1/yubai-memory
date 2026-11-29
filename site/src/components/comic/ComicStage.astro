@@ -1,0 +1,180 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'section'> {
+  id: string;
+  trackHeight?: string;
+  lightTemp?: 'noon' | 'cool' | 'warm-peak' | 'dim' | 'sunlight';
+  layout?: 'polygon' | 'grid' | 'single';
+  stageSection?: string;
+  gazeStage?: string;
+}
+
+const {
+  id,
+  trackHeight = '200dvh',
+  lightTemp = 'noon',
+  layout = 'polygon',
+  stageSection,
+  gazeStage,
+  class: className,
+  style,
+  ...rest
+} = Astro.props;
+
+const stageStyle = [
+  `--track-h:${trackHeight}`,
+  typeof style === 'string' ? style : '',
+]
+  .filter(Boolean)
+  .join(';');
+---
+
+<section
+  id={id}
+  class:list={['comic-stage', `comic-stage--${lightTemp}`, `comic-stage--${layout}`, className]}
+  style={stageStyle}
+  data-stage-section={stageSection}
+  {...rest}
+>
+  <div class="comic-stage-sticky" data-gaze-stage={gazeStage ?? id}>
+    <div class="comic-paper-bg" aria-hidden="true"></div>
+    <div class="comic-light-wash" aria-hidden="true"></div>
+    <div class="comic-stage-content">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .comic-stage {
+    position: relative;
+    width: 100%;
+    height: var(--track-h, 200dvh);
+    background: var(--bg-canvas);
+  }
+
+  .comic-stage--single {
+    height: var(--track-h, 100dvh);
+  }
+
+  .comic-stage-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .comic-paper-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--ink-primary) 5%, transparent) 1px,
+      transparent 1.25px
+    );
+    background-size: 14px 14px;
+    pointer-events: none;
+  }
+
+  .comic-light-wash {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: background 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
+  }
+
+  /* 慢变量光色状态 */
+  .comic-stage--noon .comic-light-wash {
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--pastel-butter) 28%, transparent) 0%,
+      transparent 60%
+    );
+  }
+
+  .comic-stage--cool .comic-light-wash {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--pastel-mist) 42%, transparent) 0%,
+      transparent 75%
+    );
+  }
+
+  .comic-stage--warm-peak .comic-light-wash {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--pastel-blush) 36%, transparent) 0%,
+      color-mix(in srgb, var(--burst-yellow) 8%, transparent) 100%
+    );
+  }
+
+  .comic-stage--dim .comic-light-wash {
+    background: color-mix(in srgb, var(--ink-primary) 12%, transparent);
+  }
+
+  .comic-stage--dim .comic-paper-bg {
+    opacity: 0.55;
+  }
+
+  .comic-stage--sunlight .comic-light-wash {
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--bg-surface) 55%, transparent) 0%,
+      color-mix(in srgb, var(--pastel-butter) 45%, transparent) 52%,
+      transparent 100%
+    );
+  }
+
+  .comic-stage-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+  }
+
+  .comic-stage--grid .comic-stage-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 24px var(--safe-x);
+    align-content: center;
+  }
+
+  .comic-stage--grid :global(.c-panel) {
+    position: relative;
+    inset: auto;
+    min-height: 360px;
+    border: 3px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+  }
+
+  @media (max-width: 767px) {
+    .comic-stage {
+      height: auto !important;
+    }
+
+    .comic-stage-sticky {
+      position: relative;
+      height: auto;
+      overflow: visible;
+    }
+
+    .comic-stage-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 16px 12px;
+      height: auto;
+    }
+
+    .comic-stage--grid .comic-stage-content {
+      grid-template-columns: 1fr;
+      padding: 16px 12px;
+    }
+  }
+</style>

@@ -1,0 +1,424 @@
+---
+interface PickupItem {
+  id: string;
+  actLabel: string;
+  title: string;
+  x: number;
+  y: number;
+  rotate: number;
+  tone: 'mist' | 'mint' | 'butter' | 'lilac';
+}
+
+interface Props {
+  items: PickupItem[];
+  image?: string;
+  lockScroll?: boolean;
+}
+
+const {
+  items,
+  image = '/assets/shot-09-pick-papers.webp',
+  lockScroll = true,
+} = Astro.props;
+---
+
+<section
+  class="pickup-lock"
+  data-pickup-lock
+  data-lock-scroll={lockScroll ? 'true' : 'false'}
+  data-locked={lockScroll && items.length > 0 ? 'true' : 'false'}
+  data-total={items.length}
+  aria-label="拾取散落文件以解锁后续篇章"
+>
+  <div class="pickup-hud-bar">
+    <div class="pickup-status-pill">
+      <span class="pickup-dot" aria-hidden="true"></span>
+      <span class="pickup-progress-text" data-pickup-progress>
+        已拾取 0 / {items.length}
+      </span>
+    </div>
+    <div class="pickup-tray" data-pickup-tray aria-live="polite">
+      {
+        items.map((item) => (
+          <span
+            class:list={['tray-chip', `tray-chip--${item.tone}`]}
+            data-tray-chip={item.id}
+            data-picked="false"
+          >
+            {item.actLabel}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="pickup-arena">
+    <img
+      class="pickup-bg"
+      src={image}
+      alt="散落在地面的履历文件"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="pickup-grid-overlay" aria-hidden="true"></div>
+
+    {
+      items.map((item) => (
+        <button
+          type="button"
+          class:list={['paper-hotspot', `paper-hotspot--${item.tone}`]}
+          style={`--px:${item.x}%;--py:${item.y}%;--prot:${item.rotate}deg`}
+          data-pickup-btn={item.id}
+          data-state="unpicked"
+          aria-pressed="false"
+          aria-label={`拾取 ${item.actLabel}：${item.title}`}
+        >
+          <span class="paper-act">{item.actLabel}</span>
+          <span class="paper-title">{item.title}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- 移动端快捷拾取兜底列表（保证 >= 44x44px 触控热区） -->
+  <div class="pickup-mobile-list" aria-label="快捷拾取清单">
+    {
+      items.map((item) => (
+        <button
+          type="button"
+          class:list={['mobile-pickup-btn', `paper-hotspot--${item.tone}`]}
+          data-pickup-btn={item.id}
+          data-state="unpicked"
+          aria-pressed="false"
+        >
+          <span class="paper-act">{item.actLabel}</span>
+          <span class="paper-title">{item.title}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="pickup-unlock-banner" data-pickup-banner hidden>
+    <span class="unlock-badge">UNLOCKED</span>
+    <span class="unlock-copy">资料已收齐！向下滚动进入幕 0–6</span>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-pickup-lock]').forEach((root) => {
+    const total = Number(root.getAttribute('data-total') || '0');
+    const lockScroll = root.getAttribute('data-lock-scroll') === 'true';
+    const progressEl = root.querySelector('[data-pickup-progress]');
+    const bannerEl = root.querySelector('[data-pickup-banner]');
+    const pickedIds = new Set();
+
+    const syncLock = () => {
+      if (!lockScroll) return;
+      const isLocked = root.getAttribute('data-locked') === 'true';
+      document.documentElement.classList.toggle('is-pickup-locked', isLocked);
+    };
+
+    if (lockScroll && total > 0) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && root.getAttribute('data-locked') === 'true') {
+              syncLock();
+            }
+          }
+        },
+        { threshold: 0.45 },
+      );
+      io.observe(root);
+    }
+
+    const markPicked = (id) => {
+      if (!id || pickedIds.has(id)) return;
+      pickedIds.add(id);
+
+      root.querySelectorAll(`[data-pickup-btn="${id}"]`).forEach((btn) => {
+        btn.setAttribute('data-state', 'picked');
+        btn.setAttribute('aria-pressed', 'true');
+        btn.setAttribute('disabled', 'true');
+      });
+
+      const chip = root.querySelector(`[data-tray-chip="${id}"]`);
+      if (chip) chip.setAttribute('data-picked', 'true');
+
+      if (progressEl) {
+        progressEl.textContent = `已拾取 ${pickedIds.size} / ${total}`;
+      }
+
+      if (pickedIds.size >= total) {
+        root.setAttribute('data-locked', 'false');
+        document.documentElement.classList.remove('is-pickup-locked');
+        if (bannerEl) bannerEl.removeAttribute('hidden');
+        root.dispatchEvent(
+          new CustomEvent('comic:pickup-unlocked', {
+            bubbles: true,
+            detail: { total },
+          }),
+        );
+      }
+    };
+
+    root.querySelectorAll('[data-pickup-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-pickup-btn');
+        markPicked(id);
+      });
+    });
+  });
+</script>
+
+<style>
+  :global(html.is-pickup-locked),
+  :global(html.is-pickup-locked body) {
+    overflow: hidden;
+  }
+
+  .pickup-lock {
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    background: var(--bg-canvas);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+    padding: 20px var(--safe-x);
+  }
+
+  .pickup-hud-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: var(--z-fg);
+  }
+
+  .pickup-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--ink-display-light);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .pickup-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--burst-yellow);
+  }
+
+  .pickup-tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tray-chip {
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.35;
+    transform: scale(0.95);
+    transition: opacity 0.24s var(--ease-snap), transform 0.32s var(--ease-punch);
+  }
+
+  .tray-chip[data-picked='true'] {
+    opacity: 1;
+    transform: translateY(-2px) scale(1);
+    box-shadow: 0 3px 0 var(--ink-primary);
+  }
+
+  .tray-chip--mist { background: var(--pastel-mist); color: var(--ink-primary); }
+  .tray-chip--mint { background: var(--pastel-mint); color: var(--ink-primary); }
+  .tray-chip--butter { background: var(--pastel-butter); color: var(--ink-primary); }
+  .tray-chip--lilac { background: var(--pastel-lilac); color: var(--ink-primary); }
+
+  .pickup-arena {
+    position: relative;
+    width: 100%;
+    min-height: 62dvh;
+    border: 3px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--pastel-butter);
+  }
+
+  .pickup-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .pickup-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--ink-primary) 8%, transparent) 1px,
+      transparent 1.25px
+    );
+    background-size: 14px 14px;
+    pointer-events: none;
+  }
+
+  .paper-hotspot {
+    position: absolute;
+    left: var(--px);
+    top: var(--py);
+    min-width: 132px;
+    min-height: 54px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: var(--die-cut) solid var(--bg-surface);
+    outline: 2.5px solid var(--ink-primary);
+    box-shadow: var(--shadow-sticker);
+    display: grid;
+    gap: 2px;
+    text-align: left;
+    transform: translate(-50%, -50%) rotate(var(--prot, 0deg));
+    transition:
+      transform 0.24s var(--ease-out),
+      outline-color 0.2s var(--ease-out),
+      box-shadow 0.24s var(--ease-out),
+      opacity 0.3s var(--ease-out);
+    animation: paper-breathe 2.6s ease-in-out infinite;
+  }
+
+  .paper-hotspot--mist { background: var(--pastel-mist); color: var(--ink-primary); }
+  .paper-hotspot--mint { background: var(--pastel-mint); color: var(--ink-primary); }
+  .paper-hotspot--butter { background: var(--pastel-butter); color: var(--ink-primary); }
+  .paper-hotspot--lilac { background: var(--pastel-lilac); color: var(--ink-primary); }
+
+  .paper-hotspot:hover,
+  .paper-hotspot:focus-visible {
+    outline: 3px solid var(--burst-yellow);
+    box-shadow: var(--shadow-sticker-hover);
+    transform: translate(-50%, calc(-50% - 4px)) rotate(var(--prot, 0deg));
+    animation: none;
+  }
+
+  .paper-hotspot[data-state='picked'] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -95%) skewX(-6deg) scale(0.72) rotate(var(--prot, 0deg));
+    animation: none;
+  }
+
+  .paper-act {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .paper-title {
+    font-family: var(--font-zh);
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+  }
+
+  @keyframes paper-breathe {
+    0%, 100% {
+      box-shadow: var(--shadow-sticker);
+    }
+    50% {
+      box-shadow: 0 10px 20px color-mix(in srgb, var(--burst-cobalt) 22%, transparent);
+    }
+  }
+
+  .pickup-mobile-list {
+    display: none;
+  }
+
+  .pickup-unlock-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: var(--radius-card);
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+    border: 3px solid var(--ink-primary);
+    font-family: var(--font-zh);
+    font-weight: 400;
+  }
+
+  .pickup-unlock-banner[hidden] {
+    display: none;
+  }
+
+  .unlock-badge {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--burst-yellow);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 767px) {
+    .pickup-lock {
+      min-height: auto;
+      padding: 16px 12px;
+    }
+
+    .pickup-arena {
+      min-height: 44dvh;
+    }
+
+    .paper-hotspot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 10px;
+    }
+
+    .paper-title {
+      font-size: 0.78rem;
+    }
+
+    .pickup-mobile-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mobile-pickup-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--ink-primary);
+      display: grid;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .mobile-pickup-btn[data-state='picked'] {
+      opacity: 0.42;
+      text-decoration: line-through;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .paper-hotspot {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

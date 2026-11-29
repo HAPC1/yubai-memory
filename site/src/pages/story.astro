@@ -1,0 +1,463 @@
+---
+import '../styles/tokens.css';
+import Navbar from '../components/Navbar.astro';
+import RecruiterOverlay from '../components/RecruiterOverlay.astro';
+import ComicStage from '../components/comic/ComicStage.astro';
+import ComicPanel from '../components/comic/ComicPanel.astro';
+import PanelTag from '../components/comic/PanelTag.astro';
+import NarrativePill from '../components/comic/NarrativePill.astro';
+import SpineDivider from '../components/comic/SpineDivider.astro';
+import PhoneHUD from '../components/comic/PhoneHUD.astro';
+import PaperPickupLock from '../components/comic/PaperPickupLock.astro';
+import MasonryShowcase from '../components/comic/MasonryShowcase.astro';
+import {
+  storyMeta,
+  openingFallData,
+  pickupItems,
+  act0Data,
+  act1Data,
+  act2Data,
+  act3Data,
+  act4Projects,
+  act5Data,
+  act6Data,
+} from '../data/storyActs';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={storyMeta.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{storyMeta.title}</title>
+  </head>
+  <body id="top">
+    <Navbar />
+
+    <nav class="act-rail" aria-label="幕次导航">
+      <a class="act-rail-link" data-act-nav-link href="#shot-08">08 摔倒</a>
+      <a class="act-rail-link" data-act-nav-link href="#shot-09-pickup">09 拾取</a>
+      <a class="act-rail-link" data-act-nav-link href="#act-0">幕0 个人</a>
+      <a class="act-rail-link" data-act-nav-link href="#act-1">幕1 教育</a>
+      <a class="act-rail-link" data-act-nav-link href="#act-2">幕2 技能</a>
+      <a class="act-rail-link" data-act-nav-link href="#act-3">幕3 实习</a>
+      <a class="act-rail-link" data-act-nav-link href="#act-4">幕4 项目</a>
+      <a class="act-rail-link" data-act-nav-link href="#act-5">幕5 校园</a>
+      <a class="act-rail-link" data-act-nav-link href="#act-6">幕6 结尾</a>
+    </nav>
+
+    <main class="story-main">
+      <!-- 镜 8 · 摔倒衔接 + 手机倒计时快变量 -->
+      <ComicStage
+        id="shot-08"
+        trackHeight="auto"
+        lightTemp="noon"
+        layout="grid"
+        stageSection="SHOT 08 // TRIP & FALL"
+      >
+        <ComicPanel code={openingFallData.shot8.code} artStyle="2d" boil gazeDepth={1.15}>
+          <PanelTag
+            code={openingFallData.shot8.code}
+            badge={openingFallData.shot8.badge}
+            sfx={openingFallData.shot8.sfx}
+            tone="alert"
+            position="top-left"
+          />
+          <div class="panel-slot-center">
+            <NarrativePill
+              tag={openingFallData.shot8.tag}
+              text={openingFallData.shot8.text}
+              tone="alert"
+              revealTrigger="pin-freeze"
+            />
+          </div>
+        </ComicPanel>
+
+        <div class="stage-phone-slot">
+          <PhoneHUD
+            time="13:21"
+            title="14:30 面试"
+            subtitle="纸质资料散落一地 · 必须全部捡起才能继续推进"
+            state="buzzing"
+            alertBanner="PICK UP ALL 7 DOCUMENTS!"
+          />
+        </div>
+      </ComicStage>
+
+      <SpineDivider
+        variant="marquee"
+        primaryColor="var(--burst-yellow)"
+        secondaryColor="var(--burst-alert)"
+        marqueeText={storyMeta.marqueeText}
+      />
+
+      <!-- 镜 9 · 全站唯一滚动硬锁交互 -->
+      <div id="shot-09-pickup" data-stage-section="SHOT 09 // PICKUP LOCK">
+        <PaperPickupLock items={pickupItems} lockScroll={true} />
+      </div>
+
+      <!-- 镜 10 · 出门进入正篇 -->
+      <ComicStage
+        id="shot-10"
+        trackHeight="auto"
+        lightTemp="noon"
+        layout="grid"
+        stageSection="SHOT 10 // DOOR OUT"
+      >
+        <ComicPanel code={openingFallData.shot10.code} artStyle="3d" gazeDepth={0.9}>
+          <PanelTag
+            code={openingFallData.shot10.code}
+            badge={openingFallData.shot10.badge}
+            sfx={openingFallData.shot10.sfx}
+            tone="cobalt"
+            position="top-left"
+          />
+          <div class="panel-slot-center">
+            <NarrativePill
+              tag={openingFallData.shot10.tag}
+              text={openingFallData.shot10.text}
+              tone="cobalt"
+              revealTrigger="pin-freeze"
+            />
+          </div>
+        </ComicPanel>
+      </ComicStage>
+
+      <!-- 幕 0 · 个人 -->
+      <ComicStage
+        id={act0Data.id}
+        trackHeight="auto"
+        lightTemp="noon"
+        layout="grid"
+        stageSection="ACT 00 // 个人定位"
+      >
+        <ComicPanel code={act0Data.code} artStyle="3d" gazeDepth={1}>
+          <PanelTag code={act0Data.code} badge={act0Data.badge} tone="ink" position="top-left" />
+          <div class="panel-slot-center">
+            <NarrativePill
+              tag={act0Data.tag}
+              text={act0Data.text}
+              tone="lime"
+              revealTrigger="pin-freeze"
+            />
+            <p class="slot-note">{act0Data.placeholderNote}</p>
+          </div>
+        </ComicPanel>
+      </ComicStage>
+
+      <!-- 幕 1 · 教育 -->
+      <ComicStage
+        id={act1Data.id}
+        trackHeight="auto"
+        lightTemp="noon"
+        layout="grid"
+        stageSection="ACT 01 // 教育起点"
+      >
+        <ComicPanel code={act1Data.code} artStyle="2d" gazeDepth={1}>
+          <PanelTag code={act1Data.code} badge={act1Data.badge} tone="cobalt" position="top-left" />
+          <div class="panel-slot-center">
+            <NarrativePill
+              tag={act1Data.tag}
+              text={act1Data.text}
+              tone="cobalt"
+              revealTrigger="pin-freeze"
+            />
+            <p class="slot-note">{act1Data.placeholderNote}</p>
+          </div>
+        </ComicPanel>
+      </ComicStage>
+
+      <!-- 幕 2 · 技能（光扫物件） -->
+      <ComicStage
+        id={act2Data.id}
+        trackHeight="auto"
+        lightTemp="noon"
+        layout="grid"
+        stageSection="ACT 02 // 技能光扫"
+      >
+        <ComicPanel code={act2Data.code} artStyle="2d" gazeDepth={1.1}>
+          <PanelTag code={act2Data.code} badge={act2Data.badge} tone="lime" position="top-left" />
+          <div class="panel-slot-center">
+            <NarrativePill
+              tag={act2Data.tag}
+              text={act2Data.text}
+              tone="surface"
+              revealTrigger="pin-freeze"
+            />
+            <ul class="skill-scan-row">
+              {
+                act2Data.slots.map((slot) => (
+                  <li class="skill-scan-card" data-skill-slot>
+                    <span class="skill-name">{slot.label}</span>
+                    <span class="skill-status">{slot.status}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </ComicPanel>
+      </ComicStage>
+
+      <!-- 幕 3 · 实习（光色首次转冷） -->
+      <ComicStage
+        id={act3Data.id}
+        trackHeight="auto"
+        lightTemp="cool"
+        layout="grid"
+        stageSection="ACT 03 // 实习撞墙"
+      >
+        <ComicPanel code={act3Data.code} artStyle="2d" gazeDepth={1}>
+          <PanelTag code={act3Data.code} badge={act3Data.badge} tone="cobalt" position="top-left" />
+          <div class="panel-slot-center">
+            <NarrativePill
+              tag={act3Data.tag}
+              text={act3Data.text}
+              tone="cobalt"
+              revealTrigger="pin-freeze"
+            />
+            <p class="slot-note">{act3Data.placeholderNote}</p>
+          </div>
+        </ComicPanel>
+      </ComicStage>
+
+      <!-- 幕 4 · 项目高光（光色暖峰 + 专属 MasonryShowcase） -->
+      <ComicStage
+        id="act-4"
+        trackHeight="auto"
+        lightTemp="warm-peak"
+        layout="grid"
+        stageSection="ACT 04 // 核心项目"
+      >
+        <div class="act4-wrap">
+          <MasonryShowcase
+            items={act4Projects}
+            heading="ACT 04 // 一个人扛下来的事，才叫作品"
+            subheading="幕 4 专属瀑布流：4:3 视觉头图槽 + 结构化指标标签，hover 触发酸绿角标。"
+          />
+        </div>
+      </ComicStage>
+
+      <!-- 幕 5 · 校园经历（光转暗） -->
+      <ComicStage
+        id={act5Data.id}
+        trackHeight="auto"
+        lightTemp="dim"
+        layout="grid"
+        stageSection="ACT 05 // 校园经历"
+      >
+        <ComicPanel code={act5Data.code} artStyle="2d" gazeDepth={0.9}>
+          <PanelTag code={act5Data.code} badge={act5Data.badge} tone="ink" position="top-left" />
+          <div class="panel-slot-center">
+            <NarrativePill
+              tag={act5Data.tag}
+              text={act5Data.text}
+              tone="surface"
+              revealTrigger="pin-freeze"
+            />
+            <p class="slot-note">{act5Data.placeholderNote}</p>
+          </div>
+        </ComicPanel>
+      </ComicStage>
+
+      <!-- 幕 6 · 结尾 · 日光破幕（首尾闭环） -->
+      <ComicStage
+        id={act6Data.id}
+        trackHeight="auto"
+        lightTemp="sunlight"
+        layout="grid"
+        stageSection="ACT 06 // THE END"
+      >
+        <ComicPanel code={act6Data.code} artStyle="3d" gazeDepth={1}>
+          <PanelTag code={act6Data.code} badge={act6Data.badge} tone="lime" position="top-left" />
+          <div class="panel-slot-center">
+            <NarrativePill
+              tag={act6Data.tag}
+              text={act6Data.text}
+              tone="lime"
+              revealTrigger="pin-freeze"
+            />
+            <div class="act6-actions">
+              <a class="loop-btn" href="/comic-proto/">{act6Data.loopCta}</a>
+              <a class="loop-btn loop-btn--ghost" href="#top">回到本页顶部 ↑</a>
+            </div>
+          </div>
+        </ComicPanel>
+      </ComicStage>
+    </main>
+
+    <RecruiterOverlay />
+
+    <script>
+      import '../scripts/story-framework.js';
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(html.is-recruiter),
+  :global(html.is-recruiter body) {
+    overflow: hidden;
+  }
+
+  .story-main {
+    display: grid;
+    gap: 0;
+  }
+
+  .act-rail {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: var(--z-nav);
+    display: grid;
+    gap: 6px;
+    padding: 10px;
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+    border: 2px solid var(--ink-primary);
+    box-shadow: var(--shadow-card);
+  }
+
+  .act-rail-link {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    transition: background 0.2s var(--ease-snap), color 0.2s var(--ease-snap);
+  }
+
+  .act-rail-link:hover,
+  .act-rail-link.is-active {
+    background: var(--ink-primary);
+    color: var(--burst-yellow);
+  }
+
+  .panel-slot-center {
+    position: relative;
+    z-index: var(--z-fg);
+    min-height: 360px;
+    padding: 72px 24px 32px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 16px;
+  }
+
+  .stage-phone-slot {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+
+  .slot-note {
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+    border: 1.5px dashed var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-secondary);
+    text-align: center;
+  }
+
+  .skill-scan-row {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    width: min(100%, 760px);
+  }
+
+  .skill-scan-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-surface);
+    border: 2px solid var(--ink-primary);
+    display: grid;
+    gap: 4px;
+    opacity: 0.48;
+    transform: translateY(6px);
+    transition:
+      opacity 0.3s var(--ease-snap),
+      transform 0.3s var(--ease-punch),
+      background 0.3s var(--ease-snap);
+  }
+
+  .skill-scan-card.is-lit {
+    opacity: 1;
+    transform: translateY(0);
+    background: var(--pastel-mint);
+    box-shadow: 4px 4px 0 var(--ink-primary);
+  }
+
+  .skill-name {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .skill-status {
+    font-family: var(--font-zh);
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+  }
+
+  .act4-wrap {
+    width: 100%;
+  }
+
+  .act6-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .loop-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--burst-yellow);
+    border: 2.5px solid var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.18s var(--ease-snap), background 0.18s var(--ease-snap);
+  }
+
+  .loop-btn:hover {
+    transform: translateY(-2px);
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+  }
+
+  .loop-btn--ghost {
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 1023px) {
+    .act-rail {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .panel-slot-center {
+      min-height: 280px;
+      padding: 64px 14px 24px;
+    }
+  }
+</style>

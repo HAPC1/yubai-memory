@@ -1,0 +1,2145 @@
+---
+const title = 'YUBAI. · 全站字体与色彩规范原型（Type Specimen）';
+---
+
+<!doctype html>
+<html lang="zh-CN" data-display="hapc-vinyl" data-ui="space-grotesk" data-mono="space-mono" data-zh="hapc-round-pair" data-burst="false" data-hero-mode="desktop">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <style is:global>
+      /* =========================================================
+         开源中文字体轻量子集（OFL / 免费商用，74–189 KB）
+         ========================================================= */
+      @font-face {
+        font-family: 'SmileySansLocal';
+        src: url('/fonts/zh/smiley-sans-subset.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'GlowSansLocal';
+        src: url('/fonts/zh/glow-sans-regular-subset.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'GlowSansLocal';
+        src: url('/fonts/zh/glow-sans-bold-subset.woff2') format('woff2');
+        font-weight: 600 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'HarmonyOSLocal';
+        src: url('/fonts/zh/harmonyos-regular-subset.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'HarmonyOSLocal';
+        src: url('/fonts/zh/harmonyos-bold-subset.woff2') format('woff2');
+        font-weight: 600 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'HarmonyOSLocal';
+        src: url('/fonts/zh/harmonyos-black-subset.woff2') format('woff2');
+        font-weight: 800 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'ChillRoundLocal';
+        src: url('/fonts/zh/chill-round-subset.woff2') format('woff2');
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'HAPCRoundBlack';
+        src: url('/fonts/zh/hapc-round-black-subset.woff2') format('woff2');
+        font-weight: 400 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* =========================================================
+         HAPC 专属定制字体（make-font · OFL 1.1）
+         ========================================================= */
+      @font-face {
+        font-family: 'HAPCVinyl';
+        src: url('/fonts/hapc/hapc-vinyl.woff2') format('woff2');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'HAPCPunk';
+        src: url('/fonts/hapc/hapc-punk.woff2') format('woff2');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'HAPCPunk';
+        src: url('/fonts/hapc/hapc-punk-slant.woff2') format('woff2');
+        font-weight: 800;
+        font-style: italic;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'HAPCBox';
+        src: url('/fonts/hapc/hapc-box.woff2') format('woff2');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* =========================================================
+         本地自托管基准字体（零 Google Fonts 依赖，双端稳定渲染）
+         ========================================================= */
+      @font-face {
+        font-family: 'AntonLocal';
+        src: url('/fonts/specimen/anton-400.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'BricolageLocal';
+        src: url('/fonts/specimen/bricolage-grotesque-var.woff2') format('woff2');
+        font-weight: 200 800;
+        font-stretch: 75% 100%;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'OswaldLocal';
+        src: url('/fonts/specimen/oswald-var.woff2') format('woff2');
+        font-weight: 200 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'PlusJakartaLocal';
+        src: url('/fonts/specimen/plus-jakarta-sans-var.woff2') format('woff2');
+        font-weight: 200 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'SpaceGroteskLocal';
+        src: url('/fonts/specimen/space-grotesk-var.woff2') format('woff2');
+        font-weight: 300 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'JetBrainsMonoLocal';
+        src: url('/fonts/specimen/jetbrains-mono-var.woff2') format('woff2');
+        font-weight: 100 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'SpaceMonoLocal';
+        src: url('/fonts/specimen/space-mono-400.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'SpaceMonoLocal';
+        src: url('/fonts/specimen/space-mono-700.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* =========================================================
+         板块 1 已锁定色彩 Token（米白 + 低饱和马卡龙 + 街头高饱和强调）
+         ========================================================= */
+      :root {
+        /* 绝区零（ZZZ）官网潮玩浅灰 × 低饱和动漫配色 */
+        --bg-canvas: #ECEEEF;
+        --bg-paper: #F7F8FA;
+        --bg-white: #FFFFFF;
+        --pastel-blue: #DCE4EC;
+        --pastel-mint: #DFECE2;
+        --pastel-butter: #EFECE6;
+        --pastel-lilac: #E5E2EE;
+        --pastel-blush: #F4DCE2;
+
+        /* 炭黑与冷灰墨色 */
+        --ink-primary: #141518;
+        --ink-secondary: #5F6570;
+        --ink-muted: #848B98;
+        --poster-cream: #F7F8FA;
+        --line-hairline: rgba(20, 21, 24, 0.11);
+        --line-dashed: rgba(20, 21, 24, 0.24);
+
+        /* 小面积高饱和潮玩点缀 */
+        --street-red: #E84D3D;
+        --street-red-vivid: #FF453A;
+        --street-blue: #3B6EE8;
+        --street-blue-vivid: #295BE0;
+        --street-yellow: #D2F400;
+        --street-mint: #24C49A;
+
+        /* 中文现代清透无衬线栈（支持在未来荧黑 / 鸿蒙黑体 / 系统黑体间切换） */
+        --font-zh-system: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+        --font-zh: 'GlowSansLocal', var(--font-zh-system);
+
+        /* 动态切换的英文三层级字族变量 */
+        --font-display: 'AntonLocal', Impact, sans-serif;
+        --font-display-weight: 400;
+        --font-display-stretch: 100%;
+        --font-display-tracking: -0.015em;
+        --font-display-lh: 0.9;
+
+        --font-ui: 'PlusJakartaLocal', var(--font-zh);
+        --font-mono: 'JetBrainsMonoLocal', ui-monospace, SFMono-Regular, monospace;
+
+        --radius-sm: 8px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-pill: 999px;
+      }
+
+      /* Display 切换状态 */
+      html[data-display='hapc-vinyl'] {
+        --font-display: 'HAPCVinyl', var(--font-zh);
+        --font-display-weight: 800;
+        --font-display-stretch: 100%;
+        --font-display-tracking: 0.008em;
+        --font-display-lh: 0.92;
+      }
+
+      html[data-display='hapc-punk'] {
+        --font-display: 'HAPCPunk', var(--font-zh);
+        --font-display-weight: 800;
+        --font-display-stretch: 100%;
+        --font-display-tracking: 0.006em;
+        --font-display-lh: 0.92;
+      }
+
+      html[data-display='hapc-punk-slant'] {
+        --font-display: 'HAPCPunk', var(--font-zh);
+        --font-display-weight: 800;
+        --font-display-stretch: 100%;
+        --font-display-tracking: 0.01em;
+        --font-display-lh: 0.92;
+      }
+
+      html[data-display='hapc-box'] {
+        --font-display: 'HAPCBox', var(--font-zh);
+        --font-display-weight: 800;
+        --font-display-stretch: 100%;
+        --font-display-tracking: 0.012em;
+        --font-display-lh: 0.94;
+      }
+
+      html[data-display='anton'] {
+        --font-display: 'AntonLocal', Impact, sans-serif;
+        --font-display-weight: 400;
+        --font-display-stretch: 100%;
+        --font-display-tracking: -0.015em;
+        --font-display-lh: 0.9;
+      }
+
+      html[data-display='bricolage'] {
+        --font-display: 'BricolageLocal', var(--font-zh);
+        --font-display-weight: 800;
+        --font-display-stretch: 100%;
+        --font-display-tracking: -0.04em;
+        --font-display-lh: 0.92;
+      }
+
+      html[data-display='bricolage-condensed'] {
+        --font-display: 'BricolageLocal', var(--font-zh);
+        --font-display-weight: 800;
+        --font-display-stretch: 75%;
+        --font-display-tracking: -0.025em;
+        --font-display-lh: 0.9;
+      }
+
+      html[data-display='oswald'] {
+        --font-display: 'OswaldLocal', Impact, sans-serif;
+        --font-display-weight: 700;
+        --font-display-stretch: 100%;
+        --font-display-tracking: -0.015em;
+        --font-display-lh: 0.92;
+      }
+
+      /* 中文切换状态 */
+      html[data-zh='glow'] {
+        --font-zh: 'GlowSansLocal', var(--font-zh-system);
+      }
+
+      html[data-zh='harmony'] {
+        --font-zh: 'HarmonyOSLocal', var(--font-zh-system);
+      }
+
+      html[data-zh='harmony-black'] {
+        --font-zh: 'HarmonyOSLocal', var(--font-zh-system);
+      }
+
+      html[data-zh='harmony-black'] h1,
+      html[data-zh='harmony-black'] h2,
+      html[data-zh='harmony-black'] h3,
+      html[data-zh='harmony-black'] .ed-name {
+        font-weight: 900;
+      }
+
+      html[data-zh='chill'] {
+        --font-zh: 'ChillRoundLocal', var(--font-zh-system);
+      }
+
+      html[data-zh='hapc-round-pair'] {
+        --font-zh: 'ChillRoundLocal', var(--font-zh-system);
+      }
+
+      html[data-zh='hapc-round-pair'] h1,
+      html[data-zh='hapc-round-pair'] h2,
+      html[data-zh='hapc-round-pair'] h3,
+      html[data-zh='hapc-round-pair'] .ed-name,
+      html[data-zh='hapc-round-pair'] .sec-title {
+        font-family: var(--font-ui), 'HAPCRoundBlack', var(--font-zh-system);
+        font-weight: 900;
+      }
+
+      html[data-zh='hapc-round-pair'] h1,
+      html[data-zh='hapc-round-pair'] h2,
+      html[data-zh='hapc-round-pair'] h3,
+      html[data-zh='hapc-round-pair'] .ed-name {
+        font-family: 'HAPCRoundBlack', var(--font-zh-system);
+      }
+
+      html[data-zh='hapc-round-black'] {
+        --font-zh: 'HAPCRoundBlack', var(--font-zh-system);
+      }
+
+      html[data-zh='system'] {
+        --font-zh: var(--font-zh-system);
+      }
+
+      .t-smiley {
+        font-family: 'SmileySansLocal', var(--font-zh);
+      }
+
+      /* UI 切换状态 */
+      html[data-ui='jakarta'] {
+        --font-ui: 'PlusJakartaLocal', var(--font-zh);
+      }
+
+      html[data-ui='space-grotesk'] {
+        --font-ui: 'SpaceGroteskLocal', var(--font-zh);
+      }
+
+      /* Mono 切换状态 */
+      html[data-mono='jetbrains'] {
+        --font-mono: 'JetBrainsMonoLocal', ui-monospace, monospace;
+      }
+
+      html[data-mono='space-mono'] {
+        --font-mono: 'SpaceMonoLocal', ui-monospace, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        font-family: var(--font-ui);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100dvh;
+        background: var(--bg-canvas);
+        color: var(--ink-primary);
+        line-height: 1.7;
+        overflow-x: hidden;
+        transition: background-color 0.35s ease;
+      }
+
+      /* 高饱和爆发全站演示态 */
+      html[data-burst='true'] body {
+        background: var(--street-blue-vivid);
+      }
+
+      /* 通用工具排版类 */
+      .t-display {
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        font-stretch: var(--font-display-stretch);
+        letter-spacing: var(--font-display-tracking);
+        line-height: var(--font-display-lh);
+      }
+
+      html[data-display='hapc-punk-slant'] .t-display {
+        font-style: italic;
+      }
+
+      .t-ui {
+        font-family: var(--font-ui);
+      }
+
+      .t-mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* =========================================================
+         顶部悬浮控制条（低存在感胶囊样式）
+         ========================================================= */
+      .dock-wrap {
+        position: sticky;
+        top: 14px;
+        z-index: 80;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .dock {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        background: rgba(250, 248, 243, 0.86);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(24, 26, 31, 0.1);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(24, 26, 31, 0.06);
+      }
+
+      .dock-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .dock-logo {
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+      }
+
+      .dock-badge {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: var(--radius-pill);
+        background: var(--pastel-blue);
+        color: var(--street-blue);
+        font-weight: 600;
+      }
+
+      .preset-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .preset-btn {
+        appearance: none;
+        border: 1px solid var(--line-hairline);
+        background: var(--bg-white);
+        color: var(--ink-secondary);
+        font-family: var(--font-ui);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 7px 13px;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .preset-btn:hover {
+        border-color: var(--ink-primary);
+        color: var(--ink-primary);
+        transform: translateY(-1px);
+      }
+
+      .preset-btn.is-active {
+        background: var(--ink-primary);
+        border-color: var(--ink-primary);
+        color: var(--street-yellow);
+      }
+
+      .dock-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .burst-toggle {
+        appearance: none;
+        border: 1.5px solid var(--street-red);
+        background: rgba(224, 58, 46, 0.08);
+        color: var(--street-red);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 7px 12px;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .burst-toggle:hover,
+      html[data-burst='true'] .burst-toggle {
+        background: var(--street-red-vivid);
+        border-color: var(--street-red-vivid);
+        color: #FFFFFF;
+      }
+
+      /* 微调混搭条 */
+      .customizer {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid var(--line-hairline);
+        border-radius: 14px;
+      }
+
+      .custom-fields {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .field {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        color: var(--ink-secondary);
+      }
+
+      .field label {
+        font-family: var(--font-mono);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 11px;
+      }
+
+      .field select {
+        font-family: var(--font-ui);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-primary);
+        background: var(--bg-paper);
+        border: 1px solid var(--line-hairline);
+        border-radius: 8px;
+        padding: 5px 10px;
+        cursor: pointer;
+      }
+
+      .font-status {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--ink-secondary);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--street-mint);
+        display: inline-block;
+      }
+
+      /* =========================================================
+         主容器
+         ========================================================= */
+      .page {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 28px 20px 96px;
+        display: flex;
+        flex-direction: column;
+        gap: 44px;
+      }
+
+      .sec-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .sec-kicker {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--street-blue);
+      }
+
+      html[data-burst='true'] .sec-kicker,
+      html[data-burst='true'] .sec-title,
+      html[data-burst='true'] .sec-note {
+        color: #FFFFFF;
+      }
+
+      .sec-title {
+        font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--ink-primary);
+        margin-top: 2px;
+      }
+
+      .sec-note {
+        font-size: 14px;
+        color: var(--ink-secondary);
+      }
+
+      /* =========================================================
+         模块 1：Hero 景深压头实测舞台
+         ========================================================= */
+      .stage-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .seg-btn {
+        appearance: none;
+        border: 1px solid var(--line-hairline);
+        background: var(--bg-white);
+        color: var(--ink-secondary);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .seg-btn.is-active {
+        background: var(--street-blue);
+        border-color: var(--street-blue);
+        color: #FFFFFF;
+      }
+
+      .hero-stage-shell {
+        display: flex;
+        justify-content: center;
+      }
+
+      .hero-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: 680px;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 82% 18%, rgba(242, 246, 252, 0.38), transparent 44%),
+          linear-gradient(155deg, #627385 0%, #435160 44%, #2B333D 78%, #221C18 100%);
+        border: 1px solid rgba(24, 26, 31, 0.14);
+        box-shadow: 0 24px 60px rgba(24, 26, 31, 0.14);
+        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), aspect-ratio 0.35s ease, background 0.35s ease;
+      }
+
+      html[data-burst='true'] .hero-stage {
+        background:
+          radial-gradient(circle at 18% 20%, rgba(255, 210, 63, 0.35), transparent 45%),
+          radial-gradient(circle at 84% 78%, rgba(34, 85, 232, 0.55), transparent 50%),
+          linear-gradient(135deg, #FF3B30 0%, #D9261C 58%, #181A1F 100%);
+      }
+
+      html[data-hero-mode='mobile'] .hero-stage {
+        width: 390px;
+        max-width: 100%;
+        aspect-ratio: 390 / 740;
+        max-height: 740px;
+      }
+
+      /* 模拟正午窗光斜切与漫画轻网点 */
+      .hero-light-beam {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+        background:
+          linear-gradient(118deg, transparent 52%, rgba(255, 252, 244, 0.14) 63%, rgba(255, 252, 244, 0.04) 76%, transparent 86%),
+          radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 100% 100%, 14px 14px;
+      }
+
+      /* L3：极低存在感导航演示 */
+      .mock-nav {
+        position: absolute;
+        top: 18px;
+        left: 24px;
+        right: 24px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .mock-brand {
+        font-family: var(--font-ui);
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      }
+
+      .mock-links {
+        display: flex;
+        gap: 24px;
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.64);
+      }
+
+      html[data-hero-mode='mobile'] .mock-links {
+        display: none;
+      }
+
+      .mock-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px 6px 14px;
+        border-radius: var(--radius-pill);
+        background: rgba(18, 20, 25, 0.28);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .mock-switch span.dim {
+        color: rgba(255, 255, 255, 0.48);
+      }
+
+      .mock-switch-knob {
+        width: 30px;
+        height: 18px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.2);
+        position: relative;
+      }
+
+      .mock-switch-knob::after {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--poster-cream);
+      }
+
+      /* L1：中景巨幅海报大字（可编辑测试！） */
+      .hero-title-layer {
+        position: absolute;
+        top: 13.5%;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: center;
+        padding: 0 3%;
+        text-align: center;
+      }
+
+      .hero-poster-title {
+        color: var(--poster-cream);
+        font-size: clamp(4.2rem, 11.4vw, 10.8rem);
+        text-transform: uppercase;
+        white-space: nowrap;
+        text-shadow: 0 12px 34px rgba(14, 16, 20, 0.28);
+        outline: none;
+        cursor: text;
+        user-select: text;
+        transition: font-size 0.25s ease, letter-spacing 0.25s ease;
+      }
+
+      html[data-display='bricolage'] .hero-poster-title {
+        font-size: clamp(3rem, 8.4vw, 7.6rem);
+      }
+
+      html[data-display='bricolage-condensed'] .hero-poster-title,
+      html[data-display='hapc-vinyl'] .hero-poster-title,
+      html[data-display='hapc-punk'] .hero-poster-title,
+      html[data-display='hapc-punk-slant'] .hero-poster-title,
+      html[data-display='hapc-box'] .hero-poster-title {
+        font-size: clamp(3.6rem, 10.2vw, 9.2rem);
+      }
+
+      html[data-display='hapc-punk'] .burst-headline {
+        font-style: italic;
+      }
+
+      html[data-hero-mode='mobile'] .hero-title-layer {
+        top: 11%;
+        padding: 0 18px;
+      }
+
+      html[data-hero-mode='mobile'] .hero-poster-title {
+        white-space: normal;
+        word-spacing: 100vw; /* 强制 14:30 与 INTERVIEW 双行海报叠排 */
+        font-size: 5.2rem;
+        line-height: 0.92;
+      }
+
+      html[data-hero-mode='mobile'][data-display='bricolage'] .hero-poster-title {
+        font-size: 3.9rem;
+      }
+
+      /* L0-fg：前景人物+桌面剪影占位层（验证“头压文字”三明治景深） */
+      .hero-fg-silhouette {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .fg-char-placeholder {
+        width: min(50%, 510px);
+        height: 62%;
+        margin-bottom: -10px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      html[data-hero-mode='mobile'] .fg-char-placeholder {
+        width: 88%;
+        height: 54%;
+      }
+
+      .fg-head-dome {
+        width: 45%;
+        aspect-ratio: 1 / 1.04;
+        border-radius: 48% 52% 46% 48% / 44% 46% 54% 56%;
+        background: linear-gradient(160deg, #252931 0%, #14161B 78%);
+        border: 1.5px dashed rgba(246, 242, 231, 0.34);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        transform: translate(18%, 22px) rotate(8deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 12px;
+      }
+
+      html[data-hero-mode='mobile'] .fg-head-dome {
+        transform: translate(6%, 20px) rotate(6deg);
+      }
+
+      .fg-shoulders {
+        width: 96%;
+        height: 44%;
+        border-radius: 48% 48% 12px 12px / 70% 70% 10px 10px;
+        background: linear-gradient(180deg, #343841 0%, #23262D 100%);
+        border-top: 1.5px dashed rgba(246, 242, 231, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .fg-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: rgba(246, 242, 231, 0.72);
+        line-height: 1.4;
+      }
+
+      .fg-desk {
+        width: 100%;
+        height: 16%;
+        min-height: 76px;
+        background: linear-gradient(180deg, #4B3B31 0%, #31251E 100%);
+        border-top: 2px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0 28px;
+      }
+
+      .fg-desk-hint {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: rgba(246, 242, 231, 0.55);
+        letter-spacing: 0.06em;
+      }
+
+      /* L2：三组白边模切贴纸（z-40，可悬停/点击弹跳） */
+      .sticker {
+        position: absolute;
+        z-index: 40;
+        cursor: pointer;
+        user-select: none;
+        will-change: transform;
+      }
+
+      .sticker-diecut {
+        background: #FFFFFF;
+        color: #111317;
+        border: 4px solid #FFFFFF;
+        border-radius: 12px;
+        box-shadow: 0 6px 0 rgba(17, 19, 23, 0.34), 0 14px 28px rgba(17, 19, 23, 0.22);
+        transition: box-shadow 0.2s ease;
+      }
+
+      .sticker-sleepy {
+        top: 39%;
+        left: 23%;
+        transform: rotate(-7deg);
+      }
+
+      .sticker-sleepy .sticker-diecut {
+        padding: 6px 12px;
+        font-family: var(--font-display);
+        font-weight: var(--font-display-weight);
+        font-stretch: var(--font-display-stretch);
+        font-size: clamp(1rem, 1.9vw, 1.5rem);
+        line-height: 0.96;
+        letter-spacing: 0.01em;
+        text-align: center;
+      }
+
+      .sticker-time {
+        top: 56%;
+        left: 20%;
+        transform: rotate(-6deg);
+      }
+
+      .sticker-time .sticker-diecut {
+        padding: 6px 12px;
+        font-family: var(--font-mono);
+        font-weight: 800;
+        font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+        border: 2.5px solid #111317;
+        outline: 4px solid #FFFFFF;
+        border-radius: 10px;
+      }
+
+      .sticker-battery {
+        top: 43%;
+        right: 18%;
+        transform: rotate(7deg);
+      }
+
+      .sticker-battery .sticker-diecut {
+        padding: 8px 11px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .battery-tag {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      html[data-hero-mode='mobile'] .sticker-sleepy {
+        top: 35%;
+        left: 6%;
+      }
+
+      html[data-hero-mode='mobile'] .sticker-time {
+        top: 48%;
+        left: 7%;
+      }
+
+      html[data-hero-mode='mobile'] .sticker-battery {
+        top: 38%;
+        right: 6%;
+      }
+
+      /* L4：左下角 Scroll to wake 胶囊 */
+      .mock-cta {
+        position: absolute;
+        left: 26px;
+        bottom: 22px;
+        z-index: 45;
+        background: #FFFFFF;
+        color: #14161A;
+        font-family: var(--font-ui);
+        font-weight: 700;
+        font-size: 14px;
+        height: 46px;
+        padding: 0 22px;
+        border-radius: var(--radius-pill);
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        cursor: pointer;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .mock-cta:hover {
+        transform: translateY(-2px);
+        background: var(--street-yellow);
+      }
+
+      .stage-caption {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--ink-secondary);
+      }
+
+      html[data-burst='true'] .stage-caption {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /* =========================================================
+         模块 2：四套方案同屏横向对比（一眼对比高度/宽度/气势）
+         ========================================================= */
+      .compare-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 860px) {
+        .compare-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .compare-card {
+        background: var(--bg-paper);
+        border: 1.5px solid var(--line-hairline);
+        border-radius: var(--radius-md);
+        padding: 20px 22px;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .compare-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--street-blue);
+        box-shadow: 0 12px 28px rgba(24, 26, 31, 0.06);
+      }
+
+      .compare-card.is-selected {
+        border-color: var(--ink-primary);
+        background: var(--bg-white);
+        box-shadow: 0 14px 32px rgba(24, 26, 31, 0.09);
+      }
+
+      .compare-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .compare-tag {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: var(--radius-pill);
+        background: var(--pastel-butter);
+        color: var(--ink-primary);
+      }
+
+      .compare-card.is-selected .compare-tag {
+        background: var(--street-red);
+        color: #FFFFFF;
+      }
+
+      .compare-fonts {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-secondary);
+      }
+
+      .compare-specimen-poster {
+        font-size: clamp(2.1rem, 4.1vw, 3.2rem);
+        line-height: 0.94;
+        color: var(--ink-primary);
+        margin-bottom: 14px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: #2D3641;
+        color: var(--poster-cream);
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      .compare-specimen-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line-hairline);
+      }
+
+      .compare-ui-sample {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+
+      .compare-mono-sample {
+        font-size: 12px;
+        color: var(--street-blue);
+        background: var(--pastel-blue);
+        padding: 3px 8px;
+        border-radius: 6px;
+      }
+
+      /* =========================================================
+         模块 3：米白 + 马卡龙编辑排版 & 中英混排实测
+         ========================================================= */
+      .editorial-sheet {
+        background: var(--bg-paper);
+        border: 1px solid var(--line-hairline);
+        border-radius: var(--radius-lg);
+        padding: clamp(20px, 4vw, 38px);
+        box-shadow: 0 18px 46px rgba(24, 26, 31, 0.05);
+      }
+
+      .ed-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line-hairline);
+      }
+
+      .ed-profile {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .avatar-slot {
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+        background: var(--pastel-blue);
+        border: 1.5px dashed var(--street-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--street-blue);
+        flex-shrink: 0;
+      }
+
+      .ed-name {
+        font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .ed-slot-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        border: 1px dashed var(--line-dashed);
+        background: rgba(255, 255, 255, 0.7);
+        font-size: 13px;
+        color: var(--ink-secondary);
+      }
+
+      .ed-grid {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .ed-card {
+        border-radius: var(--radius-md);
+        padding: 20px 22px;
+        border: 1px solid rgba(24, 26, 31, 0.07);
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+      }
+
+      .ed-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .span-7 { grid-column: span 7; }
+      .span-5 { grid-column: span 5; }
+      .span-6 { grid-column: span 6; }
+
+      @media (max-width: 860px) {
+        .span-7, .span-5, .span-6 { grid-column: span 12; }
+      }
+
+      .tone-blue { background: var(--pastel-blue); }
+      .tone-mint { background: var(--pastel-mint); }
+      .tone-butter { background: var(--pastel-butter); }
+      .tone-white { background: var(--bg-white); }
+
+      .ed-card-kicker {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .ed-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+        margin-bottom: 8px;
+      }
+
+      .ed-card p {
+        font-size: 16px;
+        line-height: 1.78;
+        color: #2E323B;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      .meta-tag {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--ink-primary);
+        border: 1px solid rgba(24, 26, 31, 0.08);
+      }
+
+      .meta-tag.accent-blue {
+        background: var(--street-blue);
+        color: #FFFFFF;
+        border-color: transparent;
+      }
+
+      .meta-tag.accent-red {
+        background: var(--street-red);
+        color: #FFFFFF;
+        border-color: transparent;
+      }
+
+      /* =========================================================
+         模块 4：街头高饱和爆发占比反超实验卡（Cute Punk / Spider-Verse）
+         ========================================================= */
+      .burst-lab {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        padding: clamp(24px, 4.5vw, 44px);
+        background: var(--street-red-vivid);
+        color: #FFFFFF;
+        border: 2px solid #14161A;
+        box-shadow: 8px 8px 0 #14161A;
+        display: grid;
+        grid-template-columns: 1.25fr 0.9fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      @media (max-width: 820px) {
+        .burst-lab {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .burst-halftone {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.16;
+        background-image: radial-gradient(#14161A 1.5px, transparent 1.5px);
+        background-size: 10px 10px;
+      }
+
+      .burst-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .burst-kicker {
+        display: inline-block;
+        background: var(--street-yellow);
+        color: #14161A;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 2px solid #14161A;
+        margin-bottom: 14px;
+      }
+
+      .burst-headline {
+        font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+        color: #FFFFFF;
+        text-shadow: 4px 4px 0 #14161A;
+        margin-bottom: 12px;
+      }
+
+      .burst-desc {
+        font-size: 16px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.94);
+        max-width: 52ch;
+      }
+
+      .burst-stickers {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .lab-sticker {
+        cursor: pointer;
+        user-select: none;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 3px solid #14161A;
+        outline: 4px solid #FFFFFF;
+        box-shadow: 0 8px 0 rgba(20, 22, 26, 0.35);
+        font-weight: 800;
+        will-change: transform;
+      }
+
+      .lab-sticker.s-blue {
+        background: var(--street-blue-vivid);
+        color: #FFFFFF;
+        transform: rotate(-5deg);
+      }
+
+      .lab-sticker.s-yellow {
+        background: var(--street-yellow);
+        color: #14161A;
+        transform: rotate(4deg);
+      }
+
+      .lab-sticker.s-mint {
+        background: var(--street-mint);
+        color: #14161A;
+        transform: rotate(-3deg);
+      }
+
+      /* =========================================================
+         模块 5：完整字符表（Glyph Matrix）
+         ========================================================= */
+      .glyph-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 900px) {
+        .glyph-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .glyph-card {
+        background: var(--bg-paper);
+        border: 1px solid var(--line-hairline);
+        border-radius: var(--radius-md);
+        padding: 20px;
+      }
+
+      .glyph-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--line-hairline);
+      }
+
+      .glyph-role {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--street-blue);
+      }
+
+      .glyph-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .glyph-sample-display {
+        font-size: 32px;
+        line-height: 1.08;
+        word-break: break-all;
+      }
+
+      .glyph-sample-ui {
+        font-size: 20px;
+        line-height: 1.45;
+        font-weight: 600;
+        word-break: break-word;
+      }
+
+      .glyph-sample-mono {
+        font-size: 17px;
+        line-height: 1.6;
+        font-weight: 600;
+        word-break: break-all;
+      }
+
+      .glyph-zh {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--line-hairline);
+        font-size: 15px;
+        line-height: 1.75;
+        color: var(--ink-secondary);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 顶部悬浮切换控制条 -->
+    <div class="dock-wrap">
+      <header class="dock" aria-label="字体方案控制栏">
+        <div class="dock-brand">
+          <span class="dock-logo t-ui">YUBAI.</span>
+          <span class="dock-badge t-mono">TYPE SPECIMEN · Q2.1</span>
+        </div>
+
+        <div class="preset-group" role="tablist" aria-label="字体配对方案">
+          <button class="preset-btn is-active" data-preset="hapc-vinyl" role="tab" aria-selected="true">
+            HAPC 1 · Vinyl (6:4 平衡)
+          </button>
+          <button class="preset-btn" data-preset="hapc-punk" role="tab" aria-selected="false">
+            HAPC 2 · Punk (街头冲刺)
+          </button>
+          <button class="preset-btn" data-preset="hapc-box" role="tab" aria-selected="false">
+            HAPC 3 · Box (软胶块面)
+          </button>
+          <button class="preset-btn" data-preset="b-cond" role="tab" aria-selected="false">
+            基座 · Bricolage 75%
+          </button>
+        </div>
+
+        <div class="dock-actions">
+          <button id="burst-btn" class="burst-toggle" type="button" aria-pressed="false">
+            街头高饱和爆发：关
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <main class="page">
+      <!-- 自由混搭下拉区（不跟随吸顶，避免遮挡视口） -->
+      <div class="customizer" style="margin-top: 0;">
+        <div class="custom-fields">
+          <div class="field">
+            <label for="sel-display">Display 海报</label>
+            <select id="sel-display">
+              <option value="hapc-vinyl">HAPC Vinyl（6:4 黄金平衡）</option>
+              <option value="hapc-punk">HAPC Punk（Cute Punk 正体）</option>
+              <option value="hapc-punk-slant">HAPC Punk Slant（-5.2° 冲刺体）</option>
+              <option value="hapc-box">HAPC Box（软胶厚重块面）</option>
+              <option value="bricolage-condensed">基座 Bricolage 800（75% 压缩）</option>
+              <option value="anton">Anton（压缩海报对照）</option>
+              <option value="bricolage">Bricolage 800（宽体对照）</option>
+              <option value="oswald">Oswald 700（修长杂志）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sel-ui">UI 正文</label>
+            <select id="sel-ui">
+              <option value="jakarta">Plus Jakarta Sans（温和清透）</option>
+              <option value="space-grotesk">Space Grotesk（几何锐感）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sel-mono">Mono 标牌</label>
+            <select id="sel-mono">
+              <option value="jetbrains">JetBrains Mono（精密工牌）</option>
+              <option value="space-mono">Space Mono（复古印刷）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sel-zh">中文正文</label>
+            <select id="sel-zh">
+              <option value="hapc-round-pair">HAPC Round Black 标题 + 全圆正文（融合推荐）</option>
+              <option value="hapc-round-black">HAPC Round Black（全站特粗圆体）</option>
+              <option value="glow">未来荧黑 Glow Sans（几何编辑）</option>
+              <option value="harmony">鸿蒙黑体 HarmonyOS（温和清透）</option>
+              <option value="harmony-black">鸿蒙特粗 Black 900（标题更厚重）</option>
+              <option value="chill">寒蝉全圆体 ChillRound（软萌圆润）</option>
+              <option value="system">系统默认黑体（对照）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="font-status t-mono" id="font-status">
+          <span class="status-dot"></span>
+          <span>正在校验本地 WOFF2 字体...</span>
+        </div>
+      </div>
+
+      <!-- 01 · Hero 真实语境压头巨字实测 -->
+      <section aria-labelledby="s1-title">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker t-mono">01 · HERO CONTEXT STAGE</div>
+            <h1 class="sec-title" id="s1-title">Hero 压头巨字 × 极低存在感导航 × 白边贴纸实测</h1>
+          </div>
+          <div class="stage-toolbar">
+            <button class="seg-btn is-active" data-hero-toggle="desktop" type="button">Desktop 16:9</button>
+            <button class="seg-btn" data-hero-toggle="mobile" type="button">Mobile 390px</button>
+          </div>
+        </div>
+
+        <div class="hero-stage-shell">
+          <div class="hero-stage" id="hero-stage">
+            <div class="hero-light-beam" aria-hidden="true"></div>
+
+            <!-- L3 低存在感顶栏 -->
+            <div class="mock-nav">
+              <div class="mock-brand">YUBAI.</div>
+              <div class="mock-links t-ui">
+                <span>Story</span>
+                <span>Projects</span>
+                <span>About</span>
+              </div>
+              <div class="mock-switch">
+                <span>STORY</span>
+                <span class="dim">|</span>
+                <span class="dim">RECRUITER</span>
+                <span class="mock-switch-knob" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <!-- L1 中景超大标题（可直接点击改字试看字形！） -->
+            <div class="hero-title-layer">
+              <div
+                class="hero-poster-title t-display"
+                id="editable-poster"
+                contenteditable="true"
+                spellcheck="false"
+                aria-label="可编辑海报大字实测"
+              >14:30 INTERVIEW</div>
+            </div>
+
+            <!-- L0-fg 前景人物+桌面占位遮挡层（演示三明治景深） -->
+            <div class="hero-fg-silhouette">
+              <div class="fg-char-placeholder">
+                <div class="fg-head-dome">
+                  <span class="fg-label">FOREGROUND<br />头部遮挡层 (z-30)<br />压住大字</span>
+                </div>
+                <div class="fg-shoulders">
+                  <span class="fg-label">人物趴睡前景层（待独立重生成 PNG）</span>
+                </div>
+              </div>
+              <div class="fg-desk">
+                <span class="fg-desk-hint">DESK FOREGROUND LAYER · iPad / Keyboard / MBAC Badge</span>
+              </div>
+            </div>
+
+            <!-- L2 三组白边模切贴纸（可点击体验回弹微交互） -->
+            <div class="sticker sticker-sleepy" data-sticker>
+              <div class="sticker-diecut">SLEEPY<br />MODE</div>
+            </div>
+
+            <div class="sticker sticker-time" data-sticker>
+              <div class="sticker-diecut">13:14</div>
+            </div>
+
+            <div class="sticker sticker-battery" data-sticker>
+              <div class="sticker-diecut">
+                <svg width="46" height="22" viewBox="0 0 46 22" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="38" height="18" rx="4" stroke="#111317" stroke-width="2.6" fill="#FFFFFF" />
+                  <rect x="40.5" y="7" width="3.5" height="8" rx="1.5" fill="#111317" />
+                  <rect x="6" y="6" width="9" height="10" rx="1.5" fill="#FF3B30" />
+                </svg>
+                <span class="battery-tag">low-battery</span>
+              </div>
+            </div>
+
+            <!-- L4 入口 CTA -->
+            <button class="mock-cta" id="mock-cta-btn" type="button">
+              <span>Scroll to wake</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-caption t-mono">
+          <span>提示：点击上方 14:30 INTERVIEW 可直接改字试看字形 · 点击三张贴纸可测试弹性微交互</span>
+          <span id="active-combo-readout">当前组合：Anton + Plus Jakarta Sans + JetBrains Mono</span>
+        </div>
+      </section>
+
+      <!-- 02 · HAPC 三套专属方案 + 基座同屏横向对比 -->
+      <section aria-labelledby="s2-title">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker t-mono">02 · HAPC CUSTOM TYPEFACES vs BASE</div>
+            <h2 class="sec-title" id="s2-title">HAPC 三套定制字体 × 基座同屏直比（点击卡片全局应用）</h2>
+          </div>
+          <p class="sec-note">重点对比居中冒号 14:30、YUBAI. 签名句点、直柱与圆弧块面韵律，以及 Punk Slant 爆发态</p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card is-selected" data-card-preset="hapc-vinyl">
+            <div class="compare-meta">
+              <span class="compare-tag">HAPC 1 · Vinyl（6:4 黄金平衡）</span>
+              <span class="compare-fonts">opsz 92 · 紧直柱×微鼓圆弧 · 居中 :</span>
+            </div>
+            <div class="compare-specimen-poster" style="font-family: 'HAPCVinyl', sans-serif; font-weight: 800; letter-spacing: 0.008em;">
+              14:30 INTERVIEW
+            </div>
+            <div class="compare-specimen-row">
+              <span class="compare-ui-sample" style="font-family: 'HAPCVinyl', sans-serif; font-size: 20px; letter-spacing: 0.008em;">
+                YUBAI. · 13:14
+              </span>
+              <span class="compare-mono-sample" style="font-family: 'SpaceMonoLocal', monospace;">
+                + Space Grotesk / Space Mono
+              </span>
+            </div>
+          </article>
+
+          <article class="compare-card" data-card-preset="hapc-punk">
+            <div class="compare-meta">
+              <span class="compare-tag">HAPC 2 · Punk（街头冲刺 + 斜体）</span>
+              <span class="compare-fonts">opsz 96 · 1.18×大句点 · 含 -5.2° Slant</span>
+            </div>
+            <div class="compare-specimen-poster" style="font-family: 'HAPCPunk', sans-serif; font-weight: 800; letter-spacing: 0.006em;">
+              14:30 INTERVIEW
+            </div>
+            <div class="compare-specimen-row">
+              <span class="compare-ui-sample" style="font-family: 'HAPCPunk', sans-serif; font-style: italic; font-size: 20px; letter-spacing: 0.01em;">
+                YUBAI. · WAKE UP! (-5.2° Slant)
+              </span>
+              <span class="compare-mono-sample" style="font-family: 'SpaceMonoLocal', monospace;">
+                + Space Grotesk / Space Mono
+              </span>
+            </div>
+          </article>
+
+          <article class="compare-card" data-card-preset="hapc-box">
+            <div class="compare-meta">
+              <span class="compare-tag">HAPC 3 · Box（软胶厚重块面）</span>
+              <span class="compare-fonts">opsz 16 肉感 × wdth 75 窄骨架</span>
+            </div>
+            <div class="compare-specimen-poster" style="font-family: 'HAPCBox', sans-serif; font-weight: 800; letter-spacing: 0.012em;">
+              14:30 INTERVIEW
+            </div>
+            <div class="compare-specimen-row">
+              <span class="compare-ui-sample" style="font-family: 'HAPCBox', sans-serif; font-size: 20px; letter-spacing: 0.012em;">
+                YUBAI. · 13:14
+              </span>
+              <span class="compare-mono-sample" style="font-family: 'SpaceMonoLocal', monospace;">
+                + Space Grotesk / Space Mono
+              </span>
+            </div>
+          </article>
+
+          <article class="compare-card" data-card-preset="b-cond">
+            <div class="compare-meta">
+              <span class="compare-tag">基座对照 · Bricolage 75%</span>
+              <span class="compare-fonts">未改造原版（对比冒号偏低与字宽）</span>
+            </div>
+            <div class="compare-specimen-poster" style="font-family: 'BricolageLocal', sans-serif; font-weight: 800; font-stretch: 75%; letter-spacing: -0.025em;">
+              14:30 INTERVIEW
+            </div>
+            <div class="compare-specimen-row">
+              <span class="compare-ui-sample" style="font-family: 'BricolageLocal', sans-serif; font-weight: 800; font-stretch: 75%; font-size: 20px;">
+                YUBAI. · 13:14
+              </span>
+              <span class="compare-mono-sample" style="font-family: 'SpaceMonoLocal', monospace;">
+                Original Baseline
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 · 米白 + 马卡龙编辑排版与中英混排实测 -->
+      <section aria-labelledby="s3-title">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker t-mono">03 · EDITORIAL CREAM &amp; MACARON</div>
+            <h2 class="sec-title" id="s3-title">米白 × 低饱和马卡龙编辑风 · 中英混排可读性实测</h2>
+          </div>
+          <p class="sec-note">模拟 RECRUITER 模式与日常阅读态，检验英文字体与中文系统黑体栈的视觉融合度</p>
+        </div>
+
+        <div class="editorial-sheet">
+          <div class="ed-header">
+            <div class="ed-profile">
+              <div class="avatar-slot">头像<br />占位</div>
+              <div>
+                <div class="ed-name t-ui">YUBAI · 语白</div>
+                <div class="ed-slot-pill t-mono">[ 待填入 · 幕 0 一句话个人定位 ]</div>
+              </div>
+            </div>
+            <div class="tag-row" style="margin-top: 0;">
+              <span class="meta-tag accent-blue t-mono">RECRUITER VIEW</span>
+              <span class="meta-tag t-mono">STATUS · OPEN TO WORK</span>
+            </div>
+          </div>
+
+          <div class="ed-grid">
+            <article class="ed-card tone-blue span-7">
+              <div class="ed-card-kicker t-mono">
+                <span>PROJECT 01 · HIGHLIGHT</span>
+                <span>ACT 04</span>
+              </div>
+              <h3 class="t-ui">校园智能体竞赛 · 独立扛完核心链路</h3>
+              <p class="t-ui">
+                检验 16px 中文与英文混排节奏：当队伍中途有人撂挑子，一个人把 Agent 编排、前端演示与答辩结构全部扛下来，最终把想法做成真实跑通的作品。
+              </p>
+              <div class="tag-row">
+                <span class="meta-tag accent-red t-mono">KEY STORY</span>
+                <span class="meta-tag t-mono">AGENT WORKFLOW</span>
+                <span class="meta-tag t-mono">[ 待补指标 ]</span>
+              </div>
+            </article>
+
+            <article class="ed-card tone-mint span-5">
+              <div class="ed-card-kicker t-mono">
+                <span>PROJECT 02</span>
+                <span>SYSTEM</span>
+              </div>
+              <h3 class="t-ui">AIRP OS &amp; WorkBuddy</h3>
+              <p class="t-ui">
+                面向工作流与效率场景的轻量工具实验，保持克制界面结构，让信息效率优先于花哨装饰。
+              </p>
+              <div class="tag-row">
+                <span class="meta-tag accent-blue t-mono">PROTOTYPE</span>
+                <span class="meta-tag t-mono">[ 待补详情 ]</span>
+              </div>
+            </article>
+
+            <article class="ed-card tone-butter span-6">
+              <div class="ed-card-kicker t-mono">
+                <span>PROJECT 03</span>
+                <span>INTERACTIVE WEB</span>
+              </div>
+              <h3 class="t-ui">用自制交互网站代替传统 PPT</h3>
+              <p class="t-ui">
+                把枯燥静态汇报重构成带节奏感的可交互网页，在汇报现场直接打开浏览器演示并收获好评。
+              </p>
+              <div class="tag-row">
+                <span class="meta-tag t-mono">ASTRO</span>
+                <span class="meta-tag t-mono">GSAP SCROLLTRIGGER</span>
+              </div>
+            </article>
+
+            <article class="ed-card tone-white span-6" style="border: 1.5px dashed var(--line-dashed);">
+              <div class="ed-card-kicker t-mono">
+                <span>OPEN SLOTS · 幕 1 / 幕 2 / 幕 3</span>
+                <span>PENDING</span>
+              </div>
+              <h3 class="t-ui">教育 · 技能 · 实习占位结构</h3>
+              <p class="t-ui" style="color: var(--ink-secondary);">
+                此处严格遵循“不编造履历”原则，保持低饱和马卡龙与虚线槽位，待你后续填洞后直接由数据文件渲染。
+              </p>
+              <div class="tag-row">
+                <span class="meta-tag t-mono">[ 教育待填 ]</span>
+                <span class="meta-tag t-mono">[ 技能栈待填 ]</span>
+                <span class="meta-tag t-mono">[ 实习待填 ]</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · 街头高饱和强调色爆发反超演示 -->
+      <section aria-labelledby="s4-title">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker t-mono">04 · STREET HIGH-SATURATION BURST</div>
+            <h2 class="sec-title" id="s4-title">高饱和街头强调色爆发态（占比可瞬间反超主色）</h2>
+          </div>
+          <p class="sec-note">测试字体在 Cute Punk / Spider-Verse 情绪炸裂帧与贴纸互动里的气场承载力</p>
+        </div>
+
+        <div class="burst-lab">
+          <div class="burst-halftone" aria-hidden="true"></div>
+          <div class="burst-content">
+            <span class="burst-kicker t-mono">13:14 → 14:30 · OVERDRIVE MOMENT</span>
+            <div class="burst-headline t-display">WAKE UP NOW!</div>
+            <div class="t-smiley" style="font-size: clamp(1.6rem, 3.2vw, 2.5rem); color: #FFD23F; text-shadow: 2px 2px 0 #14161A; margin-bottom: 10px; letter-spacing: 0.02em;">
+              正午 13:14 惊醒 · 14:30 面试冲刺！（得意黑 Smiley Sans 中文爆发）
+            </div>
+            <p class="burst-desc t-ui">
+              平时整个页面是安静温柔的米白与马卡龙编辑风；但当翻到颜艺爆点、贴纸炸开或悬停交互瞬间，高饱和街头红、钴蓝与涂鸦黄允许一秒接管画面重心，收束后立刻回到清透纸面。
+            </p>
+          </div>
+          <div class="burst-stickers">
+            <div class="lab-sticker s-blue t-mono" data-sticker>4 FOR 3 · 15¢</div>
+            <div class="lab-sticker s-yellow t-display" style="font-size: 24px;" data-sticker>CUTE PUNK</div>
+            <div class="lab-sticker s-mint t-mono" data-sticker>CLICK TO POP ↗</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · 完整字符表 -->
+      <section aria-labelledby="s5-title">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker t-mono">05 · GLYPH SPECIMEN</div>
+            <h2 class="sec-title" id="s5-title">当前选中字族 · 字母与数字细节检视</h2>
+          </div>
+          <p class="sec-note">重点观察数字 0 1 3 4、冒号 :、以及字母 R / W / Y / G 的收口细节</p>
+        </div>
+
+        <div class="glyph-grid">
+          <div class="glyph-card">
+            <div class="glyph-head">
+              <span class="glyph-role t-mono">DISPLAY · 海报巨字</span>
+              <span class="glyph-name t-mono" id="glyph-name-display">Anton</span>
+            </div>
+            <div class="glyph-sample-display t-display">
+              ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
+              0123456789 : . - / !
+            </div>
+          </div>
+
+          <div class="glyph-card">
+            <div class="glyph-head">
+              <span class="glyph-role t-mono">UI · 导航与正文</span>
+              <span class="glyph-name t-mono" id="glyph-name-ui">Plus Jakarta Sans</span>
+            </div>
+            <div class="glyph-sample-ui t-ui">
+              Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz · 0123456789
+            </div>
+            <div class="glyph-zh t-ui">
+              中文混排示例：正午 13:14 趴在桌上睡着，14:30 面试通知突然震动响起。
+            </div>
+          </div>
+
+          <div class="glyph-card">
+            <div class="glyph-head">
+              <span class="glyph-role t-mono">MONO · 时间与标牌</span>
+              <span class="glyph-name t-mono" id="glyph-name-mono">JetBrains Mono</span>
+            </div>
+            <div class="glyph-sample-mono t-mono">
+              13:14 &rarr; 14:30<br />
+              ACT_01 / STORY | RECRUITER<br />
+              0123456789 [] &#123;&#125; #E03A2E #2349A8
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      import gsap from 'gsap';
+
+      const root = document.documentElement;
+      const selDisplay = document.getElementById('sel-display') as HTMLSelectElement;
+      const selUi = document.getElementById('sel-ui') as HTMLSelectElement;
+      const selMono = document.getElementById('sel-mono') as HTMLSelectElement;
+      const selZh = document.getElementById('sel-zh') as HTMLSelectElement;
+      const readout = document.getElementById('active-combo-readout');
+      const burstBtn = document.getElementById('burst-btn');
+      const fontStatus = document.getElementById('font-status');
+
+      const glyphNameDisplay = document.getElementById('glyph-name-display');
+      const glyphNameUi = document.getElementById('glyph-name-ui');
+      const glyphNameMono = document.getElementById('glyph-name-mono');
+
+      const labels: Record<string, string> = {
+        'hapc-vinyl': 'HAPC Vinyl (6:4 平衡)',
+        'hapc-punk': 'HAPC Punk (街头冲刺)',
+        'hapc-punk-slant': 'HAPC Punk Slant (-5.2°)',
+        'hapc-box': 'HAPC Box (软胶块面)',
+        anton: 'Anton',
+        bricolage: 'Bricolage Grotesque 800',
+        'bricolage-condensed': 'Bricolage Grotesque 800 (75% Condensed)',
+        oswald: 'Oswald 700',
+        jakarta: 'Plus Jakarta Sans',
+        'space-grotesk': 'Space Grotesk',
+        jetbrains: 'JetBrains Mono',
+        'space-mono': 'Space Mono',
+      };
+
+      const presets: Record<string, { display: string; ui: string; mono: string }> = {
+        'hapc-vinyl': { display: 'hapc-vinyl', ui: 'space-grotesk', mono: 'space-mono' },
+        'hapc-punk': { display: 'hapc-punk', ui: 'space-grotesk', mono: 'space-mono' },
+        'hapc-box': { display: 'hapc-box', ui: 'space-grotesk', mono: 'space-mono' },
+        'b-cond': { display: 'bricolage-condensed', ui: 'space-grotesk', mono: 'space-mono' },
+      };
+
+      function syncReadout() {
+        const d = root.dataset.display || 'hapc-vinyl';
+        const u = root.dataset.ui || 'space-grotesk';
+        const m = root.dataset.mono || 'space-mono';
+        const z = root.dataset.zh || 'glow';
+
+        selDisplay.value = d;
+        selUi.value = u;
+        selMono.value = m;
+        if (selZh) selZh.value = z;
+
+        const zhLabels: Record<string, string> = {
+          'hapc-round-pair': 'HAPC Round Black + 全圆正文',
+          'hapc-round-black': 'HAPC Round Black (特粗萌)',
+          glow: '未来荧黑',
+          harmony: '鸿蒙黑体',
+          'harmony-black': '鸿蒙特粗 Black',
+          chill: '寒蝉全圆体(萌)',
+          system: '系统黑体',
+        };
+
+        if (readout) {
+          readout.textContent = `当前组合：${labels[d]} + ${labels[u]} + ${labels[m]} + ${zhLabels[z] || z}`;
+        }
+        if (glyphNameDisplay) glyphNameDisplay.textContent = labels[d];
+        if (glyphNameUi) glyphNameUi.textContent = labels[u];
+        if (glyphNameMono) glyphNameMono.textContent = labels[m];
+
+        // 同步预设高亮状态
+        let matchedPreset = '';
+        for (const [key, val] of Object.entries(presets)) {
+          if (val.display === d && val.ui === u && val.mono === m) {
+            matchedPreset = key;
+            break;
+          }
+        }
+
+        document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+          const active = btn.dataset.preset === matchedPreset;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        document.querySelectorAll<HTMLElement>('[data-card-preset]').forEach((card) => {
+          card.classList.toggle('is-selected', card.dataset.cardPreset === matchedPreset);
+        });
+      }
+
+      function applyPreset(key: string) {
+        const p = presets[key];
+        if (!p) return;
+        root.dataset.display = p.display;
+        root.dataset.ui = p.ui;
+        root.dataset.mono = p.mono;
+        syncReadout();
+      }
+
+      document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.preset) applyPreset(btn.dataset.preset);
+        });
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-card-preset]').forEach((card) => {
+        card.addEventListener('click', () => {
+          if (card.dataset.cardPreset) applyPreset(card.dataset.cardPreset);
+        });
+      });
+
+      selDisplay.addEventListener('change', () => {
+        root.dataset.display = selDisplay.value;
+        syncReadout();
+      });
+
+      selUi.addEventListener('change', () => {
+        root.dataset.ui = selUi.value;
+        syncReadout();
+      });
+
+      selMono.addEventListener('change', () => {
+        root.dataset.mono = selMono.value;
+        syncReadout();
+      });
+
+      selZh?.addEventListener('change', () => {
+        root.dataset.zh = selZh.value;
+        syncReadout();
+      });
+
+      // 高饱和爆发切换
+      burstBtn?.addEventListener('click', () => {
+        const next = root.dataset.burst !== 'true';
+        root.dataset.burst = String(next);
+        burstBtn.setAttribute('aria-pressed', String(next));
+        burstBtn.textContent = next ? '街头高饱和爆发：开' : '街头高饱和爆发：关';
+      });
+
+      // Hero 桌面 / 手机画幅预览切换
+      document.querySelectorAll<HTMLButtonElement>('[data-hero-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.heroToggle || 'desktop';
+          root.dataset.heroMode = mode;
+          document.querySelectorAll<HTMLButtonElement>('[data-hero-toggle]').forEach((other) => {
+            other.classList.toggle('is-active', other === btn);
+          });
+        });
+      });
+
+      // 贴纸物理弹跳微交互（GSAP）
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion) {
+        document.querySelectorAll<HTMLElement>('[data-sticker]').forEach((el) => {
+          el.addEventListener('mouseenter', () => {
+            gsap.to(el, { scale: 1.07, y: -4, duration: 0.28, ease: 'back.out(2.2)', overwrite: 'auto' });
+          });
+          el.addEventListener('mouseleave', () => {
+            gsap.to(el, { scale: 1, y: 0, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+          });
+          el.addEventListener('click', () => {
+            gsap.fromTo(
+              el,
+              { scale: 0.92 },
+              { scale: 1.06, duration: 0.4, ease: 'elastic.out(1.2, 0.45)', overwrite: 'auto' }
+            );
+          });
+        });
+      }
+
+      // CTA 平滑滚至四套对比区
+      document.getElementById('mock-cta-btn')?.addEventListener('click', () => {
+        document.getElementById('s2-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // 主动预加载并校验全部 19 套本地 WOFF2 字体（含 HAPC Round Black 融合字）
+      if ('fonts' in document && fontStatus) {
+        const fontLoads = [
+          '800 16px "HAPCVinyl"',
+          '800 16px "HAPCPunk"',
+          'italic 800 16px "HAPCPunk"',
+          '800 16px "HAPCBox"',
+          '400 16px "SmileySansLocal"',
+          '400 16px "GlowSansLocal"',
+          '700 16px "GlowSansLocal"',
+          '400 16px "HarmonyOSLocal"',
+          '700 16px "HarmonyOSLocal"',
+          '900 16px "HarmonyOSLocal"',
+          '400 16px "ChillRoundLocal"',
+          '900 16px "HAPCRoundBlack"',
+          '400 16px "AntonLocal"',
+          '800 16px "BricolageLocal"',
+          '700 16px "OswaldLocal"',
+          '600 16px "PlusJakartaLocal"',
+          '600 16px "SpaceGroteskLocal"',
+          '600 16px "JetBrainsMonoLocal"',
+          '400 16px "SpaceMonoLocal"',
+        ];
+        Promise.all(fontLoads.map((spec) => document.fonts.load(spec).catch(() => []))).then(() => {
+          const loaded = fontLoads.filter((spec) => document.fonts.check(spec)).length;
+          fontStatus.innerHTML = `<span class="status-dot" style="background:${
+            loaded === fontLoads.length ? '#16C198' : '#E03A2E'
+          }"></span><span>本地 WOFF2 就绪：${loaded}/${fontLoads.length} 套</span>`;
+        });
+      }
+
+      syncReadout();
+    </script>
+  </body>
+</html>
