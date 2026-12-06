@@ -1,0 +1,155 @@
+---
+import '../styles/tokens.css';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>404 · 页面未找到 | YUBAI.</title>
+  </head>
+  <body>
+    <main class="nf">
+      <div class="nf-spine" aria-hidden="true">
+        <span class="nf-y"></span>
+        <span class="nf-b"></span>
+      </div>
+
+      <section class="nf-card">
+        <span class="nf-kicker">ERR 404 // OFF THE STORYBOARD</span>
+        <h1 class="nf-code">404</h1>
+        <p class="nf-title">这一格分镜还没画，或者已经收进档案室了。</p>
+        <p class="nf-sub">你可以回到首页继续 14:30 面试故事，或直接进入极速简历视图。</p>
+
+        <div class="nf-actions">
+          <a class="nf-btn nf-btn--primary" href="/">← 返回首页 STORY</a>
+          <a class="nf-btn" href="/recruiter/">进入 RECRUITER 简历 ↗</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .nf {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 32px var(--safe-x);
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(rgba(20, 21, 24, 0.055) 1px, transparent 1.25px);
+    background-size: 14px 14px;
+    color: var(--ink-primary);
+    overflow: hidden;
+  }
+
+  .nf-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    background: var(--ink-primary);
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  .nf-y {
+    width: 4px;
+    background: var(--spine-yellow);
+  }
+
+  .nf-b {
+    width: 4px;
+    background: var(--spine-blue);
+  }
+
+  .nf-card {
+    position: relative;
+    z-index: 2;
+    width: min(560px, 100%);
+    padding: clamp(28px, 5vw, 44px);
+    border-radius: 20px;
+    background: var(--bg-surface);
+    border: 2.5px solid var(--ink-primary);
+    box-shadow: 8px 8px 0 var(--ink-primary);
+    text-align: center;
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+  }
+
+  .nf-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--spine-blue);
+  }
+
+  .nf-code {
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 14vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--ink-primary);
+  }
+
+  .nf-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    line-height: 1.35;
+  }
+
+  .nf-sub {
+    font-family: var(--font-zh);
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+
+  .nf-actions {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .nf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--ink-primary);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.18s var(--ease-snap), background 0.18s ease, color 0.18s ease;
+  }
+
+  .nf-btn--primary {
+    background: var(--ink-primary);
+    color: var(--spine-yellow);
+  }
+
+  .nf-btn:hover {
+    transform: translateY(-2px);
+    background: var(--spine-yellow);
+    color: var(--ink-primary);
+  }
+</style>

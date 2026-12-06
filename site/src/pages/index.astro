@@ -1,9 +1,45 @@
 ---
 import '../styles/tokens.css';
+import '../styles/text-motion.css';
+import '../styles/print.css';
+import '../styles/comic-story.css';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import RecruiterOverlay from '../components/RecruiterOverlay.astro';
-import { nextScreen } from '../data/hero';
+import ComicPanel from '../components/comic/ComicPanel.astro';
+import PanelTag from '../components/comic/PanelTag.astro';
+import NarrativePill from '../components/comic/NarrativePill.astro';
+import PaperPickupLock from '../components/comic/PaperPickupLock.astro';
+import StoryboardSlot from '../components/comic/StoryboardSlot.astro';
+import MicroInsetCard from '../components/comic/MicroInsetCard.astro';
+import ComicToybox from '../components/comic/ComicToybox.astro';
+import RecruiterBridgeScreen from '../components/comic/RecruiterBridgeScreen.astro';
+import {
+  comicMeta,
+  page13Data,
+  page14Data,
+  page14Phone,
+  page15Data,
+  preMindscapeSpread,
+  p13MicroInset,
+  p14MicroInset,
+  beatsMicroInset,
+  rushMicroInset,
+  p15MicroInset,
+  exitMicroInsets,
+  page16Finisher,
+  mindscapeNodes,
+  postMindscapeBeats,
+  deskExploreData,
+  rushTrioData,
+  pickupBgImage,
+  pickupBgPlaceholder,
+  pickupItems,
+  exitEndData,
+} from '../data/comicProto';
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://yubai.hapc.store').toString();
+const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.hapc.store').toString();
 ---
 
 <!doctype html>
@@ -12,15 +48,22 @@ import { nextScreen } from '../data/hero';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content="YUBAI. · 正午午睡，14:30 面试 —— 七幕滚动叙事作品集" />
+    <meta name="description" content="YUBAI. · 14:30 INTERVIEW —— 个人交互叙事作品集与极速简历双模式网站" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content="YUBAI. · 14:30 INTERVIEW 作品集与简历" />
+    <meta property="og:description" content="正午 13:14 惊醒赶赴 14:30 面试：交互漫画叙事 × 3D 魔方能力展厅与 HR 极速简历。" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>YUBAI. · 14:30 INTERVIEW</title>
-
-    <link rel="preload" href="/fonts/hapc/hapc-vinyl.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- 仅预加载首屏 LCP 主视觉图与主标题字体，避免过多字体抢占首屏带宽 -->
+    <link rel="preload" href="/fonts/clash-grotesk/clash-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/specimen/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/zh/chill-round-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/hero-bg-room.webp" as="image" fetchpriority="high" />
-
+    <link rel="preload" href="/assets/v2/13B.webp" as="image" type="image/webp" fetchpriority="high" />
+    <link rel="preload" href="/assets/v2/hero-fg-13b.webp" as="image" type="image/webp" fetchpriority="high" />
     <script is:inline>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('anim-pending');
@@ -33,95 +76,1138 @@ import { nextScreen } from '../data/hero';
   <body>
     <Navbar />
 
-    <main>
-      <Hero />
+    <main class="proto-main">
+      <!-- 全局响应式 SVG 曲线 / 闪电折线裁剪定义（objectBoundingBox 0..1，任意屏幕比例下与 1440×1000 框线零误差对齐） -->
+      <svg class="comic-clip-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <clipPath id="clip-p13-a" clipPathUnits="objectBoundingBox"><path d="M 0.0160 0.0320 L 0.1951 0.0320 C 0.1528 0.3400 0.3778 0.6600 0.3354 0.9450 L 0.0160 0.9450 Z" /></clipPath>
+          <clipPath id="clip-p13-c" clipPathUnits="objectBoundingBox"><path d="M 0.8146 0.0320 L 0.9840 0.0320 L 0.9840 0.9450 L 0.6646 0.9450 C 0.6222 0.6600 0.8569 0.3400 0.8146 0.0320 Z" /></clipPath>
+          <clipPath id="clip-p14-a" clipPathUnits="objectBoundingBox"><path d="M 0.3778 0.0280 L 0.6222 0.0280 C 0.5972 0.1900 0.5590 0.3200 0.5000 0.4040 C 0.4410 0.3200 0.4028 0.1900 0.3778 0.0280 Z" /></clipPath>
+          <clipPath id="clip-p14-b" clipPathUnits="objectBoundingBox"><path d="M 0.0160 0.0280 L 0.3333 0.0280 C 0.3611 0.2050 0.4063 0.3500 0.4694 0.4460 L 0.3986 0.5660 L 0.4972 0.6160 L 0.3917 0.7520 L 0.4611 0.8160 L 0.3778 0.9650 L 0.0160 0.9650 Z" /></clipPath>
+          <clipPath id="clip-p14-c" clipPathUnits="objectBoundingBox"><path d="M 0.6667 0.0280 L 0.9840 0.0280 L 0.9840 0.9650 L 0.4264 0.9650 L 0.5264 0.8060 L 0.4556 0.7420 L 0.5736 0.6020 L 0.4625 0.5500 L 0.5306 0.4460 C 0.5938 0.3500 0.6389 0.2050 0.6667 0.0280 Z" /></clipPath>
+          <clipPath id="clip-pre-tl" clipPathUnits="objectBoundingBox"><path d="M 0.0160 0.0280 L 0.3806 0.0280 C 0.4097 0.1400 0.4403 0.2150 0.4639 0.2960 L 0.0160 0.3660 Z" /></clipPath>
+          <clipPath id="clip-pre-tr" clipPathUnits="objectBoundingBox"><path d="M 0.4194 0.0280 L 0.9840 0.0280 L 0.9840 0.2320 L 0.5028 0.2920 C 0.4792 0.2120 0.4486 0.1380 0.4194 0.0280 Z" /></clipPath>
+          <clipPath id="clip-pre-main" clipPathUnits="objectBoundingBox"><path d="M 0.0160 0.4180 C 0.3194 0.3650 0.6667 0.3050 0.9840 0.2840 L 0.9840 0.9650 L 0.0160 0.9650 Z" /></clipPath>
+          <clipPath id="clip-beat-1" clipPathUnits="objectBoundingBox"><path d="M 0.0160 0.0280 L 0.9840 0.0280 L 0.9840 0.2980 C 0.6806 0.3560 0.3194 0.4020 0.0160 0.4460 Z" /></clipPath>
+          <clipPath id="clip-beat-2" clipPathUnits="objectBoundingBox"><path d="M 0.0160 0.4980 C 0.1736 0.4740 0.3264 0.4520 0.4708 0.4300 C 0.5174 0.6100 0.3889 0.7900 0.4292 0.9650 L 0.0160 0.9650 Z" /></clipPath>
+          <clipPath id="clip-beat-3" clipPathUnits="objectBoundingBox"><path d="M 0.5111 0.4240 C 0.6806 0.3980 0.8403 0.3740 0.9840 0.3480 L 0.9840 0.9650 L 0.4694 0.9650 C 0.4292 0.7900 0.5576 0.6100 0.5111 0.4240 Z" /></clipPath>
+          <clipPath id="clip-rush-1" clipPathUnits="objectBoundingBox"><path d="M 0.0160 0.0280 L 0.9840 0.0280 L 0.9840 0.3980 C 0.6806 0.4320 0.3333 0.4780 0.0160 0.5060 Z" /></clipPath>
+          <clipPath id="clip-rush-2" clipPathUnits="objectBoundingBox"><path d="M 0.0160 0.5580 C 0.1806 0.5420 0.3472 0.5180 0.5069 0.4960 L 0.4417 0.6380 L 0.5306 0.6880 L 0.4347 0.8280 L 0.4528 0.8650 Q 0.3764 0.9080 0.3778 0.9650 L 0.0160 0.9650 Z" /></clipPath>
+          <clipPath id="clip-rush-3" clipPathUnits="objectBoundingBox"><path d="M 0.5458 0.4900 C 0.7014 0.4700 0.8472 0.4540 0.9840 0.4440 L 0.9840 0.9650 L 0.4222 0.9650 Q 0.4236 0.9160 0.4972 0.8700 L 0.4778 0.8240 L 0.5778 0.6800 L 0.4861 0.6300 L 0.5458 0.4900 Z" /></clipPath>
+          <clipPath id="clip-p15-a" clipPathUnits="objectBoundingBox"><path d="M 0.0160 0.0300 L 0.3806 0.0300 C 0.4153 0.3400 0.2444 0.6600 0.2778 0.9650 L 0.0160 0.9650 Z" /></clipPath>
+          <clipPath id="clip-p15-b" clipPathUnits="objectBoundingBox"><path d="M 0.4208 0.0300 L 0.9840 0.0300 L 0.9840 0.9650 L 0.3181 0.9650 C 0.2847 0.6600 0.4556 0.3400 0.4208 0.0300 Z" /></clipPath>
+          <clipPath id="clip-exit-1" clipPathUnits="objectBoundingBox"><path d="M 0.0160 0.0300 L 0.2764 0.0300 C 0.2986 0.3550 0.5799 0.6450 0.5389 0.9650 L 0.0160 0.9650 Z" /></clipPath>
+          <clipPath id="clip-exit-2" clipPathUnits="objectBoundingBox"><path d="M 0.3181 0.0300 L 0.9840 0.0300 L 0.9840 0.9650 L 0.5806 0.9650 C 0.6215 0.6450 0.3403 0.3550 0.3181 0.0300 Z" /></clipPath>
+        </defs>
+      </svg>
+      <!-- =================================================================
+           ACT 0 · STICKY [HERO → PAGE 13] 单图变形剧场（230dvh）
+           - 0%：100% 纯净 Hero 首屏（抱枕趴睡 + 可拖拽贴纸，无分镜线）
+           - 12%→55%：黄蓝双色粗分镜脊线自然滑下切割，同一张 Hero 画面顺滑缩入中央倒梯形独立框，
+                      同时左右两侧独立漫画框（13-A 手机震动 / 13-C 按掉通知）展开
+           - 杜绝双份人物重复与上下硬断层！
+           ================================================================= -->
+      <section class="hero-p13-track" data-hero-p13-track data-stage-section="13:14 午休惊醒">
+        <!-- 点击 Hero「Scroll to wake ↓」平滑滚动到此锚点，刚好完整展开第 13 页！ -->
+        <div id="next" class="p13-scroll-anchor" aria-hidden="true"></div>
 
-      <section class="next" id="next" aria-labelledby="next-title">
-        <div class="next-inner">
-          <p class="next-kicker">{nextScreen.kicker}</p>
-          <h2 class="next-title" id="next-title">{nextScreen.title}</h2>
-          <p class="next-note">{nextScreen.note}</p>
-          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
-            <a class="next-proto-link" href="/comic-proto/">进入漫画态分镜交互原型 →</a>
-            <a class="next-proto-link" href="/story/">进入七幕叙事框架（Act 00–06） →</a>
-            <a class="next-proto-link" href="/recruiter/">进入 RECRUITER 极速简历 →</a>
+        <div class="hero-p13-sticky" data-gaze-stage="p13">
+          <!-- 暖白漫画纸底（让图二式的独立漫画框与粗脊线之间透出精致呼吸沟槽） -->
+          <div class="comic-paper-bg" aria-hidden="true"></div>
+
+          <!-- Panel 13-B · 中央倒梯形 = 真实 <Hero /> 本体！（0% 全屏 -> 55% 精准收进中央梯形独立框） -->
+          <div class="p13-hero-shell" data-p13-hero-shell>
+            <Hero />
+            <div class="p13-hero-comic-wash" data-p13-hero-wash aria-hidden="true"></div>
+            <div class="hero-carry-stamp" data-p13-reveal aria-hidden="true">Zzz…</div>
+          </div>
+
+          <!-- Panel 13-A · 左侧独立漫画框：书桌角落 6fps 抽帧震动手机 -->
+          <ComicPanel
+            code={page13Data.left.code}
+            artStyle="2d"
+            class="panel-13a"
+            artClass="art-13a"
+            data-p13-side="left"
+          >
+            <img
+              class="panel-bg-photo panel-bg-photo--13a"
+              src={page13Data.left.image}
+              alt="趴在浅灰白抱枕上熟睡、手指轻搭发光空白手机屏"
+              width={1024}
+              height={1024}
+              loading="eager"
+            />
+            <div class="panel-photo-wash panel-photo-wash--bottom" aria-hidden="true"></div>
+
+            <PanelTag
+              sfx={page13Data.left.sfx}
+              tone="lime"
+              sfxClass="sfx-13a"
+            />
+
+            <div class="panel-footnote footnote-13a">
+              <strong>{page13Data.left.title}</strong>
+              <span>{page13Data.left.sub}</span>
+            </div>
+          </ComicPanel>
+
+          <!-- Panel 13-C · 右侧独立漫画框：瞥一眼反手按掉通知 -->
+          <ComicPanel
+            code={page13Data.right.code}
+            artStyle="2d"
+            class="panel-13c"
+            artClass="art-13c"
+            data-p13-side="right"
+          >
+            <img
+              class="panel-bg-photo panel-bg-photo--13c"
+              src={page13Data.right.image}
+              alt="头埋回抱枕，右手反手按掉发光手机"
+              width={768}
+              height={1376}
+              loading="eager"
+            />
+            <div class="panel-photo-wash panel-photo-wash--bottom" aria-hidden="true"></div>
+
+            <PanelTag
+              sfx={page13Data.right.sfx}
+              tone="cobalt"
+              sfxClass="sfx-13c"
+            />
+
+            <div class="panel-footnote footnote-13c">
+              <strong>{page13Data.right.title}</strong>
+              <span>{page13Data.right.sub}</span>
+            </div>
+          </ComicPanel>
+
+          <!-- P13 三个独立曲线漫画框的锐利细墨框线 -->
+          <svg
+            class="panel-borders-svg"
+            viewBox="0 0 1440 1000"
+            preserveAspectRatio="none"
+            data-p13-borders
+            aria-hidden="true"
+          >
+            <!-- 左曲线漫画框 -->
+            <path d="M 23 32 L 281 32 C 220 340 544 660 483 945 L 23 945 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+            <!-- 中曲线漫画框（Hero 曲线梯形） -->
+            <path d="M 1121.5 31.7 L 1115.7 179.1 L 1072.1 339.3 L 1009.0 500.0 L 945.7 660.7 L 902.1 820.9 L 894.3 945.5 L 545.9 945.5 L 539.1 820.9 L 498.0 660.7 L 438.1 500.0 L 378.2 339.3 L 337.3 179.1 L 332.8 31.7 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+            <!-- 右曲线漫画框 -->
+            <path d="M 1173 32 L 1417 32 L 1417 945 L 957 945 C 896 660 1234 340 1173 32 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+          </svg>
+
+          <!-- P13 全局黄蓝 S 形曲线连续粗脊骨（底部精准落在 511.2 / 928.8 衔接 P14） -->
+          <svg
+            class="spine-svg"
+            viewBox="0 0 1440 1000"
+            preserveAspectRatio="none"
+            data-spine-svg="p13"
+            aria-hidden="true"
+          >
+            <g fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="round">
+              <path data-p13-spine="left-core" d="M 309.6 0 C 248 330 572 670 511.2 1000" />
+              <path data-p13-spine="right-core" d="M 1144.8 0 C 1206 330 868 670 928.8 1000" />
+            </g>
+            <!-- 全局黄蓝双色曲线动能光条 -->
+            <g fill="none" stroke-width="4.5" stroke-linecap="round">
+              <path data-p13-spine="left-glow" stroke="#DFC052" d="M 309.6 0 C 248 330 572 670 511.2 1000" />
+              <path data-p13-spine="right-glow" stroke="#5B88C2" d="M 1144.8 0 C 1206 330 868 670 928.8 1000" />
+            </g>
+          </svg>
+
+          <!-- P13 画中画 3D 翻面小分镜格（叠于 Hero 大格右上安全留白，支持拖拽/翻面看幕后） -->
+          <MicroInsetCard item={p13MicroInset} variantClass="micro-inset--p13" p13Reveal={true} />
+
+          <!-- P13 破框跨格遮挡道具：15¢ 耳机跨过左侧曲线分镜线探出 -->
+          <img
+            class="popout-prop popout-prop--p13-hp"
+            src="/assets/prop-headphones-15c.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            data-p13-reveal
+            data-gaze-fg
+            data-gaze-depth="1.4"
+          />
+
+          <!-- P13 底部左脊线暗色圆锚点（上半圆落于 P13 底，下半圆精准接续于 P14 顶） -->
+          <div class="seam-circle seam-circle--p13-bottom" data-p13-node aria-hidden="true">
+            <span class="sac-ring"></span>
+            <span class="sac-time">13:14</span>
+          </div>
+
+          <!-- 第 13 页跨分镜线悬浮圆角横条（严格对齐图二位置） -->
+          <NarrativePill
+            tag={page13Data.pillTopLeft.tag}
+            text={page13Data.pillTopLeft.text}
+            tone="lime"
+            revealTrigger="immediate"
+            class="straddle-pill pill-13-tl"
+            data-p13-pill="left"
+          />
+
+          <NarrativePill
+            tag={page13Data.pillBottomRight.tag}
+            text={page13Data.pillBottomRight.text}
+            tone="cobalt"
+            revealTrigger="immediate"
+            class="straddle-pill pill-13-br"
+            data-p13-pill="right"
+          />
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT 1 · STICKY [PAGE 14 完整展示 → 巨型倾斜手机升起] 剧场（290dvh）
+           - 承接 P13 底部 (35.5%, 64.5%) 黄蓝双粗脊线 -> Y 字汇聚 -> 底端 (40%)
+           - 0%→40%：完整呈现 P14 三格独立漫画框 + 黄蓝 Y 字动能脊线 + 左右字幕条
+           - 44%→84%：待 P14 完全展示后，巨型倾斜手机 (-11deg) 从底部升起压在 P14 之上，
+                      背后左右射出双警报横条！
+           ================================================================= -->
+      <section class="p14-phone-track" id="page-14" data-p14-phone-track data-stage-section="14:30 面试提醒">
+        <div class="p14-phone-sticky" data-gaze-stage="p14">
+          <div class="comic-paper-bg" aria-hidden="true"></div>
+
+          <!-- P14 三格独立漫画框主体（手机升起时整层轻压暗退后） -->
+          <div class="p14-scene" data-p14-scene>
+            <!-- Panel 14-A · 顶部 V 型独立漫画框：房间角落特写 -->
+            <article class="c-panel panel-14a" data-gaze-panel>
+              <div class="c-panel-art art-14a" data-gaze-art>
+                <img
+                  class="panel-bg-photo panel-bg-photo--14a"
+                  src={page14Data.topV.image}
+                  alt="正午斜光下的黑胶唱片墙、桌面文件与极简小座钟"
+                  width={1376}
+                  height={768}
+                  loading="lazy"
+                />
+                <div class="panel-photo-wash panel-photo-wash--bottom" aria-hidden="true"></div>
+                <div class="rc-copy rc-copy--photo">
+                  <strong>{page14Data.topV.title}</strong>
+                  <span>{page14Data.topV.sub}</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Panel 14-B · Y 字左独立漫画框：13:14? WAIT... -->
+            <article class="c-panel panel-14b" data-gaze-panel>
+              <div class="c-panel-art art-14b" data-gaze-art>
+                <img
+                  class="panel-bg-photo panel-bg-photo--14b"
+                  src={page14Data.left.image}
+                  alt="迷糊刚醒在桌面摸索，银框眼镜正挂在耳机上"
+                  width={896}
+                  height={1152}
+                  loading="lazy"
+                />
+                <div class="panel-photo-wash panel-photo-wash--bottom" aria-hidden="true"></div>
+                <div class="stall-core stall-core--photo">
+                  <div class="stall-clock" data-boil>13:14?</div>
+                  <div class="panel-sfx sfx-14b">{page14Data.left.sfx}</div>
+                  <div class="panel-footnote footnote-14b">
+                    <strong>{page14Data.left.title}</strong>
+                    <span>{page14Data.left.sub}</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Panel 14-C · Y 字右独立漫画框：SNAP!! 猛抬头眼镜滑落 -->
+            <article class="c-panel panel-14c" data-gaze-panel>
+              <div class="c-panel-art art-14c" data-gaze-art>
+                <img
+                  class="panel-bg-photo panel-bg-photo--14c"
+                  src={page14Data.right.image}
+                  alt="双手撑桌猛然惊醒抬头，银框眼镜略歪"
+                  width={1024}
+                  height={1024}
+                  loading="lazy"
+                />
+                <div class="panel-photo-wash panel-photo-wash--bottom" aria-hidden="true"></div>
+                <div class="snap-core snap-core--photo">
+                  <div class="panel-sfx sfx-14c">{page14Data.right.sfx}</div>
+                  <div class="panel-footnote footnote-14c">
+                    <strong>{page14Data.right.title}</strong>
+                    <span>{page14Data.right.sub}</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- P14 弧顶 + Z 字闪电裂口分镜框细墨线（参考图 2 闪电折线分镜） -->
+            <svg class="panel-borders-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 544 28 L 896 28 C 860 190 805 320 720 404 C 635 320 580 190 544 28 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M 23 28 L 480 28 C 520 205 585 350 676 446 L 574 566 L 716 616 L 564 752 L 664 816 L 544 965 L 23 965 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M 960 28 L 1417 28 L 1417 965 L 614 965 L 758 806 L 656 742 L 826 602 L 666 550 L 764 446 C 855 350 920 205 960 28 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+            </svg>
+
+            <!-- P14 曲线汇聚 + Z 字闪电裂口粗脊骨（承接 P13 511.2 / 928.8 -> 闪电击穿至 576,1000） -->
+            <svg
+              class="spine-svg"
+              viewBox="0 0 1440 1000"
+              preserveAspectRatio="none"
+              data-spine-svg="p14"
+              aria-hidden="true"
+            >
+              <g fill="none" stroke="#18181B" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M 511.2 0 C 552 195 620 348 720 440 L 618 560 L 774 610 L 610 745 L 712 810 L 576 1000" />
+                <path d="M 928.8 0 C 888 195 820 348 720 440" />
+              </g>
+              <!-- 黄蓝/警报闪电双色动能线 -->
+              <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                <path data-p14-spine="left-glow" stroke="#DFC052" d="M 508 0 C 549 195 617 348 717 440 L 615 560 L 771 610 L 607 745 L 709 810 L 573 1000" />
+                <path data-p14-spine="right-glow" stroke="#5B88C2" d="M 932 0 C 891 195 823 348 723 440 L 621 560 L 777 610 L 613 745 L 715 810 L 579 1000" />
+              </g>
+            </svg>
+
+            <!-- P14 左上极细节奏分镜条（参考图 7 节拍叠条） -->
+            <div class="rhythm-strips rhythm-strips--p14" aria-hidden="true" data-micro-panel>
+              <span>13:13 · SNOOZE</span>
+              <span class="is-alert">13:14!! · 76 MIN</span>
+              <span>HEARTBEAT ×2</span>
+            </div>
+
+            <!-- P14 右上画中画 3D 翻面小分镜格（14-D 镜片骤亮，翻面看技术笔记） -->
+            <MicroInsetCard item={p14MicroInset} variantClass="micro-inset--p14" />
+
+            <!-- 承接 P13 底部暗色圆锚点的上半圆，视觉无缝拼成完整一圆 -->
+            <div class="seam-circle seam-circle--p14-top" aria-hidden="true">
+              <span class="sac-ring"></span>
+              <span class="sac-time">13:14</span>
+            </div>
+
+            <!-- Y 字汇聚黄蓝菱形节点 -->
+            <div class="spine-y-spark" data-p14-y aria-hidden="true"></div>
+
+            <!-- P14 左右破边圆角横条 -->
+            <NarrativePill
+              tag={page14Data.pillLeft.tag}
+              text={page14Data.pillLeft.text}
+              tone="cobalt"
+              revealTrigger="immediate"
+              class="straddle-pill pill-14-l"
+              data-p14-pill="left"
+            />
+
+            <NarrativePill
+              tag={page14Data.pillRight.tag}
+              text={page14Data.pillRight.text}
+              tone="alert"
+              revealTrigger="immediate"
+              class="straddle-pill pill-14-r"
+              data-p14-pill="right"
+            />
+          </div>
+
+          <!-- 60fps 轻量暗角压暗层（替代高开销实时 blur 动画） -->
+          <div class="p14-dim-scrim" data-p14-scrim aria-hidden="true"></div>
+
+          <!-- P14 完整展示后升起的前景层：巨型倾斜手机 + 左右双警报圆角横条（图三） -->
+          <div class="p14-phone-overlay" data-p14-phone-overlay>
+            <div class="p15-bar-slot p15-bar-slot--tr" data-p14-bar="tr">
+              <div class="p15-bar p15-bar--tr" data-draggable-pill>
+                <span class="p15-bar-dot"></span>
+                <span>{page14Phone.pillTopRight}</span>
+              </div>
+            </div>
+            <div class="p15-bar-slot p15-bar-slot--bl" data-p14-bar="bl">
+              <div class="p15-bar p15-bar--bl" data-draggable-pill>
+                <span class="p15-bar-dot"></span>
+                <span>{page14Phone.pillBottomLeft}</span>
+              </div>
+            </div>
+
+            <div class="giant-phone-wrap">
+              <div class="giant-phone" data-phone-shell>
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen" data-phone-screen>
+                  <div class="ps-status">
+                    <span>13:14</span>
+                    <span class="ps-batt">4%</span>
+                  </div>
+                  <div class="ps-clock-big">{page14Phone.time}</div>
+                  <div class="ps-date">{page14Phone.date}</div>
+
+                  <div class="ps-notif">
+                    <div class="ps-notif-head">
+                      <span class="ps-dot"></span>
+                      <span>{page14Phone.app}</span>
+                      <span class="ps-now">刚刚</span>
+                    </div>
+                    <strong class="ps-notif-title">{page14Phone.heading}</strong>
+                    <p class="ps-notif-body">{page14Phone.detail}</p>
+                  </div>
+
+                  <div class="ps-alert-chip">{page14Phone.alertBanner}</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      <!-- =================================================================
+           ACT 2 · 绝区零「影画节点 Mindscape Cinema」（置于 P14 警报与 P15 收拾之间）
+           - 入场默认高对比黑白线稿，点击/悬停左侧 01-04 胶片节点显影为全彩 + 局部打光
+           - 右侧深色磨砂信息卡清晰展示个人资料，不抢插画风头
+           ================================================================= -->
+      <div class="jagged-divider" data-jagged aria-hidden="true">
+        <svg viewBox="0 0 1440 92" preserveAspectRatio="none">
+          <path class="jag-blue" d="M0 32 L180 68 L280 20 L520 70 L640 18 L900 72 L1030 22 L1260 66 L1440 28" />
+          <path class="jag-yellow" d="M0 38 L180 74 L280 26 L520 76 L640 24 L900 78 L1030 28 L1260 72 L1440 34" />
+          <path class="jag-ink" d="M0 35 L180 71 L280 23 L520 73 L640 21 L900 75 L1030 25 L1260 69 L1440 31" />
+        </svg>
+      </div>
+
+      <!-- =================================================================
+           ACT 1.5 · 影画前置 3 格斜切弧线漫画页（参考图 3 上二下一压场大格 + 图 5 JOJO 包破框跨格）
+           ================================================================= -->
+      <section
+        class="comic-sheet comic-sheet--pre-ms"
+        id="sheet-pre-ms"
+        data-comic-sheet
+        data-gaze-stage="pre-ms"
+        data-stage-section="抓包起身冲刺"
+      >
+        <div class="sheet-frame">
+          <div class="comic-paper-bg" aria-hidden="true"></div>
+
+          <!-- 左上小格 PRE-01：椅子猛然顶开 -->
+          <article class="c-panel panel-pre-tl" data-gaze-panel data-sheet-panel="left">
+            <div class="c-panel-art" data-gaze-art data-gaze-depth="0.8">
+              <img class="panel-bg-photo" src={preMindscapeSpread.topLeft.image} alt={preMindscapeSpread.topLeft.title} loading="lazy" />
+              <div class="comic-sfx-tag comic-sfx-tag--cobalt sfx-sheet-br" data-sfx>{preMindscapeSpread.topLeft.sfx}</div>
+            </div>
+          </article>
+
+          <!-- 右上小格 PRE-02：抓门后挂钩 JOJO 帆布包 -->
+          <article class="c-panel panel-pre-tr" data-gaze-panel data-sheet-panel="right">
+            <div class="c-panel-art" data-gaze-art data-gaze-depth="0.85">
+              <img class="panel-bg-photo" src={preMindscapeSpread.topRight.image} alt={preMindscapeSpread.topRight.title} loading="lazy" />
+              <div class="comic-sfx-tag comic-sfx-tag--yellow sfx-sheet-br" data-sfx>{preMindscapeSpread.topRight.sfx}</div>
+            </div>
+          </article>
+
+          <!-- 底部超大弧切主格 PRE-03：全身弹射起身冲向房门 -->
+          <article class="c-panel panel-pre-main" data-gaze-panel data-sheet-panel="center">
+            <div class="c-panel-art" data-gaze-art data-gaze-depth="0.95">
+              <img class="panel-bg-photo" src={preMindscapeSpread.main.image} alt={preMindscapeSpread.main.title} loading="lazy" />
+              <div class="comic-sfx-tag comic-sfx-tag--yellow sfx-sheet-br" data-sfx>{preMindscapeSpread.main.sfx}</div>
+              <div class="sheet-caption-bar">
+                <strong>{preMindscapeSpread.main.title}</strong>
+                <span>{preMindscapeSpread.main.sub}</span>
+              </div>
+            </div>
+          </article>
+
+          <svg class="panel-borders-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 23 28 L 548 28 C 590 140 634 215 668 296 L 23 366 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M 604 28 L 1417 28 L 1417 232 L 724 292 C 690 212 646 138 604 28 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M 23 418 C 460 365 960 305 1417 284 L 1417 965 L 23 965 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+          </svg>
+
+          <svg class="spine-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="round">
+              <path d="M 0 392 C 460 340 960 280 1440 258" />
+              <path d="M 576 0 C 618 115 662 200 696 295" />
+            </g>
+            <g fill="none" stroke-width="4.5" stroke-linecap="round">
+              <path data-sheet-spine stroke="#DFC052" d="M 0 389 C 460 337 960 277 1440 255" />
+              <path data-sheet-spine stroke="#5B88C2" d="M 0 395 C 460 343 960 283 1440 261" />
+              <path data-sheet-spine stroke="#DFC052" d="M 573 0 C 615 115 659 200 693 295" />
+              <path data-sheet-spine stroke="#5B88C2" d="M 579 0 C 621 115 665 200 699 295" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- 破框跨格遮挡道具：JOJO 帆布包从 PRE-02 直接跨过曲线脊线压在 PRE-03 之上 -->
+        <div class="popout-props-layer" aria-hidden="true">
+          <img
+            class="popout-prop popout-prop--pre-tote"
+            src="/assets/prop-tote-jojo.webp"
+            alt=""
+            loading="lazy"
+            data-gaze-fg
+            data-gaze-depth="1.45"
+          />
+        </div>
+
+        <NarrativePill
+          tag="13:16 · LOCK IN"
+          text="椅子一顶、门后帆布包一把拽下来——出门 Any% 速通启动！"
+          tone="lime"
+          revealTrigger="immediate"
+          class="straddle-pill sheet-pill-pre"
+        />
+      </section>
+
+      <section
+        class="mindscape-stage"
+        id="mindscape-cinema"
+        data-mindscape-stage
+        data-accent="cobalt"
+        data-developed="false"
+        data-stage-section="脑内影画记忆"
+      >
+        <div class="ms-bg-layer" aria-hidden="true">
+          <img
+            class="ms-portrait-img"
+            src={page16Finisher.image}
+            alt="主角 2D 影画特写"
+            width={1024}
+            height={1024}
+            loading="lazy"
+          />
+          <div class="ms-halftone" aria-hidden="true"></div>
+          <div class="ms-spotlight" aria-hidden="true"></div>
+          <div class="ms-vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="ms-shell">
+          <!-- 左侧：胶片齿孔节点栏（01–04） -->
+          <aside class="ms-film-rail" aria-label="影画信息节点">
+            <div class="ms-rail-head">
+              <span class="ms-rail-kicker">MINDSCAPE CINEMA</span>
+              <span class="ms-rail-sub">点击 / 悬停节点显影全彩资料</span>
+            </div>
+
+            <div class="ms-node-list" role="tablist" aria-label="个人信息节点">
+              {
+                mindscapeNodes.map((node, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={['ms-node-btn', `ms-node-btn--${node.accent}`, idx === 0 && 'is-active']}
+                    data-ms-node={node.id}
+                    data-ms-accent={node.accent}
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span class="ms-sprockets" aria-hidden="true">
+                      <i></i><i></i><i></i>
+                    </span>
+                    <span class="ms-node-num">{node.num}</span>
+                    <span class="ms-node-titles">
+                      <strong>{node.zh}</strong>
+                      <small>{node.en}</small>
+                    </span>
+                    <span class="ms-node-arrow" aria-hidden="true">→</span>
+                  </button>
+                ))
+              }
+            </div>
+
+            <button type="button" class="ms-toggle-develop" data-ms-toggle-develop>
+              <span class="ms-dev-dot"></span>
+              <span data-ms-dev-label>当前：黑白线稿态（点击显影全彩）</span>
+            </button>
+          </aside>
+
+          <!-- 中央：可拖拽爆发台词弹幕 + 目标影画替换提示 -->
+          <div class="ms-center-stage">
+            {
+              page16Finisher.image.includes('shot-04-shock-face') && (
+                <div class="ms-pre-slot-pill">
+                  <span>2D TARGET // 待替换为 <code>{page16Finisher.targetPlaceholder.filename}</code>（{page16Finisher.targetPlaceholder.ratio}）</span>
+                </div>
+              )
+            }
+
+            <div class="fin-slam-pill ms-slam-pill" data-draggable-pill data-sfx>
+              <span class="fin-slam-zh">{page16Finisher.slamZh}</span>
+              <span class="fin-slam-meta">14:30 INTERVIEW // 76 MIN</span>
+            </div>
+          </div>
+
+          <!-- 右侧：深色磨砂信息卡（高可读性承载自我介绍） -->
+          <div class="ms-info-deck">
+            {
+              mindscapeNodes.map((node, idx) => (
+                <article
+                  class:list={['ms-info-card', `ms-info-card--${node.accent}`, idx === 0 && 'is-active']}
+                  data-ms-panel={node.id}
+                  role="tabpanel"
+                  hidden={idx !== 0}
+                >
+                  <div class="ms-card-top">
+                    <span class="ms-card-code">SELF-INTRO {node.num} // {node.en}</span>
+                    <span class="ms-card-status">ABOUT ME</span>
+                  </div>
+                  <h2 class="ms-card-title">{node.headline}</h2>
+                  <p class="ms-card-summary">{node.summary}</p>
+                  <ul class="ms-card-bullets">
+                    {node.bullets.map((b) => <li>{b}</li>)}
+                  </ul>
+                  <div class="ms-card-tags">
+                    {node.tags.map((t) => <span class="ms-tag-chip">{t}</span>)}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT 2.5 · 不对称 S 曲线漫画页 + 拍立得画中画小格 + 破框贴纸 iPad 遮挡下方桌面
+           （参考图 1 不对称分格 + 图 5 道具跨组件遮挡 + 图 7 拍立得小格）
+           ================================================================= -->
+      <section
+        class="comic-sheet comic-sheet--beats"
+        id="sheet-beats"
+        data-comic-sheet
+        data-gaze-stage="beats"
+        data-stage-section="推镜回神确认"
+      >
+        <div class="sheet-frame">
+          <div class="comic-paper-bg" aria-hidden="true"></div>
+
+          {
+            postMindscapeBeats.map((beat, idx) => (
+              <article
+                class:list={['c-panel', `panel-beat-${idx + 1}`]}
+                data-gaze-panel
+                data-sheet-panel={idx === 0 ? 'top' : idx === 1 ? 'left' : 'right'}
+              >
+                <div class="c-panel-art" data-gaze-art data-gaze-depth={0.85 + idx * 0.1}>
+                  <img class="panel-bg-photo" src={beat.image} alt={beat.title} loading="lazy" />
+                  <div class={`comic-sfx-tag comic-sfx-tag--${beat.tone} sfx-sheet-br`} data-sfx>{beat.sfx}</div>
+                  <div class="sheet-caption-bar">
+                    <strong>{beat.title}</strong>
+                    <span>{beat.sub}</span>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+
+          <svg class="panel-borders-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 23 28 L 1417 28 L 1417 298 C 980 356 460 402 23 446 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M 23 498 C 250 474 470 452 678 430 C 745 610 560 790 618 965 L 23 965 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M 736 424 C 980 398 1210 374 1417 348 L 1417 965 L 676 965 C 618 790 803 610 736 424 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+          </svg>
+
+          <svg class="spine-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="round">
+              <path d="M 0 472 C 460 426 980 380 1440 322" />
+              <path d="M 706 410 C 774 600 588 790 648 1000" />
+            </g>
+            <g fill="none" stroke-width="4.5" stroke-linecap="round">
+              <path data-sheet-spine stroke="#DFC052" d="M 0 469 C 460 423 980 377 1440 319" />
+              <path data-sheet-spine stroke="#5B88C2" d="M 0 475 C 460 429 980 383 1440 325" />
+              <path data-sheet-spine stroke="#DFC052" d="M 703 410 C 771 600 585 790 645 1000" />
+              <path data-sheet-spine stroke="#5B88C2" d="M 709 410 C 777 600 591 790 651 1000" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- 拍立得画中画 3D 翻面小分镜格（浮叠于 BEAT 02/03 曲线交界处） -->
+        <MicroInsetCard item={beatsMicroInset} variantClass="micro-inset--beats" polaroid={true} />
+
+        <!-- 破框跨组件遮挡道具：贴纸 iPad 从 BEAT 03 右下探出，直接压过底边遮挡下方 ACT 3 桌面顶缘！ -->
+        <div class="popout-props-layer" aria-hidden="true">
+          <img
+            class="popout-prop popout-prop--beats-ipad"
+            src="/assets/prop-ipad-stickers.webp"
+            alt=""
+            loading="lazy"
+            data-gaze-fg
+            data-gaze-depth="1.5"
+          />
+        </div>
+
+        <NarrativePill
+          tag="13:18 · LOCK ON DESK"
+          text="眼镜推正，优势在我——桌上的装备，一个都不能漏。"
+          tone="cobalt"
+          revealTrigger="immediate"
+          class="straddle-pill sheet-pill-beats"
+        />
+      </section>
+
+      <!-- =================================================================
+           ACT 3 · Santioni 同款第一人称交互桌面（HOLD & MOVE 探索教育背景与技能特长）
+           ================================================================= -->
+      <section
+        class="santioni-desk"
+        id="desk-explore"
+        data-santioni-desk
+        data-active-zone="edu"
+        data-stage-section="书桌装备速览"
+      >
+        <div class="sd-wood-grain" aria-hidden="true"></div>
+        <div class="sd-bg-slot" aria-hidden="true">
+          {
+            deskExploreData.bgImage ? (
+              <img src={deskExploreData.bgImage} alt="" loading="lazy" />
+            ) : (
+              <StoryboardSlot
+                filename={deskExploreData.bgPlaceholder.filename}
+                ratio={deskExploreData.bgPlaceholder.ratio}
+                styleLabel={deskExploreData.bgPlaceholder.styleLabel}
+                hint={deskExploreData.bgPlaceholder.hint}
+                badge={deskExploreData.bgPlaceholder.badge}
+              />
+            )
+          }
+        </div>
+
+        <!-- 左上角：Santioni 同款极简白色矩形叙事条 -->
+        <div class="sd-narrative-box" data-draggable-pill>
+          <span class="sd-narr-tag">FIRST-PERSON DESK</span>
+          <p>{deskExploreData.narrativeTop}</p>
+        </div>
+
+        <!-- 桌面两个实体探索区域（左：教育背景；右：技能特长） -->
+        <div class="sd-props-stage">
+          {
+            deskExploreData.zones.map((zone, idx) => (
+              <button
+                type="button"
+                class:list={['sd-zone-hotspot', `sd-zone-hotspot--${zone.accent}`, idx === 0 && 'is-active']}
+                style={`--zx:${zone.x}%;--zy:${zone.y}%;`}
+                data-sd-zone={zone.id}
+              >
+                <img class="sd-zone-prop" src={zone.propImage} alt={zone.propLabel} loading="lazy" />
+                <span class="sd-zone-label">
+                  <strong>{zone.badge}</strong>
+                  <small>{zone.propLabel}</small>
+                </span>
+              </button>
+            ))
+          }
+
+          <!-- 第一人称手部 + Santioni 同款 HOLD & MOVE 拖拽手柄 -->
+          <div class="sd-hand-rig" data-sd-hand>
+            <svg class="sd-hand-svg" viewBox="0 0 260 200" aria-hidden="true">
+              <path
+                d="M250,195 L155,142 C132,128 112,112 92,98 C74,86 58,82 44,92 C35,99 42,114 58,122 L88,136 C68,134 48,136 42,148 C37,158 50,168 72,168 L108,166 C94,174 86,184 94,192 C104,200 132,194 156,186 L236,198 Z"
+                fill="#E8C6AE"
+                stroke="#18181B"
+                stroke-width="4"
+                stroke-linejoin="round"
+              />
+              <path d="M168,148 C180,154 190,166 196,178" fill="none" stroke="#18181B" stroke-width="5" stroke-linecap="round" />
+            </svg>
+            <div class="sd-hold-circle" data-sd-handle>
+              <span>HOLD &amp;<br />MOVE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 左下角：Santioni 同款画中画小分镜框 + 详情展示卡 -->
+        <div class="sd-bottom-dock">
+          <div class="sd-inset-frame" aria-hidden="true">
+            {
+              deskExploreData.zones.map((zone, idx) => (
+                <img
+                  class:list={['sd-inset-img', idx === 0 && 'is-active']}
+                  data-sd-inset={zone.id}
+                  src={zone.propImage}
+                  alt=""
+                  loading="lazy"
+                />
+              ))
+            }
+            <span class="sd-inset-tag">INSET VIEW</span>
+          </div>
+
+          <div class="sd-detail-deck">
+            {
+              deskExploreData.zones.map((zone, idx) => (
+                <article
+                  class:list={['sd-detail-card', idx === 0 && 'is-active']}
+                  data-sd-card={zone.id}
+                  hidden={idx !== 0}
+                >
+                  <div class="sd-card-head">
+                    <span class={`sd-badge sd-badge--${zone.accent}`}>{zone.badge}</span>
+                    <h3>{zone.title}</h3>
+                    <p class="sd-school">{zone.school}</p>
+                  </div>
+                  <ul class="sd-bullets">
+                    {zone.highlights.map((h) => <li>{h}</li>)}
+                  </ul>
+                  <div class="sd-chips">
+                    {zone.chips.map((c) => <span>{c}</span>)}
+                  </div>
+                  <div class="sd-card-actions">
+                    <button
+                      type="button"
+                      class="recruiter-jump-btn"
+                      data-open-recruiter={zone.recruiterTarget}
+                    >
+                      {zone.recruiterLabel}
+                    </button>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT 4 · 闪电裂口满屏漫画页 + 鞋带绊脚小格 + 落叶式 4 张透明纸跨格飞舞
+           （参考图 2 闪电裂口 + 图 4 浮叠小格 + 图 6 落叶跨格串联）
+           ================================================================= -->
+      <section
+        class="comic-sheet comic-sheet--rush"
+        id="sheet-rush"
+        data-comic-sheet
+        data-gaze-stage="rush"
+        data-stage-section="夺门失衡绊倒"
+      >
+        <div class="sheet-frame">
+          <div class="comic-paper-bg" aria-hidden="true"></div>
+
+          {
+            rushTrioData.panels.map((p, idx) => (
+              <article
+                class:list={['c-panel', `panel-rush-${idx + 1}`]}
+                data-gaze-panel
+                data-sheet-panel={idx === 0 ? 'top' : idx === 1 ? 'left' : 'right'}
+              >
+                <div class="c-panel-art" data-gaze-art data-gaze-depth={0.85 + idx * 0.12}>
+                  <img class="panel-bg-photo" src={p.image} alt={p.title} loading="lazy" />
+                  <div class="comic-sfx-tag comic-sfx-tag--alert sfx-sheet-br" data-sfx>{p.sfx}</div>
+                  <div class="sheet-caption-bar">
+                    <strong>{p.title}</strong>
+                    <span>{p.sub}</span>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+
+          <svg class="panel-borders-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 23 28 L 1417 28 L 1417 398 C 980 432 480 478 23 506 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M 23 558 C 260 542 500 518 730 496 L 636 638 L 764 688 L 626 828 L 652 865 Q 542 908 544 965 L 23 965 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M 786 490 C 1010 470 1220 454 1417 444 L 1417 965 L 608 965 Q 610 916 716 870 L 688 824 L 832 680 L 700 630 L 786 490 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+          </svg>
+
+          <svg class="spine-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 0 532 C 480 502 980 456 1440 420" />
+              <path d="M 758 476 L 668 634 L 798 684 L 656 826 L 686 868 Q 574 918 576 1000" />
+            </g>
+            <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <path data-sheet-spine stroke="#DFC052" d="M 0 529 C 480 499 980 453 1440 417" />
+              <path data-sheet-spine stroke="#5B88C2" d="M 0 535 C 480 505 980 459 1440 423" />
+              <path data-sheet-spine stroke="#DFC052" d="M 755 476 L 665 634 L 795 684 L 653 826 L 683 868 Q 571 918 573 1000" />
+              <path data-sheet-spine stroke="#5B88C2" d="M 761 476 L 671 634 L 801 684 L 659 826 L 689 868 Q 577 918 579 1000" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- 浮叠喜剧特写 3D 翻面小格 RUSH-04：鞋带绊脚瞬间 -->
+        <MicroInsetCard item={rushMicroInset} variantClass="micro-inset--rush" />
+
+        <!-- 参考图 6：落叶串联式 4 张透明纸张跨分镜飞舞，甚至跨越底边框轻微遮挡下方 P15！ -->
+        <div class="popout-props-layer" aria-hidden="true">
+          <img class="popout-prop fly-paper fly-paper--1" src="/assets/prop-paper-sheet-1.webp" alt="" loading="lazy" data-fly-prop="1" />
+          <img class="popout-prop fly-paper fly-paper--2" src="/assets/prop-paper-sheet-2.webp" alt="" loading="lazy" data-fly-prop="2" />
+          <img class="popout-prop fly-paper fly-paper--3" src="/assets/prop-paper-sheet-3.webp" alt="" loading="lazy" data-fly-prop="3" />
+          <img class="popout-prop fly-paper fly-paper--4" src="/assets/prop-paper-sheet-4.webp" alt="" loading="lazy" data-fly-prop="4" />
+        </div>
+
+        <NarrativePill
+          tag="13:22 · AURA -999"
+          text="包都装好了，鞋也踩进去了——结果被自家鞋带硬控一秒！"
+          tone="alert"
+          revealTrigger="immediate"
+          class="straddle-pill sheet-pill-rush"
+        />
+      </section>
+
+      <!-- =================================================================
+           ACT 4B · PAGE 15 双分镜满屏页（狂扫桌面 × 扑倒甩飞文件）
+           ================================================================= -->
+      <section class="sheet-15" id="page-15" data-gaze-stage="p15" data-stage-section="资料散落漫天">
+        <div class="comic-paper-bg" aria-hidden="true"></div>
+
+        <!-- Panel 15-A · 左斜切独立漫画框：手忙脚乱收拾东西 -->
+        <article class="c-panel panel-15a" data-gaze-panel data-p15-panel="left">
+          <div class="c-panel-art art-15a" data-gaze-art>
+            <img
+              class="pack-bg-img"
+              src={page15Data.left.image}
+              alt="深木桌上摊开的 4 份色标简历资料"
+              width={1376}
+              height={768}
+              loading="lazy"
+            />
+            <div class="pack-wash" aria-hidden="true"></div>
+            <div class="halftone-layer"></div>
+
+            <!-- 真实 P2 透明道具错层飞入（随鼠标 2.5D 深度晃动） -->
+            <div class="pack-props-layer" data-gaze-fg>
+              <img
+                class="pack-prop pack-prop--tote"
+                src="/assets/prop-tote-jojo.webp"
+                alt=""
+                width={680}
+                height={800}
+                loading="lazy"
+                aria-hidden="true"
+              />
+              <img
+                class="pack-prop pack-prop--ipad"
+                src="/assets/prop-ipad-stickers.webp"
+                alt=""
+                width={760}
+                height={580}
+                loading="lazy"
+                aria-hidden="true"
+              />
+              <img
+                class="pack-prop pack-prop--sheet1"
+                src="/assets/prop-paper-sheet-1.webp"
+                alt=""
+                width={627}
+                height={752}
+                loading="lazy"
+                aria-hidden="true"
+              />
+              <img
+                class="pack-prop pack-prop--sheet2"
+                src="/assets/prop-paper-sheet-2.webp"
+                alt=""
+                width={600}
+                height={752}
+                loading="lazy"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div class="panel-sfx sfx-15a">{page15Data.left.sfx}</div>
+
+            <div class="pack-card">
+              <strong>{page15Data.left.title}</strong>
+              <p>{page15Data.left.sub}</p>
+              <ul class="pack-checklist">
+                {
+                  page15Data.left.checklist.map((item) => (
+                    <li class={`leg-pill leg-pill--${item.color}`}>
+                      <span class="leg-dot"></span>
+                      <span>{item.label}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel 15-B · 右斜切独立漫画框：3D 画风视频分镜位（衔接三渲二 P5R 总攻击特写） -->
+        <article class="c-panel panel-15b" data-gaze-panel data-p15-panel="right">
+          <div class="c-panel-art art-15b" data-gaze-art data-video-slot>
+            <img
+              class="panel-bg-photo panel-bg-photo--15b"
+              src={page15Data.right.image}
+              alt="倾斜广角扑倒抢救飞散的 4 份无字文件"
+              width={1024}
+              height={1024}
+              loading="lazy"
+            />
+            <div class="panel-photo-wash panel-photo-wash--hud" aria-hidden="true"></div>
+
+            <div class="v3d-hud v3d-hud--photo">
+              <div class="v3d-hud-bottom">
+                <span class="v3d-next-chip">{page15Data.right.ctaTag}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- P15 两个 S 曲线闭合漫画框细墨框线 -->
+        <svg class="panel-borders-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 23 30 L 548 30 C 598 340 352 660 400 965 L 23 965 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="M 606 30 L 1417 30 L 1417 965 L 458 965 C 410 660 656 340 606 30 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+        </svg>
+
+        <!-- P15 全局黄蓝 S 形曲线连续粗脊骨（承接 576 -> 428，升级为大弧线动势） -->
+        <svg
+          class="spine-svg"
+          viewBox="0 0 1440 1000"
+          preserveAspectRatio="none"
+          data-spine-svg="p15"
+          aria-hidden="true"
+        >
+          <g fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="round">
+            <path d="M 576 0 C 626 340 380 660 428 1000" />
+          </g>
+          <g fill="none" stroke-width="4.5" stroke-linecap="round">
+            <path data-p15-spine="left-glow" stroke="#DFC052" d="M 573 0 C 623 340 377 660 425 1000" />
+            <path data-p15-spine="right-glow" stroke="#5B88C2" d="M 579 0 C 629 340 383 660 431 1000" />
+          </g>
+        </svg>
+
+        <!-- P15 右上安全区浮叠画中画 3D 翻面小分镜格（15-C 纸张腾空瞬间） -->
+        <MicroInsetCard item={p15MicroInset} variantClass="micro-inset--p15" />
+
+        <!-- P15 破框跨曲线脊线遮挡道具：JOJO 帆布包 + 飞纸压过曲线脊线跨进 15-B！ -->
+        <div class="popout-props-layer" aria-hidden="true">
+          <img
+            class="popout-prop popout-prop--p15-tote"
+            src="/assets/prop-tote-jojo.webp"
+            alt=""
+            loading="lazy"
+            data-gaze-fg
+            data-gaze-depth="1.5"
+          />
+          <img
+            class="popout-prop popout-prop--p15-sheet"
+            src="/assets/prop-paper-sheet-1.webp"
+            alt=""
+            loading="lazy"
+            data-gaze-fg
+            data-gaze-depth="1.8"
+          />
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ACT 5 · 捡 4 份文件（实习/项目/学校/个人评价）
+           ================================================================= -->
+      <section class="pickup-end-wrap" data-gaze-stage="exit" data-stage-section="拾齐四份履历">
+        <PaperPickupLock
+          items={pickupItems}
+          image={pickupBgImage}
+          placeholder={pickupBgPlaceholder}
+          lockScroll={false}
+          unlockCopy="4 份文件已收齐！点击上方任意已收集胶囊可直达 RECRUITER 对应栏目，或向下查看门口收尾。"
+        />
+      </section>
+
+      <!-- =================================================================
+           ACT 5B · 柔和日光 S 曲线满屏收尾页 + 2 拍立得回望小格 + 跨线工牌
+           （全幅 100vw 独立 section，底部黄蓝线在 x=806 零缝衔接到下方空屏引导页）
+           ================================================================= -->
+      <section
+        class="comic-sheet comic-sheet--exit"
+        id="sheet-exit"
+        data-comic-sheet
+        data-gaze-stage="exit"
+        data-stage-section="拾齐起身推门"
+      >
+          <div class="sheet-frame">
+            <div class="comic-paper-bg" aria-hidden="true"></div>
+
+            <article class="c-panel panel-exit-1" data-gaze-panel data-sheet-panel="left">
+              <div class="c-panel-art" data-gaze-art data-gaze-depth="0.85">
+                <img class="panel-bg-photo" src={exitEndData.standUp.image} alt={exitEndData.standUp.title} loading="lazy" />
+                <div class="comic-sfx-tag comic-sfx-tag--cobalt sfx-sheet-br" data-sfx>{exitEndData.standUp.sfx}</div>
+                <div class="sheet-caption-bar">
+                  <strong>{exitEndData.standUp.title}</strong>
+                  <span>{exitEndData.standUp.sub}</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="c-panel panel-exit-2" data-gaze-panel data-sheet-panel="right">
+              <div class="c-panel-art" data-gaze-art data-gaze-depth="0.95">
+                <img class="panel-bg-photo" src={exitEndData.walkOut.image} alt={exitEndData.walkOut.title} loading="lazy" />
+                <div class="comic-sfx-tag comic-sfx-tag--yellow sfx-sheet-br" data-sfx>{exitEndData.walkOut.sfx}</div>
+                <div class="sheet-caption-bar sheet-caption-bar--dark">
+                  <strong>{exitEndData.walkOut.title}</strong>
+                  <span>{exitEndData.walkOut.sub}</span>
+                </div>
+              </div>
+            </article>
+
+            <svg class="panel-borders-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 23 30 L 398 30 C 430 355 835 645 776 965 L 23 965 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M 458 30 L 1417 30 L 1417 965 L 836 965 C 895 645 490 355 458 30 Z" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round" />
+            </svg>
+
+            <svg class="spine-svg" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="butt">
+                <path d="M 428 0 C 460 355 865 645 806 1000" />
+              </g>
+              <g fill="none" stroke-width="4.5" stroke-linecap="butt">
+                <path data-sheet-spine stroke="#DFC052" d="M 425 0 C 457 355 862 645 803 1000" />
+                <path data-sheet-spine stroke="#5B88C2" d="M 431 0 C 463 355 868 645 809 1000" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 参考图 7：2 个拍立得风格 3D 翻面回望小分镜格（握紧门把 + 空房间首尾闭环彩蛋） -->
+          <MicroInsetCard item={exitMicroInsets.knob} variantClass="micro-inset--exit-knob" polaroid={true} />
+          <MicroInsetCard item={exitMicroInsets.emptyRoom} variantClass="micro-inset--exit-loop" polaroid={true} />
+
+          <!-- 破框跨线遮挡道具：MBAC 工牌挂绳跨过 S 曲线脊线并探出底边压入下方空屏顶缘 -->
+          <div class="popout-props-layer" aria-hidden="true">
+            <img
+              class="popout-prop popout-prop--exit-badge"
+              src="/assets/prop-badge-mbac.webp"
+              alt=""
+              loading="lazy"
+              data-gaze-fg
+              data-gaze-depth="1.5"
+            />
+          </div>
+
+          <NarrativePill
+            tag="13:26 · SO BACK"
+            text="四份资料全捞回来了，包也拎稳了——推开门，14:30 let’s cook！"
+            tone="lime"
+            revealTrigger="immediate"
+            class="straddle-pill sheet-pill-exit"
+          />
+      </section>
+
+      <!-- =================================================================
+           BRIDGE · 空屏留白引导（承接 #sheet-exit 黄蓝线，引导读者进入简历模式，并在底部留白待续）
+           ================================================================= -->
+      <RecruiterBridgeScreen />
     </main>
 
     <RecruiterOverlay />
+    <ComicToybox />
+
+    <!-- DESIGN-SPEC 4.2 · 故事幕底部黑胶迷你进度胶囊 + 章节跳幕 + HR 常驻快捷出口 -->
+    <aside class="vinyl-pill" aria-label="故事进度与快捷导航" data-vinyl-pill>
+      <div class="vinyl-chapters" id="vinyl-chapters-menu" role="menu" hidden data-vinyl-chapters></div>
+      <button
+        type="button"
+        class="vinyl-main-btn"
+        aria-expanded="false"
+        aria-controls="vinyl-chapters-menu"
+        aria-label="展开故事章节目录"
+        data-vinyl-menu-toggle
+      >
+        <svg class="vinyl-disc" viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="12.5" fill="#18181B" stroke="#FAF8F3" stroke-width="1.5" />
+          <circle cx="14" cy="14" r="8" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+          <circle cx="14" cy="14" r="3.6" fill="#FFD23F" />
+          <circle cx="14" cy="14" r="1.2" fill="#18181B" />
+        </svg>
+        <div class="vinyl-meta">
+          <span class="vinyl-label-row">
+            <span class="vinyl-count" data-vinyl-count>01/10</span>
+            <span class="vinyl-label" data-vinyl-label>13:14 午休惊醒</span>
+          </span>
+          <span class="vinyl-bar"><span class="vinyl-fill" data-vinyl-fill></span></span>
+        </div>
+        <span class="vinyl-clock" data-vinyl-clock>13:14</span>
+      </button>
+      <span class="vinyl-divider" aria-hidden="true"></span>
+      <div class="vinyl-quick-exits">
+        <button type="button" class="vinyl-exit-btn vinyl-exit-btn--primary" data-open-recruiter="top">
+          简历 ↗
+        </button>
+        <button type="button" class="vinyl-exit-btn" data-open-recruiter="contact">
+          联系
+        </button>
+      </div>
+    </aside>
 
     <script>
       import '../scripts/hero.js';
+      import '../scripts/comic-proto.js';
+      import '../scripts/comic-toybox.js';
     </script>
   </body>
 </html>
-
-<style>
-  :global(html.is-recruiter),
-  :global(html.is-recruiter body) {
-    overflow: hidden;
-  }
-
-  .next {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: grid;
-    place-items: center;
-    padding: 96px var(--safe-x);
-    background-color: var(--bg-canvas);
-    background-image: radial-gradient(rgba(20, 21, 24, 0.05) 1px, transparent 1.2px);
-    background-size: 14px 14px;
-  }
-
-  .next-inner {
-    max-width: 68ch;
-    text-align: center;
-    display: grid;
-    gap: 12px;
-  }
-
-  .next-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.1em;
-    color: var(--ink-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .next-title {
-    font-family: var(--font-zh);
-    font-weight: 400;
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    line-height: 1.22;
-  }
-
-  .next-note {
-    font-size: 1rem;
-    color: var(--ink-secondary);
-  }
-
-  .next-proto-link {
-    margin-top: 12px;
-    justify-self: center;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 22px;
-    border-radius: var(--radius-pill);
-    background: var(--ink-primary);
-    color: var(--bg-surface);
-    font-family: var(--font-zh);
-    font-size: 1rem;
-    text-decoration: none;
-    transition: background 0.2s, transform 0.2s var(--ease-out);
-  }
-
-  .next-proto-link:hover {
-    background: var(--burst-yellow);
-    color: var(--ink-primary);
-    transform: translateY(-2px);
-  }
-</style>

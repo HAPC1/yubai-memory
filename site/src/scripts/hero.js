@@ -32,12 +32,22 @@ function playIntro() {
     return;
   }
   const pops = slots.map((s) => s.querySelector('[data-sticker-pop]'));
+  const titleChars = [...(title?.querySelectorAll('[data-hero-char]') ?? [])];
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  tl.from(nav, { y: -12, opacity: 0, duration: 0.36 }, 0)
-    .from(title, { y: 24, opacity: 0, duration: 0.52 }, 0.1)
-    .from(pops, { scale: 0.62, opacity: 0, duration: 0.38, ease: 'back.out(1.6)', stagger: 0.06 }, 0.32)
+  tl.from(nav, { y: -12, opacity: 0, duration: 0.36 }, 0);
+  if (titleChars.length > 0) {
+    tl.fromTo(
+      titleChars,
+      { yPercent: 108, opacity: 0, fontWeight: 300 },
+      { yPercent: 0, opacity: 1, fontWeight: 700, duration: 0.56, stagger: 0.024, ease: 'power3.out' },
+      0.08,
+    );
+  } else {
+    tl.from(title, { y: 24, opacity: 0, duration: 0.52 }, 0.1);
+  }
+  tl.from(pops, { scale: 0.62, opacity: 0, duration: 0.38, ease: 'back.out(1.6)', stagger: 0.06 }, 0.34)
     .from(cta, { y: 8, opacity: 0, duration: 0.28 }, 0.64)
-    .add(() => gsap.set([nav, title, ...pops, cta], { clearProps: 'transform' }));
+    .add(() => gsap.set([nav, title, ...titleChars, ...pops, cta], { clearProps: 'transform,fontWeight' }));
   root.classList.remove('anim-pending');
 }
 
@@ -203,95 +213,122 @@ function setupStickers() {
 
     if (reduced) return;
 
-    // 记录拖拽末速度，松手后在安全边界内柔和短距滑行并停留在拖放位置（不弹回、无复位按钮）
+    // 仅在桌面精确指针端按需初始化 Draggable，触屏端彻底不绑定拖拽以防与竖向滑屏冲突
+    let drag = null;
     let vx = 0;
     let vy = 0;
     let prevX = 0;
     let prevY = 0;
     let prevT = 0;
 
-    const [drag] = Draggable.create(btn, {
-      type: 'x,y',
-      bounds: dragBounds || hero,
-      edgeResistance: 0.88,
-      minimumMovement: 4,
-      dragClickables: true,
-      zIndexBoost: false,
-      onPress() {
-        floatTween?.pause();
-        gsap.killTweensOf(btn);
-        vx = 0;
-        vy = 0;
-        prevX = this.x;
-        prevY = this.y;
-        prevT = performance.now();
-      },
-      onDragStart() {
-        dragging = true;
-        suppressClick = true;
-        closeEgg();
-      },
-      onDrag() {
-        const now = performance.now();
-        const dt = Math.max(8, now - prevT);
-        vx = (this.x - prevX) / dt;
-        vy = (this.y - prevY) / dt;
-        prevX = this.x;
-        prevY = this.y;
-        prevT = now;
-      },
-      onRelease() {
-        dragging = false;
-        if (!this.isDragging) {
-          floatTween?.resume();
-          setTimeout(() => (suppressClick = false), 0);
-          return;
-        }
-        // 计算带安全边界约束的短阻尼微惯性落点，柔和停留在拖放处
-        const slideX = Math.max(-36, Math.min(36, vx * 95));
-        const slideY = Math.max(-36, Math.min(36, vy * 95));
-        let targetX = this.x + slideX;
-        let targetY = this.y + slideY;
-        if (dragBounds) {
-          const br = dragBounds.getBoundingClientRect();
-          const elr = btn.getBoundingClientRect();
-          const minDx = br.left - elr.left;
-          const maxDx = br.right - elr.right;
-          const minDy = br.top - elr.top;
-          const maxDy = br.bottom - elr.bottom;
-          targetX = this.x + Math.max(minDx, Math.min(maxDx, slideX));
-          targetY = this.y + Math.max(minDy, Math.min(maxDy, slideY));
-        }
+    const ensureDraggable = () => {
+      if (drag) return drag;
+      const [instance] = Draggable.create(btn, {
+        type: 'x,y',
+        bounds: dragBounds || hero,
+        edgeResistance: 0.88,
+        minimumMovement: 4,
+        dragClickables: true,
+        zIndexBoost: false,
+        onPress() {
+          floatTween?.pause();
+          gsap.killTweensOf(btn);
+          vx = 0;
+          vy = 0;
+          prevX = this.x;
+          prevY = this.y;
+          prevT = performance.now();
+        },
+        onDragStart() {
+          dragging = true;
+          suppressClick = true;
+          closeEgg();
+        },
+        onDrag() {
+          const now = performance.now();
+          const dt = Math.max(8, now - prevT);
+          vx = (this.x - prevX) / dt;
+          vy = (this.y - prevY) / dt;
+          prevX = this.x;
+          prevY = this.y;
+          prevT = now;
+        },
+        onRelease() {
+          dragging = false;
+          if (!this.isDragging) {
+            floatTween?.resume();
+            setTimeout(() => (suppressClick = false), 0);
+            return;
+          }
+          // 计算带安全边界约束的短阻尼微惯性落点，柔和停留在拖放处
+          const slideX = Math.max(-36, Math.min(36, vx * 95));
+          const slideY = Math.max(-36, Math.min(36, vy * 95));
+          let targetX = this.x + slideX;
+          let targetY = this.y + slideY;
+          if (dragBounds) {
+            const br = dragBounds.getBoundingClientRect();
+            const elr = btn.getBoundingClientRect();
+            const minDx = br.left - elr.left;
+            const maxDx = br.right - elr.right;
+            const minDy = br.top - elr.top;
+            const maxDy = br.bottom - elr.bottom;
+            targetX = this.x + Math.max(minDx, Math.min(maxDx, slideX));
+            targetY = this.y + Math.max(minDy, Math.min(maxDy, slideY));
+          }
 
-        gsap.to(btn, {
-          x: targetX,
-          y: targetY,
-          duration: 0.42,
-          ease: 'power3.out',
-          onComplete: () => floatTween?.resume(),
-        });
-        // 轻微触感压弹反馈
-        if (face) {
-          gsap.fromTo(
-            face,
-            { scale: 1.05 },
-            { scale: 1, duration: 0.36, ease: 'elastic.out(1, 0.65)', clearProps: 'scale' },
-          );
-        }
-      },
-    });
+          gsap.to(btn, {
+            x: targetX,
+            y: targetY,
+            duration: 0.42,
+            ease: 'power3.out',
+            onComplete: () => floatTween?.resume(),
+          });
+          // 轻微触感压弹反馈
+          if (face) {
+            gsap.fromTo(
+              face,
+              { scale: 1.05 },
+              { scale: 1, duration: 0.36, ease: 'elastic.out(1, 0.65)', clearProps: 'scale' },
+            );
+          }
+        },
+      });
+      drag = instance;
+      return drag;
+    };
 
     const syncDrag = () => {
       if (fine.matches) {
-        drag.enable();
-      } else {
+        ensureDraggable().enable();
+      } else if (drag) {
         drag.disable();
-        gsap.set(btn, { x: 0, y: 0 });
+        gsap.set(btn, { x: 0, y: 0, clearProps: 'touchAction' });
       }
     };
     syncDrag();
     fine.addEventListener('change', syncDrag);
   });
+
+  // 首屏入场后 1.35s 对 2 枚核心贴纸做一次轻量摇晃微引导（Affordance），提示可点击/可拖拽
+  if (!reduced && slots.length > 0) {
+    const hintTargets = slots
+      .filter((s) => s.dataset.sticker === 'clock' || s.dataset.sticker === 'sleepy')
+      .map((s) => s.querySelector('[data-sticker-pop]'))
+      .filter(Boolean);
+    if (hintTargets.length > 0) {
+      gsap.delayedCall(1.35, () => {
+        if (dragging || activeEggSlot || window.scrollY > 40) return;
+        hintTargets.forEach((el, idx) => {
+          gsap
+            .timeline({ delay: idx * 0.22 })
+            .to(el, { rotate: -5, y: -4, scale: 1.04, duration: 0.14, ease: 'power2.out' })
+            .to(el, { rotate: 4.5, y: -2, duration: 0.14, ease: 'power2.inOut' })
+            .to(el, { rotate: -2, duration: 0.12, ease: 'power2.inOut' })
+            .to(el, { rotate: 0, y: 0, scale: 1, duration: 0.22, ease: 'power2.out', clearProps: 'transform' });
+        });
+      });
+    }
+  }
 
   document.addEventListener('click', closeEgg);
   window.addEventListener('scroll', closeEgg, { passive: true });

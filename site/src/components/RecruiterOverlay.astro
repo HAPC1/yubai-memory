@@ -261,7 +261,7 @@ const { alwaysOpen = false } = Astro.props;
       </div>
       <div class="rc-drawer-foot">
         <span class="mono-mini">ESC / CLICK BACKDROP</span>
-        <span class="rc-hand">screen 01 · directory</span>
+        <span class="rc-hand">YUBAI · directory</span>
       </div>
     </aside>
   </div>
@@ -875,6 +875,16 @@ const { alwaysOpen = false } = Astro.props;
   .rc-liquid-btn.is-hovered .rc-liquid-label {
     color: var(--ink-primary);
   }
+  .rc-liquid-btn:active {
+    transform: scale(0.96);
+  }
+  .rc-liquid-btn.is-copied {
+    background: var(--burst-mint);
+    border-color: var(--ink-primary);
+  }
+  .rc-liquid-btn.is-copied .rc-liquid-label {
+    color: var(--ink-primary);
+  }
 
   /* 抽屉 */
   .rc-drawer-root {
@@ -1246,12 +1256,13 @@ const { alwaysOpen = false } = Astro.props;
       });
     });
 
-    // 4. Story 桌面静物轻柔轮换
+    // 4. Story 桌面静物轻柔轮换（浮层隐藏时休眠不空转）
     const propImgs = root.querySelectorAll<HTMLImageElement>('[data-rc-props] .prop-img');
     const propNote = root.querySelector<HTMLElement>('[data-rc-prop-note]');
     let propIdx = 0;
     if (propImgs.length > 1) {
       window.setInterval(() => {
+        if (root.hidden || document.hidden) return;
         propIdx = (propIdx + 1) % propImgs.length;
         propImgs.forEach((img, i) => img.classList.toggle('is-active', i === propIdx));
         if (propNote && stillLifeProps[propIdx]) propNote.textContent = stillLifeProps[propIdx].note;
@@ -1274,7 +1285,7 @@ const { alwaysOpen = false } = Astro.props;
       campus: { kicker: '04 · CAMPUS', title: '校园经历', meta: ['社团：[ 待填入 ]', '竞赛：校园智能体竞赛 · [ 待填入 ]'] },
       summary: { kicker: '05 · SELF-REVIEW', title: '个人评价', meta: ['执行力 / 自驱落地 / 审美洁癖 / [ 待填入 ]'] },
       education: { kicker: '06 · EDUCATION', title: '教育背景', meta: ['学校 / 专业：[ 待填入 ]', '年份：[ 待填入 ]'] },
-      contact: { kicker: 'CONTACT & PDF', title: '联系我 / 简历 PDF', meta: [`EMAIL：${emailValue}`, 'PHONE：[ 待填入 ]', 'PDF：[ 待填入 ]'], showCopy: true },
+      contact: { kicker: 'CONTACT & PDF', title: '联系我 / 简历 PDF', meta: [`EMAIL：${emailValue}`, 'PDF：[ 待填入 · 含完整联系方式 ]'], showCopy: true },
     };
 
     function openDrawer(key: string) {
@@ -1315,11 +1326,20 @@ const { alwaysOpen = false } = Astro.props;
       }
     }) as EventListener);
 
-    // 5B. 点击「01 个人特长」或「返回目录顶部」平滑滚入目标锚点（双滚动容器兼容，保留顶栏安全区）
+    // 5B. 点击目录格或「返回目录顶部」平滑滚入目标锚点（经历三类精准定位到对应站点）
+    const timelineKindMap: Record<string, string> = {
+      'recruiter-projects': 'project',
+      'recruiter-internship': 'internship',
+      'recruiter-campus': 'campus',
+    };
     root.querySelectorAll<HTMLElement>('[data-rc-scroll-to]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const targetId = btn.dataset.rcScrollTo;
+        if (targetId && timelineKindMap[targetId]) {
+          window.dispatchEvent(new CustomEvent('yubai:timeline-jump', { detail: { kind: timelineKindMap[targetId] } }));
+          return;
+        }
         if (targetId === 'recruiter-top') {
           if (!isStandalone && overlayScroller) {
             overlayScroller.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
@@ -1348,12 +1368,49 @@ const { alwaysOpen = false } = Astro.props;
     root.querySelector('[data-rc-drawer-close]')?.addEventListener('click', closeDrawer);
     drawerBackdrop?.addEventListener('click', closeDrawer);
 
-    // 6. 复制邮箱 Toast
+    // 6. 复制邮箱微交互闭环（Hover → Active 按压 → 剪贴板写入+降级 → 按钮勾选态 + Toast 提示）
     const toast = root.querySelector<HTMLElement>('[data-rc-toast]');
-    root.querySelector('[data-rc-copy]')?.addEventListener('click', () => {
-      navigator.clipboard?.writeText(emailValue).catch(() => {});
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-rc-copy]');
+    const copyLabel = copyBtn?.querySelector<HTMLElement>('.rc-liquid-label');
+    const defaultCopyText = copyLabel?.textContent || '一键复制邮箱 ↗';
+    let copyResetTimer = 0;
+
+    async function copyTextReliable(text: string): Promise<boolean> {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {
+        // fallback below
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    copyBtn?.addEventListener('click', async () => {
+      const ok = await copyTextReliable(emailValue);
+      copyBtn.classList.add('is-copied');
+      if (copyLabel) copyLabel.textContent = ok ? '✓ 已复制邮箱' : '请手动复制上方邮箱';
+      window.clearTimeout(copyResetTimer);
+      copyResetTimer = window.setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        if (copyLabel) copyLabel.textContent = defaultCopyText;
+      }, 1800);
+
       if (!toast) return;
-      toast.textContent = `已复制：${emailValue}`;
+      toast.textContent = ok ? `✓ 已复制邮箱至剪贴板：${emailValue}` : `请手动复制：${emailValue}`;
       gsap.killTweensOf(toast);
       gsap.fromTo(
         toast,
@@ -1363,7 +1420,7 @@ const { alwaysOpen = false } = Astro.props;
           y: 0,
           duration: 0.22,
           onComplete: () => {
-            gsap.to(toast, { opacity: 0, y: 8, duration: 0.25, delay: 1.5 });
+            gsap.to(toast, { opacity: 0, y: 8, duration: 0.25, delay: 1.6 });
           },
         }
       );

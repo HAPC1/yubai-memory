@@ -11,32 +11,32 @@ export const page13Data = {
     code: '13-A',
     badge: '6fps 抽帧震动',
     sfx: 'BZZZ—',
-    title: '桌面手机连环震动',
-    sub: '木桌角落 · 屏幕骤亮弹出一条提醒缩略',
+    title: '桌角手机狂震，主打一个已读不回',
+    sub: '谁大中午的夺命连环 call 啊……let me sleep bro。',
     notifTitle: '日程提醒 · 14:30 面试',
     notifTime: '13:14',
-    image: '/assets/shot-13a-phone-buzz-3d.jpg',
+    image: '/assets/shot-13a-phone-buzz-3d.webp',
   },
   center: {
     code: '13-B',
     badge: 'HERO 画面自然入框',
-    caption: '正午斜光 · 抱着枕头趴睡的桌面主视角',
+    caption: '午休就趴十分钟，trust me bro。',
   },
   right: {
     code: '13-C',
     badge: '2.5D 指针深景',
     sfx: 'TAP / SHOVE',
-    title: '迷糊瞥一眼，反手按掉',
-    sub: '「先滑掉……再眯五分钟就好……」',
-    image: '/assets/shot-13c-push-phone-3d.jpg',
+    title: '眼都没睁全，反手先划掉',
+    sub: '「5 more mins……天塌下来也别耽误我午睡。」',
+    image: '/assets/shot-13c-push-phone-3d.webp',
   },
   pillTopLeft: {
     tag: '13:14 · BUZZ',
-    text: '手机在桌角疯狂震动，屏幕弹出「14:30 面试」缩略通知……',
+    text: '什么东西一直在桌角震？困得我 CPU 直接休眠……',
   },
   pillBottomRight: {
     tag: 'DISMISS ->',
-    text: '半睁眼反手按掉通知，头又埋回枕头里。',
+    text: '反手划掉。主打一个松弛感（其实纯困）。',
   },
 };
 
@@ -44,33 +44,33 @@ export const page14Data = {
   topV: {
     code: '14-A',
     badge: '房间角落特写',
-    title: '正午斜光 · 窗台与书桌杂物',
-    sub: '黑胶唱片、未收的作品集草稿、滴答走动的座钟',
-    image: '/assets/v2/14A.jpg',
+    title: '安静得只剩座钟在滴答走',
+    sub: '太阳都斜照到黑胶墙上了……等会儿，画风怎么突然不对劲？',
+    image: '/assets/v2/14A.webp',
   },
   left: {
     code: '14-B',
     badge: '瞬间卡壳',
     sfx: 'WAIT…',
-    title: '大脑延迟 0.5 秒突然惊醒',
-    sub: '「等等……刚刚亮屏那串数字，是 13:14？！」',
-    image: '/assets/shot-14b-waking-grope-3d.jpg',
+    title: '不是哥们……大脑延迟 0.5 秒宕机',
+    sub: '「刚瞥见那行字，是不是写了两点半？！」',
+    image: '/assets/shot-14b-waking-grope-3d.webp',
   },
   right: {
     code: '14-C',
     badge: '猛然抬头',
     sfx: 'SNAP!!',
-    title: '一把掀开枕头猛抬头',
-    sub: '眼镜滑到鼻梁一半，反手捞向桌边手机',
-    image: '/assets/shot-05-wake-shock-3d.jpg',
+    title: '完了，I’m cooked！！',
+    sub: '一秒红温彻底清醒，眼镜都甩到鼻尖上了！',
+    image: '/assets/shot-05-wake-shock-3d.webp',
   },
   pillLeft: {
     tag: 'HOLD ON…',
-    text: '等等……刚才按掉的通知，写的是今天下午两点半？！',
+    text: '不是哥们，我刚才顺手划掉的不会是今天面试提醒吧？！',
   },
   pillRight: {
-    tag: 'SNAP UP!',
-    text: '猛然抬头抓过手机——眼镜直接滑到鼻梁一半。',
+    tag: 'COOKED!!',
+    text: 'We are SO cooked！！已经 13:14 了！！',
   },
 };
 
@@ -79,20 +79,20 @@ export const page14Phone = {
   date: '周六 · 正午午休',
   app: '日程提醒 · 紧急',
   heading: '14:30 面试',
-  detail: '距开始仅剩 76 分钟 · 通勤 40 分钟 + 整理作品集资料',
+  detail: '只剩 76 分钟 · 坐地铁就要 40 分钟，汗流浃背了老弟！',
   alertBanner: '14:30 INTERVIEW · 76 MIN LEFT!',
-  pillTopRight: '13:14 // 距离 14:30 面试只剩 76 分钟!!',
-  pillBottomLeft: '换衣服 + 找眼镜 + 带齐 4 份纸质资料 + 赶地铁……',
+  pillTopRight: '13:14 // 离面试只剩 76 分钟，正式开启出门 Any% 速通！',
+  pillBottomLeft: '地铁 40 分钟，留给我收拾的时间只剩半小时，CPU 干烧了……',
 };
 
 export const page15Data = {
   left: {
     code: '15-A',
-    badge: '2D 漫画分镜 · 收拾东西',
+    badge: '收拾东西',
     sfx: 'GRAB ALL!!',
-    title: '狂扫桌面 · 4 份资料全塞进包',
-    sub: 'iPad、15¢ 耳机、JOJO 帆布包、4 份色标纸质作品集一把捞起',
-    image: '/assets/v2/15A.jpg',
+    title: '别问，问就是全塞进包！',
+    sub: 'iPad、耳机、四份资料一把端——主打一个高效（其实全靠乱塞）。',
+    image: '/assets/v2/15A.webp',
     checklist: [
       { label: '01 实习经历', color: 'cobalt' },
       { label: '02 项目经历', color: 'yellow' },
@@ -102,12 +102,12 @@ export const page15Data = {
   },
   right: {
     code: '15-B',
-    badge: '3D 画风动作分镜位',
-    hudTop: 'REC ● 24FPS // 3D MOTION KEYFRAME',
-    title: '扑倒抢救 4 份文件 · 衔接三渲二特写',
-    sub: 'Stylized 3D 潮玩质感试看图已接入，紧接下方 P5R 总攻击式三渲二大特写',
-    ctaTag: 'NEXT BEAT -> P5R 3D→2D ALL-OUT CUT-IN',
-    image: '/assets/v2/15B.jpg',
+    badge: '扑倒抢救',
+    hudTop: '13:24 // MIDAIR CATCH',
+    title: '别飞啊！我昨晚肝到两点排的版！！',
+    sub: '真·天女散花，一张都不能踩脏，aura 差点清零！',
+    ctaTag: '13:24 · 先把四张纸捞回来 ↓',
+    image: '/assets/v2/15B.webp',
   },
 };
 
@@ -124,9 +124,9 @@ export const preMindscapeSpread = {
     code: 'PRE-01',
     badge: '椅子顶开',
     sfx: 'SKRRT!',
-    title: '椅子猛然向后滑开',
-    sub: '膝盖顶开深木椅背，滚轮在地板擦出急响。',
-    image: '/assets/v2/PRE01.jpg',
+    title: '椅子先不管了，顶开！',
+    sub: '滚轮在地板上滑出去老远，顾不上摆正了。',
+    image: '/assets/v2/PRE01.webp',
     placeholder: {
       filename: 'shot-pre-01-chair-kick-3d.jpg',
       ratio: '16:9',
@@ -139,9 +139,9 @@ export const preMindscapeSpread = {
     code: 'PRE-02',
     badge: '门后挂钩',
     sfx: 'SWAY—',
-    title: '伸手直扑门后 JOJO 帆布包',
-    sub: '白色漫画印花帆布包在木门挂钩上被一把拽起。',
-    image: '/assets/v2/PRE02.jpg',
+    title: '门后那个帆布包，扯下来！',
+    sub: '还好昨晚顺手挂在门后了，省得满屋翻。',
+    image: '/assets/v2/PRE02.webp',
     placeholder: {
       filename: 'shot-pre-02-door-tote-3d.jpg',
       ratio: '16:9',
@@ -152,11 +152,11 @@ export const preMindscapeSpread = {
   },
   main: {
     code: 'PRE-03',
-    badge: '影画前置 · 全身冲刺',
+    badge: '全身冲刺',
     sfx: 'DASH!!',
-    title: '看清时间弹射起身，全速冲向房门',
-    sub: '从书桌旁猛地弹射起身冲向左侧木门抓包——紧接下方 2D 绝区零影画自我介绍。',
-    image: '/assets/v2/PRE03.jpg',
+    title: 'Time to lock in！一秒钟都耗不起',
+    sub: '脑子已经切到面试频道了，腿先跑起来再说！',
+    image: '/assets/v2/PRE03.webp',
     placeholder: {
       filename: 'shot-pre-mindscape-fullbody-3d.jpg',
       ratio: '16:9',
@@ -189,8 +189,8 @@ export const p13MicroInset: MicroInsetSpec = {
   code: '13-D',
   badge: '屏亮特写',
   title: '13:14 · 3 MISSED',
-  sub: '桌角手机屏骤亮弹跳，震动传到枕边',
-  image: '/assets/v2/13D.jpg',
+  sub: '又震了，连震三遍了……',
+  image: '/assets/v2/13D.webp',
   placeholder: {
     filename: 'shot-13d-screen-glint-2d.jpg',
     ratio: '4:3',
@@ -199,7 +199,7 @@ export const p13MicroInset: MicroInsetSpec = {
     badge: '画中画小格',
   },
   backNote: {
-    kicker: 'BEHIND THE PANEL // 13-D',
+    kicker: 'BEHIND THE SCENE',
     heading: 'Hero 单图变形入框与视觉锚点',
     detail: '用 14 顶点 CSS polygon 与 SVG S 形曲线同步插值，让首屏自然收进中央梯形，避免切换割裂感。',
     tech: ['GSAP Scrub', '14-Pt Morph', 'SVG Spine'],
@@ -212,8 +212,8 @@ export const p14MicroInset: MicroInsetSpec = {
   code: '14-D',
   badge: '镜片骤亮',
   title: 'PUPIL SNAP',
-  sub: '看清时间瞬间，银框镜片闪过冷白反光',
-  image: '/assets/v2/14D.jpg',
+  sub: '等等，这串数字不对劲！',
+  image: '/assets/v2/14D.webp',
   placeholder: {
     filename: 'shot-14d-glasses-flash-2d.jpg',
     ratio: '4:3',
@@ -222,10 +222,10 @@ export const p14MicroInset: MicroInsetSpec = {
     badge: '画中画小格',
   },
   backNote: {
-    kicker: 'BEHIND THE PANEL // 14-D',
+    kicker: 'BEHIND THE SCENE',
     heading: '闪电折线裂口 × 60fps 压暗层',
     detail: '用 objectBoundingBox 归一化闪电路径确保任意分辨率零错位，同时用轻量暗角层替代实时 blur 保持高帧率。',
-    tech: ['Zigzag Clip', '60fps Scrim', '2D Cut-In'],
+    tech: ['Zigzag Clip', '60fps Scrim', 'Comic Cut-In'],
     recruiterTarget: 'skills',
     recruiterLabel: '查看技术栈 ↗',
   },
@@ -235,8 +235,8 @@ export const beatsMicroInset: MicroInsetSpec = {
   code: 'BEAT-04',
   badge: '视线锁桌',
   title: '13:16 · 74 MIN',
-  sub: '目光锁定书桌上的学历档案与贴纸 iPad',
-  image: '/assets/v2/BEAT04.jpg',
+  sub: '档案、iPad、耳机——都在桌上了',
+  image: '/assets/v2/BEAT04.webp',
   placeholder: {
     filename: 'shot-beat-04-eye-lock-2d.jpg',
     ratio: '1:1',
@@ -245,7 +245,7 @@ export const beatsMicroInset: MicroInsetSpec = {
     badge: '画中画小格',
   },
   backNote: {
-    kicker: 'BEHIND THE PANEL // BEAT-04',
+    kicker: 'BEHIND THE SCENE',
     heading: '跨组件道具遮挡引导视线',
     detail: '让贴纸 iPad 直接跨出分镜底边压向下一屏桌面，把两段独立交互粘成同一间卧室的连续空间。',
     tech: ['Pop-Out Layer', '2.5D Gaze', 'Spatial Link'],
@@ -258,9 +258,9 @@ export const rushMicroInset: MicroInsetSpec = {
   code: 'RUSH-04',
   badge: '绊脚瞬间',
   sfx: 'SNAG!',
-  title: '没系紧的鞋带勾住了另一只鞋',
-  sub: '重心骤失——整个人向前扑倒！',
-  image: '/assets/v2/RUSH04.jpg',
+  title: '鞋带勾住了另一只鞋！',
+  sub: '惨了，这下稳不住了——！',
+  image: '/assets/v2/RUSH04.webp',
   placeholder: {
     filename: 'shot-rush-04-shoelace-trip-2d.jpg',
     ratio: '4:3',
@@ -269,7 +269,7 @@ export const rushMicroInset: MicroInsetSpec = {
     badge: '画中画小格',
   },
   backNote: {
-    kicker: 'BEHIND THE PANEL // RUSH-04',
+    kicker: 'BEHIND THE SCENE',
     heading: '落叶式跨格飞纸串联动态',
     detail: '借鉴经典黑白漫画落叶跨格手法，4 张透明纸随滚动掠过闪电裂口，将拿包、穿鞋、摔倒连成一气呵成的动势。',
     tech: ['Cross-Panel Motion', 'Scroll Scrub', 'Comedy Beat'],
@@ -282,8 +282,8 @@ export const p15MicroInset: MicroInsetSpec = {
   code: '15-C',
   badge: '纸张腾空',
   title: '4 SHEETS IN AIR',
-  sub: '四色角标简历在半空呈扇形散开',
-  image: '/assets/v2/15C.jpg',
+  sub: '全飞起来了！一张别落地上！',
+  image: '/assets/v2/15C.webp',
   placeholder: {
     filename: 'shot-15c-papers-midair-2d.jpg',
     ratio: '4:3',
@@ -292,10 +292,10 @@ export const p15MicroInset: MicroInsetSpec = {
     badge: '画中画小格',
   },
   backNote: {
-    kicker: 'BEHIND THE PANEL // 15-C',
+    kicker: 'BEHIND THE SCENE',
     heading: '3D 潮玩质感 × 2D 网点双轨',
-    detail: '左侧用 2D 网点与手忙脚乱道具堆叠信息，右侧预留 3D 动作视频槽，随时支持替换为 1–3 秒循环短片。',
-    tech: ['3D PBR × 2D', 'Video-Ready Slot', 'S-Curve Gutter'],
+    detail: '左侧用网点质感与错层道具堆叠临场混乱感，右侧以倾斜广角定格扑倒抢救文件的瞬间张力。',
+    tech: ['3D × 2D Blend', 'Depth Parallax', 'S-Curve Gutter'],
     recruiterTarget: 'projects',
     recruiterLabel: '查看代表作品 ↗',
   },
@@ -306,8 +306,8 @@ export const exitMicroInsets: { knob: MicroInsetSpec; emptyRoom: MicroInsetSpec 
     code: 'END-A',
     badge: '握紧门把',
     title: '14:28 · READY',
-    sub: '右手稳稳压下玄关门把',
-    image: '/assets/v2/ENDA.jpg',
+    sub: '手搭上门把，深吸一口气',
+    image: '/assets/v2/ENDA.webp',
     placeholder: {
       filename: 'shot-exit-hand-knob-3d.jpg',
       ratio: '4:3',
@@ -316,7 +316,7 @@ export const exitMicroInsets: { knob: MicroInsetSpec; emptyRoom: MicroInsetSpec 
       badge: '拍立得小格',
     },
     backNote: {
-      kicker: 'BEHIND THE PANEL // END-A',
+      kicker: 'BEHIND THE SCENE',
       heading: '双模式互通：叙事 × 效率兼得',
       detail: '访客可完整玩完屋内漫画，也可通过拾取胶囊或画中画背面一键直达 RECRUITER 极速视图。',
       tech: ['Dual Mode', 'Campus & Craft', 'A11y Focus'],
@@ -326,10 +326,10 @@ export const exitMicroInsets: { knob: MicroInsetSpec; emptyRoom: MicroInsetSpec 
   },
   emptyRoom: {
     code: 'END-B',
-    badge: '空房间回望',
+    badge: '空房间',
     title: 'LOOP // EMPTY ROOM',
-    sub: '同机位空房间，首尾闭环彩蛋',
-    image: '/assets/v2/ENDB.jpg',
+    sub: '人已经出门了，房间重新安静下来',
+    image: '/assets/v2/ENDB.webp',
     placeholder: {
       filename: 'hero-end-room.webp',
       ratio: '16:9',
@@ -338,7 +338,7 @@ export const exitMicroInsets: { knob: MicroInsetSpec; emptyRoom: MicroInsetSpec 
       badge: '闭环彩蛋',
     },
     backNote: {
-      kicker: 'BEHIND THE PANEL // END-B',
+      kicker: 'BEHIND THE SCENE',
       heading: '同机位空房间 · 首尾闭环',
       detail: '从正午趴睡满桌杂物到人已出门的静谧空桌，时间用完了，但人赶上了。',
       tech: ['Visual Loop', 'Storytelling', 'Self Review'],
@@ -358,14 +358,14 @@ export interface ToyboxStickerItem {
 }
 
 export const toyboxCatalog: ToyboxStickerItem[] = [
-  { id: 'st-hp', kind: 'prop', label: '15¢ 耳机', src: '/assets/prop-headphones-15c.png' },
-  { id: 'st-tote', kind: 'prop', label: 'JOJO 帆布包', src: '/assets/prop-tote-jojo.png' },
-  { id: 'st-ipad', kind: 'prop', label: '贴纸 iPad', src: '/assets/prop-ipad-stickers.png' },
-  { id: 'st-badge', kind: 'prop', label: 'MBAC 工牌', src: '/assets/prop-badge-mbac.png' },
-  { id: 'st-p1', kind: 'prop', label: '蓝标文件', src: '/assets/prop-paper-sheet-1.png' },
-  { id: 'st-p2', kind: 'prop', label: '红标文件', src: '/assets/prop-paper-sheet-2.png' },
-  { id: 'st-p3', kind: 'prop', label: '黄标文件', src: '/assets/prop-paper-sheet-3.png' },
-  { id: 'st-p4', kind: 'prop', label: '绿标文件', src: '/assets/prop-paper-sheet-4.png' },
+  { id: 'st-hp', kind: 'prop', label: '15¢ 耳机', src: '/assets/prop-headphones-15c.webp' },
+  { id: 'st-tote', kind: 'prop', label: 'JOJO 帆布包', src: '/assets/prop-tote-jojo.webp' },
+  { id: 'st-ipad', kind: 'prop', label: '贴纸 iPad', src: '/assets/prop-ipad-stickers.webp' },
+  { id: 'st-badge', kind: 'prop', label: 'MBAC 工牌', src: '/assets/prop-badge-mbac.webp' },
+  { id: 'st-p1', kind: 'prop', label: '蓝标文件', src: '/assets/prop-paper-sheet-1.webp' },
+  { id: 'st-p2', kind: 'prop', label: '红标文件', src: '/assets/prop-paper-sheet-2.webp' },
+  { id: 'st-p3', kind: 'prop', label: '黄标文件', src: '/assets/prop-paper-sheet-3.webp' },
+  { id: 'st-p4', kind: 'prop', label: '绿标文件', src: '/assets/prop-paper-sheet-4.webp' },
   { id: 'sfx-wake', kind: 'badge', label: '13:14!!', text: '13:14!!', tone: 'alert' },
   { id: 'sfx-batt', kind: 'badge', label: '4% BATT', text: '4% BATT ⚡', tone: 'lime' },
   { id: 'sfx-sleepy', kind: 'badge', label: 'SLEEPY', text: 'Zzz… SLEEPY', tone: 'cobalt' },
@@ -375,22 +375,22 @@ export const toyboxCatalog: ToyboxStickerItem[] = [
 ];
 
 export const xraySectionNotes: Record<string, { tag: string; thought: string }> = {
-  p13: { tag: '2D X-RAY // P13', thought: '「再睡五分钟真的不会迟到……吧？」（实际已震第 3 遍）' },
-  p14: { tag: '2D X-RAY // P14', thought: '「13:14 减去 14:30 等于——完蛋！通勤就要四十分钟！！」' },
-  'pre-ms': { tag: '2D X-RAY // ACT 1.5', thought: '「椅子先不管了！帆布包挂钩别卡住啊！！」' },
-  mindscape: { tag: '2D X-RAY // MINDSCAPE', thought: '「绝区零影画显影中：22 岁交互×前端双修创作者，细节强迫症。」' },
-  beats: { tag: '2D X-RAY // ACT 2.5', thought: '「眼镜推正！大脑进入 120% 极速推进模式。」' },
+  p13: { tag: '2D X-RAY // 13:14', thought: '「再睡五分钟真的不会迟到……吧？」（实际已震第 3 遍）' },
+  p14: { tag: '2D X-RAY // WAKE UP', thought: '「13:14 减去 14:30 等于——完蛋！通勤就要四十分钟！！」' },
+  'pre-ms': { tag: '2D X-RAY // DASH', thought: '「椅子先不管了！帆布包挂钩别卡住啊！！」' },
+  mindscape: { tag: '2D X-RAY // MINDSCAPE', thought: '「影画记忆显影中：交互 × 前端双修创作者，细节控。」' },
+  beats: { tag: '2D X-RAY // FOCUS', thought: '「眼镜推正！大脑进入 120% 极速推进模式。」' },
   desk: { tag: '2D X-RAY // DESK', thought: '「学历档案 + 贴纸 iPad + 15¢ 耳机——全部是我的实战装备。」' },
   rush: { tag: '2D X-RAY // RUSH', thought: '「左脚鞋带！我就知道出门前应该系一下鞋带的——！」' },
-  p15: { tag: '2D X-RAY // P15', thought: '「这里之后换成 1–3 秒 3D 循环短片，显影镜照上去照样 60fps 黑白网点化！」' },
+  p15: { tag: '2D X-RAY // MIDAIR', thought: '「满屋子飞舞的履历纸——每一张都不能落下！」' },
   exit: { tag: '2D X-RAY // FINALE', thought: '「四份履历都在包里。推开门，14:30 面试我来了。」' },
-  bridge: { tag: '2D X-RAY // BRIDGE', thought: '「从漫画切回呼吸留白：黄蓝双线在这里归中，带你走进完整的简历档案。」' },
-  evolution: { tag: '2D X-RAY // NEXT CHAPTER', thought: '「黄蓝双线并未截断——门外通勤、面试现场与未来实验都能直接沿着这里继续生长。」' },
+  bridge: { tag: '2D X-RAY // INTERMISSION', thought: '「从漫画切回呼吸留白：黄蓝双线在这里归中，带你走进完整的简历档案。」' },
+  evolution: { tag: '2D X-RAY // NEXT CHAPTER', thought: '「黄蓝双线并未截断——门外通勤、面试现场与未来实验都在继续生长。」' },
 };
 
 export const page16Finisher = {
-  code: 'MINDSCAPE CINEMA // 绝区零影画节点交互（01–04）',
-  image: '/assets/v2/MINDSCAPE.jpg',
+  code: 'MINDSCAPE CINEMA // 记忆影画 01–04',
+  image: '/assets/v2/MINDSCAPE.webp',
   targetPlaceholder: {
     filename: 'shot-mindscape-intro-2d.jpg',
     ratio: '16:9',
@@ -445,7 +445,7 @@ export const mindscapeNodes: MindscapeNode[] = [
       '追求「翻开一本实体潮玩设定集」的触感与微阻尼反馈',
       '拒绝为了炫技而遮挡正文，所有动效服务于阅读节奏',
     ],
-    tags: ['Editorial', 'Tactile UI', 'ZZZ Inspired'],
+    tags: ['Editorial', 'Tactile UI', 'High Contrast'],
   },
   {
     id: 'status',
@@ -482,12 +482,12 @@ export const mindscapeNodes: MindscapeNode[] = [
 export const postMindscapeBeats = [
   {
     code: 'BEAT 01',
-    badge: '动作微调',
+    badge: '推正眼镜',
     sfx: 'CLICK',
-    title: '扶正滑落的银框眼镜',
-    sub: '食指把歪在鼻梁一半的金属镜框推回正位，视野瞬间清晰。',
+    title: '眼镜一推，正式 Lock In',
+    sub: '呼——别慌，优势在我，情绪稳定（装的）。',
     tone: 'cobalt' as const,
-    image: '/assets/v2/BEAT01.jpg',
+    image: '/assets/v2/BEAT01.webp',
     placeholder: {
       filename: 'shot-beat-01-adjust-glasses-3d.jpg',
       ratio: '16:9',
@@ -500,10 +500,10 @@ export const postMindscapeBeats = [
     code: 'BEAT 02',
     badge: '二次确认',
     sfx: 'GLARE!',
-    title: '再看一眼手机确认没看错',
-    sub: '屏幕刺眼地写着「13:14 · 14:30 面试」——不是做梦，真的只剩 76 分钟！',
+    title: '再看一眼，求求是我在做梦',
+    sub: '13:14，14:30 面试。行，no cap，真就剩 76 分钟。',
     tone: 'alert' as const,
-    image: '/assets/v2/BEAT02.jpg',
+    image: '/assets/v2/BEAT02.webp',
     placeholder: {
       filename: 'shot-beat-02-recheck-phone-3d.jpg',
       ratio: '16:9',
@@ -514,12 +514,12 @@ export const postMindscapeBeats = [
   },
   {
     code: 'BEAT 03',
-    badge: '视线切换',
+    badge: '锁定书桌',
     sfx: 'WHOOSH!',
-    title: '猛地转头看向书桌',
-    sub: '目光扫过桌上的学历资料、贴纸 iPad 与耳机——进入第一人称桌面整理！',
+    title: '装备都在桌上吧？速速清点！',
+    sub: '成绩单、iPad、耳机……还好没乱扔，这波不亏。',
     tone: 'yellow' as const,
-    image: '/assets/v2/BEAT03.jpg',
+    image: '/assets/v2/BEAT03.webp',
     placeholder: {
       filename: 'shot-beat-03-turn-to-desk-3d.jpg',
       ratio: '16:9',
@@ -531,8 +531,8 @@ export const postMindscapeBeats = [
 ];
 
 export const deskExploreData = {
-  narrativeTop: '视线扫向书桌——按住右侧「HOLD & MOVE」移动手掌，检查教育背景与技能装备（可直达 RECRUITER 对应栏目）。',
-  bgImage: '/assets/v2/DESK.jpg',
+  narrativeTop: '按住右边「HOLD & MOVE」帮我清点一下桌面——左边是学历档案，右边是我常用的 iPad 和耳机。',
+  bgImage: '/assets/v2/DESK.webp',
   bgPlaceholder: {
     filename: 'shot-desk-first-person-bg.jpg',
     ratio: '16:9',
@@ -550,7 +550,7 @@ export const deskExploreData = {
       accent: 'cobalt' as const,
       x: 24,
       y: 44,
-      propImage: '/assets/prop-paper-sheet-1.png',
+      propImage: '/assets/prop-paper-sheet-1.webp',
       propLabel: '学历档案 & 成绩单',
       school: '数字媒体艺术 / 人机交互方向（本科 / 2021–2025）',
       highlights: [
@@ -569,7 +569,7 @@ export const deskExploreData = {
       accent: 'yellow' as const,
       x: 72,
       y: 48,
-      propImage: '/assets/prop-ipad-stickers.png',
+      propImage: '/assets/prop-ipad-stickers.webp',
       propLabel: '贴纸 iPad & 15¢ 耳机',
       school: '全链路落地能力：从分镜概念到高帧率前端交付',
       highlights: [
@@ -586,20 +586,20 @@ export const rushTrioData = {
   panels: [
     {
       code: 'RUSH 01',
-      badge: '拿资料 · 拿电脑',
+      badge: '装包',
       sfx: 'SWEEP!',
-      title: '狂扫桌面：4 份资料 + iPad 全塞进包',
-      sub: '抓起贴满贴纸的 iPad、15¢ 耳机与 4 份色标纸质资料，一把塞进 JOJO 帆布包。',
-      image: '/assets/v2/RUSH01.jpg',
+      title: '桌面一扫而空，全塞进帆布包',
+      sub: 'iPad 塞进去、耳机挂好、四份纸质资料也齐了——走！',
+      image: '/assets/v2/RUSH01.webp',
       placeholder: undefined,
     },
     {
       code: 'RUSH 02',
-      badge: '玄关穿鞋',
+      badge: '穿鞋',
       sfx: 'STOMP!',
-      title: '单脚踩鞋，手抓门把准备冲门',
-      sub: '一脚刚踩进黑色运动鞋，肩挎鼓囊囊的帆布包，重心前倾跨向玄关地垫。',
-      image: '/assets/v2/RUSH02.jpg',
+      title: '单脚踩进鞋里，顺手摸门把',
+      sub: '鞋带好像有点松？算了来不及弯腰系了，先冲出门再说！',
+      image: '/assets/v2/RUSH02.webp',
       placeholder: {
         filename: 'shot-rush-02-shoes-3d.jpg',
         ratio: '16:9',
@@ -610,17 +610,17 @@ export const rushTrioData = {
     },
     {
       code: 'RUSH 03',
-      badge: '失衡摔倒',
+      badge: '绊倒',
       sfx: 'CRASH!!',
-      title: '脚下一滑扑倒！4 份资料扇形飞散',
-      sub: '鞋带没系紧一脚绊倒，帆布包在半空甩开——4 份关键履历瞬间撒满地板！',
-      image: '/assets/shot-03-trip-fall-3d.jpg',
+      title: '……这鞋带纯纯在演我！！',
+      sub: '左脚一勾直接平地摔，包里四份资料全给我甩飞——人麻了！',
+      image: '/assets/shot-03-trip-fall-3d.webp',
       placeholder: undefined,
     },
   ],
 };
 
-export const pickupBgImage = '/assets/v2/PICKUP.jpg';
+export const pickupBgImage = '/assets/v2/PICKUP.webp';
 
 export const pickupBgPlaceholder = {
   filename: 'shot-pickup-4papers-3d.jpg',
@@ -678,9 +678,9 @@ export const exitEndData = {
     code: 'FINAL 01',
     badge: '拾齐起身',
     sfx: 'ZIP!',
-    title: '拍拍灰站起身，拎紧 JOJO 帆布包',
-    sub: '4 份资料全部塞回包里，深吸一口气，右手搭上玄关木门把手。',
-    image: '/assets/v2/FINAL01.jpg',
+    title: 'We are SO back！包拎稳了',
+    sub: '实习、项目、校园、自评——四份全齐，刚刚那跤就当无事发生。',
+    image: '/assets/v2/FINAL01.webp',
     placeholder: {
       filename: 'shot-exit-standup-3d.jpg',
       ratio: '16:9',
@@ -691,11 +691,11 @@ export const exitEndData = {
   },
   walkOut: {
     code: 'FINAL 02 // DOOR OPEN',
-    badge: '门口迎光收尾',
+    badge: '推门出门',
     sfx: 'CLICK —',
-    title: '推开房门迎向门缝暖光——屋内章节暂告一段落',
-    sub: '房门在身后轻轻合上，黄蓝双线向下延展至留白空屏，引导进入简历模式。',
-    image: '/assets/v2/FINAL02.jpg',
+    title: '门推开了，外头太阳正好',
+    sub: '14:30 的面试，let’s cook！',
+    image: '/assets/v2/FINAL02.webp',
     placeholder: {
       filename: 'shot-exit-door-end-3d.jpg',
       ratio: '16:9',
@@ -707,12 +707,12 @@ export const exitEndData = {
 };
 
 export const recruiterBridgeData = {
-  stageLabel: 'BRIDGE · 留白呼吸空屏 → 进入简历模式',
-  kicker: 'EPILOGUE // INTERMISSION',
+  stageLabel: '推门进入简历',
+  kicker: 'EPILOGUE // LET’S COOK',
   timeStamp: '14:30 READY',
-  title: '屋内故事先到这里',
-  titleAccent: '推开门，进入简历模式',
-  lead: '从 13:14 惊醒到收齐 4 份档案出门，屋内故事暂告一段落。点击下方直接打开 RECRUITER 极速档案，黄蓝双线在此留白待续。',
+  title: '门外的路先交给我速通',
+  titleAccent: '这里直接看我的简历',
+  lead: '刚才天女散花的四份资料已经全捞回来了。点下面，30 秒看完我的能力、项目和经历。',
   primaryCta: {
     label: '进入 RECRUITER 简历模式',
     target: 'top',
@@ -720,9 +720,9 @@ export const recruiterBridgeData = {
   quickLinks: [
     { label: '直达 3D 能力魔方', target: 'strengths-intro', kind: 'recruiter' as const },
     { label: '独立简历全页', href: '/recruiter/', kind: 'link' as const },
-    { label: '回到首屏重看', href: '#hero', kind: 'anchor' as const },
+    { label: '回到首屏重看', href: '#top', kind: 'anchor' as const },
   ],
-  continueCue: 'TO BE CONTINUED · 黄蓝双线待续',
+  continueCue: 'TO BE CONTINUED · 14:30 INTERVIEW',
 };
 
 export type EvolutionTrack = 'yellow' | 'blue' | 'dual';

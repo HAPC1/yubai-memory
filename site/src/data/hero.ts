@@ -24,8 +24,8 @@ export const hero = {
   titleWord: 'INTERVIEW',
   srSummary: '正午午睡，14:30 面试。滚动唤醒故事。',
   cta: 'Scroll to wake',
-  bg: { src: '/assets/v2/13B.jpg', width: 1600, height: 900 },
-  fg: { src: '/assets/v2/hero-fg-13b.png', width: 1600, height: 900 },
+  bg: { src: '/assets/v2/13B.webp', width: 1600, height: 900 },
+  fg: { src: '/assets/v2/hero-fg-13b.webp', width: 1600, height: 900 },
 };
 
 export type StickerId = 'starburst' | 'polaroid' | 'sleepy' | 'clock' | 'battery';

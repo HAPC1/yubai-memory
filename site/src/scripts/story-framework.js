@@ -75,6 +75,22 @@ function setupStageGaze() {
       });
     });
   });
+
+  // 触屏/移动端等价交互：用居中视口带 IntersectionObserver 自动高亮当前正在阅读的漫画分镜框
+  if (!fineDesktop.matches) {
+    const touchPanels = [...document.querySelectorAll('[data-gaze-panel]')];
+    if (touchPanels.length > 0) {
+      const focusIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-touch-focused', entry.isIntersecting);
+          });
+        },
+        { rootMargin: '-24% 0px -24% 0px', threshold: 0.15 },
+      );
+      touchPanels.forEach((p) => focusIo.observe(p));
+    }
+  }
 }
 
 function setupSkillLightScan() {

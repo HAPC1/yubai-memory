@@ -6,7 +6,7 @@ interface Props {
   storyHref?: string;
 }
 
-const { mode = 'story', storyHref = '/comic-proto/' } = Astro.props;
+const { mode = 'story', storyHref = '/' } = Astro.props;
 const isRecruiterInit = mode === 'recruiter';
 ---
 
@@ -61,6 +61,7 @@ const isRecruiterInit = mode === 'recruiter';
 
 <script>
   import '../scripts/site-mode.js';
+  import '../scripts/text-motion.js';
 </script>
 
 <style>

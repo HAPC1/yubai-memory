@@ -4,6 +4,14 @@
    ========================================================= */
 
 @font-face {
+  font-family: 'Clash Grotesk';
+  src: url('/fonts/clash-grotesk/clash-grotesk-var.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'HAPC Vinyl';
   src: url('/fonts/hapc/hapc-vinyl.woff2') format('woff2');
   font-weight: 800;
@@ -25,6 +33,9 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  size-adjust: 95%;
+  ascent-override: 92%;
+  descent-override: 22%;
 }
 
 @font-face {
@@ -57,16 +68,21 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  size-adjust: 94%;
+  ascent-override: 92%;
+  descent-override: 22%;
 }
 
 :root {
-  /* 板块 1 · 绝区零（ZZZ）官网潮玩浅灰 × 低饱和动漫配色 */
+  /* 板块 1 · 绝区零（ZZZ）官网潮玩浅灰 × 低饱和动漫配色（WCAG AA/AAA 对比度校准） */
   --bg-canvas: #ECEEEF;
   --bg-surface: #FFFFFF;
   --ink-display-light: #F7F8FA;
   --ink-primary: #141518;
-  --ink-secondary: #5F6570;
-  --line-editorial: rgba(20, 21, 24, 0.12);
+  --ink-secondary: #4A505B;
+  --ink-muted: #555B66;
+  --ink-on-yellow: #141518;
+  --line-editorial: rgba(20, 21, 24, 0.14);
 
   /* 低饱和动漫潮玩柔和辅色（雾蓝 / 薄荷 / 车漆暖白 / 丁香 / 妮可粉） */
   --pastel-mist: #DCE4EC;
@@ -89,7 +105,7 @@
   --spine-ink: #141518;
 
   /* 板块 2 · 字体 */
-  --font-display: 'HAPC Vinyl', 'Space Grotesk', sans-serif;
+  --font-display: 'Clash Grotesk', 'ChillRoundF', 'Space Grotesk', sans-serif;
   --font-ui: 'Space Grotesk', 'ChillRoundF', sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
   --font-zh: 'ChillRoundF', 'Space Grotesk', sans-serif;
@@ -149,6 +165,13 @@ body {
   font-size: 1rem;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+}
+
+/* 全站大标题与各章节标题统一使用 Clash Grotesk（英文/数字）+ ChillRoundF（中文） */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 img,

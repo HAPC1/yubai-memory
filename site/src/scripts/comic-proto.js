@@ -318,6 +318,11 @@ function setupVinylProgress() {
     if (text !== lastClockText) {
       lastClockText = text;
       clockEl.textContent = text;
+      if (!reduced) {
+        clockEl.classList.remove('is-tick');
+        void clockEl.offsetWidth;
+        clockEl.classList.add('is-tick');
+      }
     }
   };
 
@@ -335,15 +340,95 @@ function setupVinylProgress() {
     });
   }
 
-  document.querySelectorAll('[data-stage-section]').forEach((sec) => {
+  const sections = [...document.querySelectorAll('[data-stage-section]')];
+  const countEl = document.querySelector('[data-vinyl-count]');
+  const menuEl = document.querySelector('[data-vinyl-chapters]');
+  const menuBtn = document.querySelector('[data-vinyl-menu-toggle]');
+  const totalStr = String(sections.length).padStart(2, '0');
+  const menuItems = [];
+
+  const closeMenu = () => {
+    if (!menuEl || !menuBtn) return;
+    menuEl.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+  };
+
+  if (menuEl && sections.length > 0) {
+    menuEl.innerHTML = '';
+    sections.forEach((sec, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vinyl-chapter-item';
+      btn.setAttribute('role', 'menuitem');
+      const num = String(idx + 1).padStart(2, '0');
+      btn.innerHTML = `<span class="vc-idx">${num}</span><span class="vc-name">${sec.dataset.stageSection || `ACT ${num}`}</span>`;
+      btn.addEventListener('click', () => {
+        closeMenu();
+        sec.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      });
+      menuEl.appendChild(btn);
+      menuItems.push(btn);
+    });
+
+    menuBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menuEl.hidden;
+      menuEl.hidden = !willOpen;
+      menuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!pill?.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  }
+
+  const setActiveChapter = (idx) => {
+    const sec = sections[idx];
+    if (!sec) return;
+    const num = String(idx + 1).padStart(2, '0');
+    const nextLabel = sec.dataset.stageSection || '';
+    if (countEl) countEl.textContent = `${num}/${totalStr}`;
+    if (label && label.textContent !== nextLabel) {
+      label.textContent = nextLabel;
+      if (!reduced) {
+        label.classList.remove('is-swap');
+        void label.offsetWidth;
+        label.classList.add('is-swap');
+      }
+    }
+    menuItems.forEach((item, i) => item.classList.toggle('is-active', i === idx));
+  };
+
+  if (sections.length > 0) setActiveChapter(0);
+
+  sections.forEach((sec, idx) => {
     ScrollTrigger.create({
       trigger: sec,
       start: 'top 52%',
       end: 'bottom 52%',
-      onEnter: () => label && (label.textContent = sec.dataset.stageSection),
-      onEnterBack: () => label && (label.textContent = sec.dataset.stageSection),
+      onEnter: () => setActiveChapter(idx),
+      onEnterBack: () => setActiveChapter(idx),
     });
   });
+
+  // 触屏端漫画分镜居中视口自动聚焦高亮（替代桌面端 hover）
+  if (isMobile() || window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+    const panels = [...document.querySelectorAll('[data-gaze-panel]')];
+    if (panels.length > 0) {
+      const focusIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-touch-focused', entry.isIntersecting);
+          });
+        },
+        { rootMargin: '-24% 0px -24% 0px', threshold: 0.15 },
+      );
+      panels.forEach((p) => focusIo.observe(p));
+    }
+  }
 }
 
 /* ---------------------------------------------------------

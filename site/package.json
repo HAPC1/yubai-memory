@@ -7,9 +7,14 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/check-font-subset.mjs && node scripts/check-assets.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:fonts": "node scripts/check-font-subset.mjs",
+    "check:assets": "node scripts/check-assets.mjs",
+    "subset:fonts": "python scripts/subset-chill-round.py",
+    "verify": "npm run check:fonts && npm run check:assets && npm run build"
   },
   "dependencies": {
     "@types/three": "^0.187.0",

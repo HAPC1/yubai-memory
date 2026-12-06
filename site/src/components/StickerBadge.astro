@@ -159,6 +159,18 @@ const style = [
     cursor: grabbing;
   }
 
+  /* 触屏/窄屏端禁用拖拽手势，将竖向滑屏权 100% 还给拇指（仅保留轻点弹彩蛋） */
+  @media (hover: none), (pointer: coarse), (max-width: 767px) {
+    .sticker {
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .sticker:active {
+      cursor: pointer;
+    }
+  }
+
   .sticker-face {
     display: block;
     transform: rotate(var(--rot));

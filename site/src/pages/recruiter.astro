@@ -1,7 +1,12 @@
 ---
 import '../styles/tokens.css';
+import '../styles/text-motion.css';
+import '../styles/print.css';
 import Navbar from '../components/Navbar.astro';
 import RecruiterOverlay from '../components/RecruiterOverlay.astro';
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://yubai.hapc.store').toString();
+const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.hapc.store').toString();
 ---
 
 <!doctype html>
@@ -9,11 +14,26 @@ import RecruiterOverlay from '../components/RecruiterOverlay.astro';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>YUBAI. · RECRUITER DIRECTORY</title>
+    <meta name="description" content="YUBAI. 极速简历与能力展厅：个人特长、3D 魔方能力拆解、项目/实习/校园时间轴与联系方式。" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content="YUBAI. · RECRUITER 极速简历" />
+    <meta property="og:description" content="30 秒速览核心履历与作品能力：设计工程、前端交互、数据分析与 AI 智能体。" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <title>YUBAI. · RECRUITER 极速简历</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/clash-grotesk/clash-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/specimen/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/specimen/space-mono-700.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <Navbar mode="recruiter" />
-    <RecruiterOverlay alwaysOpen />
+    <main>
+      <h1 class="sr-only">YUBAI. 极速简历与作品能力展厅</h1>
+      <RecruiterOverlay alwaysOpen />
+    </main>
   </body>
 </html>

@@ -621,7 +621,7 @@ const uniqueYears = Array.from(new Set(timelineEvents.map((e) => e.year)));
   }
   .ed-kaomoji-inline {
     margin-left: auto;
-    font-family: var(--font-display), 'Reenie Beanie', var(--font-mono);
+    font-family: var(--font-display), 'SmileySans', var(--font-mono);
     font-size: 0.74rem;
     color: var(--spine-blue);
     font-weight: 700;
@@ -1018,6 +1018,20 @@ const uniqueYears = Array.from(new Set(timelineEvents.map((e) => e.year)));
         const idx = parseInt(btn.dataset.tlJump || '0', 10);
         if (!Number.isNaN(idx)) jumpToStation(idx);
       });
+    });
+
+    // 响应目录/导航跨区精准跳转（按 kind 定位到对应的首个站点，不再全部停在第 1 站）
+    window.addEventListener('yubai:timeline-jump', (e: Event) => {
+      const kind = (e as CustomEvent)?.detail?.kind as string | undefined;
+      const targetIdx = kind
+        ? Math.max(0, stations.findIndex((st) => st.dataset.tlAction === kind))
+        : 0;
+      if (window.innerWidth <= 900) {
+        const st = stations[targetIdx];
+        if (st) st.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      } else {
+        jumpToStation(targetIdx);
+      }
     });
 
     // 键盘 ← / → 快速切换时间轴节点（仅横卷在视口激活时生效）

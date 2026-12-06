@@ -20,8 +20,9 @@ import { skillStickers, cubeFaces } from '../data/skillStickers';
   <div class="cl-body-grid">
     <!-- 左侧 Sticky 真 Three.js 滚动驱动魔方 -->
     <aside class="cl-cube-rail" aria-label="滚动驱动 3D 魔方闭环舞台">
-      <div class="cl-cube-sticky" data-cl-cube-viewport>
+      <div class="cl-cube-sticky" data-cl-cube-viewport data-webgl-state="idle">
         <canvas class="cl-cube-canvas" data-cl-cube-canvas></canvas>
+        <div class="cl-webgl-loader" aria-hidden="true">LOADING 3D CUBE…</div>
         <div class="cl-cube-hud">
           <span class="cl-mono" data-cl-cube-status>06 REASSEMBLE · 00%</span>
           <span class="cl-mono cl-muted">SCROLL DRIVEN 3D</span>
@@ -241,6 +242,23 @@ import { skillStickers, cubeFaces } from '../data/skillStickers';
     height: 100%;
     display: block;
     cursor: grab;
+  }
+  .cl-webgl-loader {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-secondary);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.24s ease;
+  }
+  [data-cl-cube-viewport][data-webgl-state='loading'] .cl-webgl-loader {
+    opacity: 1;
   }
   .cl-cube-hud {
     position: absolute;
@@ -623,8 +641,8 @@ import { skillStickers, cubeFaces } from '../data/skillStickers';
 </script>
 
 <script>
-  import * as THREE from 'three';
-  import { buildUnifiedCubeRig, type TwistableCubeRig } from '../scripts/cubeFactory';
+  import type * as THREE_NS from 'three';
+  import type { TwistableCubeRig } from '../scripts/cubeFactory';
   import { paintClayReliefCanvas } from '../scripts/clayRelief';
 
   const closing = document.querySelector<HTMLElement>('[data-rc-closing]');
@@ -662,12 +680,15 @@ import { skillStickers, cubeFaces } from '../data/skillStickers';
     const dataPack = (window as any).__YUBAI_CLOSING_CUBE_DATA__;
 
     if (viewportEl && canvasEl && dataPack) {
-      let renderer: THREE.WebGLRenderer | null = null;
-      let scene: THREE.Scene | null = null;
-      let camera: THREE.PerspectiveCamera | null = null;
+      let renderer: THREE_NS.WebGLRenderer | null = null;
+      let scene: THREE_NS.Scene | null = null;
+      let camera: THREE_NS.PerspectiveCamera | null = null;
       let rig: TwistableCubeRig | null = null;
-      let shadowPlane: THREE.Mesh | null = null;
+      let shadowPlane: THREE_NS.Mesh | null = null;
 
+      let initPromise: Promise<boolean> | null = null;
+      let webglFailed = false;
+      let contextLost = false;
       let inView = false;
       let rafId = 0;
       let targetP = 0;
@@ -686,50 +707,95 @@ import { skillStickers, cubeFaces } from '../data/skillStickers';
         return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
       };
 
-      function initThree() {
-        if (renderer) return;
-        renderer = new THREE.WebGLRenderer({ canvas: canvasEl!, antialias: true, alpha: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.06;
+      function showWebGLFallback(reason: string) {
+        webglFailed = true;
+        viewportEl!.dataset.webglState = 'fallback';
+        if (statusEl) statusEl.textContent = reason;
+      }
 
-        scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);
-        camera.position.set(0, 0.25, 8.2);
-        camera.lookAt(0, 0, 0);
+      canvasEl.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        contextLost = true;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        if (statusEl) statusEl.textContent = '3D CONTEXT PAUSED · RESTORING…';
+      });
 
-        const hemi = new THREE.HemisphereLight('#ffffff', '#c8d1e0', 1.38);
-        const key = new THREE.DirectionalLight('#fff8eb', 1.55);
-        key.position.set(4.5, 6.5, 6.2);
-        const rim = new THREE.DirectionalLight('#6b95d6', 1.0);
-        rim.position.set(-5.2, 2.2, -4.5);
-        scene.add(hemi, key, rim);
+      canvasEl.addEventListener('webglcontextrestored', () => {
+        contextLost = false;
+        if (inView && renderer && !rafId) {
+          resize();
+          rafId = requestAnimationFrame(renderLoop);
+        }
+      });
 
-        rig = buildUnifiedCubeRig(renderer, dataPack.skillStickers, dataPack.cubeFaces);
-        scene.add(rig.cubeRoot);
+      async function initThree(): Promise<boolean> {
+        if (renderer) return true;
+        if (webglFailed) return false;
+        if (initPromise) return initPromise;
 
-        // 柔和接触影
-        const sc = document.createElement('canvas');
-        sc.width = 192;
-        sc.height = 192;
-        const sctx = sc.getContext('2d')!;
-        const sg = sctx.createRadialGradient(96, 96, 10, 96, 96, 88);
-        sg.addColorStop(0, 'rgba(20, 26, 42, 0.22)');
-        sg.addColorStop(0.55, 'rgba(20, 26, 42, 0.07)');
-        sg.addColorStop(1, 'rgba(20, 26, 42, 0)');
-        sctx.fillStyle = sg;
-        sctx.fillRect(0, 0, 192, 192);
-        const shadowMat = new THREE.MeshBasicMaterial({
-          map: new THREE.CanvasTexture(sc),
-          transparent: true,
-          depthWrite: false,
-          opacity: 0.85,
-        });
-        shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.35), shadowMat);
-        shadowPlane.position.set(0, -2.05, -0.4);
-        scene.add(shadowPlane);
+        initPromise = (async () => {
+          viewportEl!.dataset.webglState = 'loading';
+          try {
+            const [THREE, { buildUnifiedCubeRig }] = await Promise.all([
+              import('three'),
+              import('../scripts/cubeFactory'),
+            ]);
+            if (renderer) return true;
+            renderer = new THREE.WebGLRenderer({ canvas: canvasEl!, antialias: true, alpha: true, powerPreference: 'high-performance' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.06;
 
-        resize();
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);
+            camera.position.set(0, 0.25, 8.2);
+            camera.lookAt(0, 0, 0);
+
+            const hemi = new THREE.HemisphereLight('#ffffff', '#c8d1e0', 1.38);
+            const key = new THREE.DirectionalLight('#fff8eb', 1.55);
+            key.position.set(4.5, 6.5, 6.2);
+            const rim = new THREE.DirectionalLight('#6b95d6', 1.0);
+            rim.position.set(-5.2, 2.2, -4.5);
+            scene.add(hemi, key, rim);
+
+            rig = buildUnifiedCubeRig(renderer, dataPack.skillStickers, dataPack.cubeFaces);
+            scene.add(rig.cubeRoot);
+
+            // 柔和接触影
+            const sc = document.createElement('canvas');
+            sc.width = 192;
+            sc.height = 192;
+            const sctx = sc.getContext('2d')!;
+            const sg = sctx.createRadialGradient(96, 96, 10, 96, 96, 88);
+            sg.addColorStop(0, 'rgba(20, 26, 42, 0.22)');
+            sg.addColorStop(0.55, 'rgba(20, 26, 42, 0.07)');
+            sg.addColorStop(1, 'rgba(20, 26, 42, 0)');
+            sctx.fillStyle = sg;
+            sctx.fillRect(0, 0, 192, 192);
+            const shadowMat = new THREE.MeshBasicMaterial({
+              map: new THREE.CanvasTexture(sc),
+              transparent: true,
+              depthWrite: false,
+              opacity: 0.85,
+            });
+            shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.35), shadowMat);
+            shadowPlane.position.set(0, -2.05, -0.4);
+            scene.add(shadowPlane);
+
+            resize();
+            viewportEl!.dataset.webglState = 'ready';
+            return true;
+          } catch (err) {
+            console.warn('[YUBAI] Closing 3D cube WebGL unavailable, using 2D fallback:', err);
+            showWebGLFallback('2D MODE · WEBGL UNAVAILABLE');
+            return false;
+          }
+        })();
+
+        return initPromise;
       }
 
       function resize() {
@@ -753,7 +819,7 @@ import { skillStickers, cubeFaces } from '../data/skillStickers';
       }
 
       function renderLoop() {
-        if (!inView || !renderer || !scene || !camera || !rig) {
+        if (!inView || contextLost || !renderer || !scene || !camera || !rig) {
           rafId = 0;
           return;
         }
@@ -822,10 +888,12 @@ import { skillStickers, cubeFaces } from '../data/skillStickers';
         (entries) => {
           inView = entries.some((entry) => entry.isIntersecting);
           if (inView) {
-            initThree();
-            resize();
-            readProgress();
-            if (!rafId) rafId = requestAnimationFrame(renderLoop);
+            void initThree().then((ok) => {
+              if (!ok || !inView || contextLost) return;
+              resize();
+              readProgress();
+              if (!rafId) rafId = requestAnimationFrame(renderLoop);
+            });
           } else if (rafId) {
             cancelAnimationFrame(rafId);
             rafId = 0;

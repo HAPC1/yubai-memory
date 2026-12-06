@@ -4,6 +4,8 @@ import StickerBadge from './StickerBadge.astro';
 
 const backStickers = stickers.filter((s) => s.layer === 'back');
 const midStickers = stickers.filter((s) => s.layer === 'mid');
+const timeChars = [...hero.titleTime];
+const wordChars = [...hero.titleWord];
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
@@ -37,10 +39,33 @@ const midStickers = stickers.filter((s) => s.layer === 'mid');
   <!-- L2 · z-20 满幅压头巨字（夹在后层贴纸与中层贴纸/前景人物之间，鼠标完全穿透） -->
   <div class="layer layer-title" data-layer="title">
     <div class="title-scroll" data-title-scroll>
-      <h1 class="hero-title" id="hero-title" data-intro="title">
-        <span class="t-time">{hero.titleTime}</span>
-        <span class="t-gap"> </span>
-        <span class="t-word">{hero.titleWord}</span>
+      <h1
+        class="hero-title"
+        id="hero-title"
+        data-intro="title"
+        aria-label={`${hero.titleTime} ${hero.titleWord}`}
+      >
+        <span class="t-time" aria-hidden="true">
+          {
+            timeChars.map((ch) => (
+              <span class="h-char-mask">
+                <span class:list={['h-char', { 'h-colon': ch === ':' }]} data-hero-char>
+                  {ch}
+                </span>
+              </span>
+            ))
+          }
+        </span>
+        <span class="t-gap" aria-hidden="true"> </span>
+        <span class="t-word" aria-hidden="true">
+          {
+            wordChars.map((ch) => (
+              <span class="h-char-mask">
+                <span class="h-char" data-hero-char>{ch}</span>
+              </span>
+            ))
+          }
+        </span>
       </h1>
     </div>
   </div>
@@ -76,13 +101,22 @@ const midStickers = stickers.filter((s) => s.layer === 'mid');
   <!-- L4 · z-40 独立彩蛋气泡浮层（确保文字永远浮于前景与大字之上、清晰可读） -->
   <p class="egg-popover" id="sticker-egg-popover" role="status" aria-live="polite" hidden data-egg-popover></p>
 
-  <!-- L4 · z-40 左下主 CTA -->
-  <a class="cta" href="#next" data-cta data-intro="cta">
-    <span>{hero.cta}</span>
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M10 3.5v12M4.5 10.5 10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-  </a>
+  <!-- L4 · z-40 左下并排双出口（故事主推 + HR 30 秒极速简历直达） -->
+  <div class="hero-cta-group" data-intro="cta">
+    <a class="cta" href="#next" data-cta>
+      <span>{hero.cta}</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 3.5v12M4.5 10.5 10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+    <button type="button" class="cta cta--recruiter" data-open-recruiter="top" aria-label="一键切换 RECRUITER 极速简历">
+      <span class="cta-dots" aria-hidden="true"><i></i><i></i></span>
+      <span>极速简历</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
 </section>
 
 <style>
@@ -106,8 +140,8 @@ const midStickers = stickers.filter((s) => s.layer === 'mid');
     /* 人物头顶在场景中的纵向位置（实测新版 13B 头顶发丝位于 34.11%，精确压住巨字下缘 ~22%-26%） */
     --head: calc(var(--st) + var(--sh) * 0.345);
 
-    /* 满幅海报级巨字：HAPC Vinyl 实测总进位 6.009em -> 14.6cqw 撑满 ~94% 视口宽度，左右保留克制呼吸边距 */
-    --fs: clamp(4.25rem, min(14.6cqw, 28cqh), 15.5rem);
+    /* 满幅海报级巨字：适配 Clash Grotesk 700 宽比例（~92%-94% 视口宽度，左右保留呼吸边距） */
+    --fs: clamp(3.15rem, min(10.8cqw, 24cqh), 12.2rem);
   }
 
   .drag-bounds {
@@ -184,10 +218,10 @@ const midStickers = stickers.filter((s) => s.layer === 'mid');
     top: max(calc(var(--safe-top) + 60px), calc(var(--head) - var(--fs) * 0.92 * 0.74));
     text-align: center;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 700;
     font-size: var(--fs);
     line-height: 0.92;
-    letter-spacing: 0.008em;
+    letter-spacing: -0.025em;
     font-variant-numeric: tabular-nums;
     color: var(--ink-display-light);
     text-shadow: 0 12px 32px rgba(18, 20, 26, 0.26);
@@ -230,25 +264,33 @@ const midStickers = stickers.filter((s) => s.layer === 'mid');
     transform: scale(1);
   }
 
-  /* -------- L4 · 左下主 CTA -------- */
-  .cta {
+  /* -------- L4 · 左下并排双出口 -------- */
+  .hero-cta-group {
     position: absolute;
     z-index: var(--z-cta);
     left: var(--safe-x);
     bottom: var(--safe-bottom);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cta {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    height: 48px;
-    padding: 0 22px 0 24px;
+    height: 46px;
+    padding: 0 20px 0 22px;
     border-radius: var(--radius-pill);
     background: var(--bg-surface);
     border: 1px solid var(--line-editorial);
     color: var(--ink-primary);
     font-family: var(--font-ui);
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.96rem;
     text-decoration: none;
+    cursor: pointer;
     box-shadow: 0 8px 22px rgba(20, 21, 24, 0.14);
     transition:
       transform 0.25s var(--ease-out),
@@ -258,9 +300,42 @@ const midStickers = stickers.filter((s) => s.layer === 'mid');
       box-shadow 0.25s var(--ease-out);
   }
 
+  .cta--recruiter {
+    background: rgba(20, 21, 24, 0.84);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #f4f5f7;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-family: var(--font-zh);
+    font-weight: 400;
+    gap: 8px;
+    padding: 0 18px;
+  }
+
+  .cta-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .cta-dots i {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .cta-dots i:first-child {
+    background: var(--spine-yellow);
+  }
+
+  .cta-dots i:last-child {
+    background: var(--spine-blue);
+  }
+
   .cta svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     transition: transform 0.25s var(--ease-out);
   }
 
@@ -274,6 +349,10 @@ const midStickers = stickers.filter((s) => s.layer === 'mid');
 
   .cta:hover svg {
     transform: translateY(2px);
+  }
+
+  .cta--recruiter:hover svg {
+    transform: translate(2px, -2px);
   }
 
   /* -------- 移动端：场景贴底，上方墙面以虚化背景延展，双行满幅标题 -------- */

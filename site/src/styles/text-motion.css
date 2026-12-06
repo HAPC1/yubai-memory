@@ -1,0 +1,159 @@
+/* =========================================================
+   Yubai Memory · 全局文字微动效系统（Text Motion System）
+   - 全部基于 GPU 合成属性（transform / opacity / clip-path）
+   - 全量兼容 prefers-reduced-motion: reduce
+   ========================================================= */
+
+/* 1. Hero 巨字逐字遮罩 + 冒号心跳 */
+.h-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.h-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.h-colon {
+  animation: yubaiColonBeat 1.15s ease-in-out infinite;
+}
+
+@keyframes yubaiColonBeat {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.36; }
+}
+
+/* 2. 导航 & 核心按钮：双层机械滚轮文字置换（纯 CSS 驱动） */
+.rt-host {
+  overflow: hidden;
+}
+
+.rt-slot {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.rt-line {
+  display: block;
+  transition: transform 0.34s var(--ease-out);
+  will-change: transform;
+}
+
+.rt-line--clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rt-host:hover .rt-line,
+  .rt-host:focus-visible .rt-line {
+    transform: translateY(-100%);
+  }
+}
+
+/* 3. 漫画拟声词 SFX 弹性撞击 + 旁白热梗荧光笔横扫 */
+.tx-sfx-ready {
+  opacity: 0;
+  transform: scale(0.62) rotate(-6deg);
+  transition:
+    opacity 0.24s var(--ease-out),
+    transform 0.44s var(--ease-punch);
+}
+
+.tx-sfx-ready.is-sfx-in {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.tx-sfx-ready.is-sfx-in.is-sfx-alert {
+  animation: yubaiComicBoil 0.36s steps(2, end) 1 0.14s;
+}
+
+@keyframes yubaiComicBoil {
+  0% { transform: scale(1.06) rotate(-2deg); }
+  50% { transform: scale(1.02) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.tx-hl {
+  background: linear-gradient(120deg, rgba(210, 244, 0, 0.72) 0%, rgba(223, 192, 82, 0.65) 100%);
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 0% 42%;
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+  transition: background-size 0.52s var(--ease-out);
+}
+
+.is-hl-in .tx-hl {
+  background-size: 100% 42%;
+}
+
+/* 4. 简历大标题行遮罩揭幕 */
+.tx-reveal-ready {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(12px);
+  transition:
+    opacity 0.45s var(--ease-out),
+    clip-path 0.56s var(--ease-out),
+    transform 0.56s var(--ease-out);
+}
+
+.tx-reveal-ready.is-revealed {
+  opacity: 1;
+  clip-path: inset(0 0 0% 0);
+  transform: translateY(0);
+}
+
+/* 5. 底部黑胶进度胶囊时钟跳动 + 章节名淡入上移 */
+.vinyl-clock.is-tick {
+  animation: yubaiClockTick 0.22s var(--ease-punch);
+}
+
+.vinyl-label.is-swap {
+  animation: yubaiLabelSwap 0.24s var(--ease-out);
+}
+
+@keyframes yubaiClockTick {
+  0% { transform: translateY(3px) scale(1.08); color: var(--burst-yellow); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes yubaiLabelSwap {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 减动效无障碍降级：全部静态直出 */
+@media (prefers-reduced-motion: reduce) {
+  .h-colon,
+  .tx-sfx-ready.is-sfx-in.is-sfx-alert,
+  .vinyl-clock.is-tick,
+  .vinyl-label.is-swap {
+    animation: none !important;
+  }
+
+  .tx-sfx-ready,
+  .tx-reveal-ready {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .tx-hl {
+    background-size: 100% 42% !important;
+  }
+}

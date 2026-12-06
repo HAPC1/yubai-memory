@@ -25,16 +25,53 @@ cd /d/yubai-memory/site && node -v && npm run build
 
 已知无害警告：`/assets/walker-sprite-walk.png` 未解析——该组件设计为「图存在才切序列帧，否则回退 SVG 小人」，不补也能跑。
 
-## 上传
+## 上传（原子发布，零停机 + 自动清理旧产物）
 
-Windows 没有 rsync，用 tar 管道：
+不要直接 `tar -xf` 原地覆盖线上目录（会导致旧哈希文件堆积，且覆盖瞬间可能出现新 HTML 引用旧 JS 的白屏）。改为解压到带时间戳的新版本目录，再原子切换软链 `current`（Caddy `root * /var/www/yubai/current`）：
 
 ```bash
-cd /d/yubai-memory/site/dist && tar -cf - . | ssh -i ~/.ssh/airp_cloud ubuntu@165.154.70.125 \
-  'tar -xf - -C /var/www/yubai'
+REL=$(date +%Y%m%d-%H%M%S)
+cd /d/yubai-memory/site/dist && tar -cf - . | ssh -i ~/.ssh/airp_cloud ubuntu@165.154.70.125 "
+  set -e
+  mkdir -p /var/www/yubai/releases/$REL
+  tar -xf - -C /var/www/yubai/releases/$REL
+  ln -sfn /var/www/yubai/releases/$REL /var/www/yubai/current
+  # 仅保留最近 5 个版本，自动清理历史旧目录
+  ls -1dt /var/www/yubai/releases/* | tail -n +6 | xargs -r rm -rf
+"
 ```
 
-## Caddy
+## Caddy（含压缩 + 静态缓存策略）
+
+建议 `/etc/caddy/Caddyfile` 对应站点块配置压缩与分级缓存：
+
+```caddyfile
+http://yubai.hapc.store {
+  root * /var/www/yubai/current
+  encode zstd gzip
+
+  # 带内容哈希的构建产物：强缓存 1 年 + immutable
+  @immutable path /_astro/* /fonts/*
+  header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+  # 图片资源：缓存 30 天
+  @media path /assets/*
+  header @media Cache-Control "public, max-age=2592000"
+
+  # HTML 页面：协商缓存，确保发布后立即生效
+  @html path / *.html */
+  header @html Cache-Control "no-cache"
+
+  file_server
+  handle_errors {
+    @404 expression {http.error.status_code} == 404
+    rewrite @404 /404.html
+    file_server
+  }
+}
+```
+
+校验并热重载：
 
 ```bash
 sudo caddy validate --config /etc/caddy/Caddyfile   # 必须 Valid

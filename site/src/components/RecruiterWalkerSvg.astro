@@ -169,11 +169,6 @@
 </style>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-yb-walker]').forEach((el) => {
-    const probe = new Image();
-    probe.onload = () => {
-      if (probe.naturalWidth > 0) el.setAttribute('data-has-sprite', 'true');
-    };
-    probe.src = '/assets/walker-sprite-walk.png';
-  });
+  // 注：待 /assets/walker-sprite-walk.png 4 帧序列图生成放入 public/assets/ 后，
+  // 再恢复自动探测，避免当前每次进站触发浏览器控制台 404 报错。
 </script>

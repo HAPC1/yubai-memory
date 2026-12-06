@@ -81,28 +81,28 @@ export const stillLifeProps: StillLifeProp[] = [
     code: 'PROP 01 / 04',
     name: '15C 头戴耳机',
     note: '↑ focus gear · story desk',
-    src: '/assets/prop-headphones-15c.png',
+    src: '/assets/prop-headphones-15c.webp',
   },
   {
     id: 'ipad',
     code: 'PROP 02 / 04',
     name: '贴纸平板',
     note: '↑ wireframes & sketchbook',
-    src: '/assets/prop-ipad-stickers.png',
+    src: '/assets/prop-ipad-stickers.webp',
   },
   {
     id: 'tote',
     code: 'PROP 03 / 04',
     name: 'JOJO 帆布包',
     note: '↑ daily carry · interview kit',
-    src: '/assets/prop-tote-jojo.png',
+    src: '/assets/prop-tote-jojo.webp',
   },
   {
     id: 'badge',
     code: 'PROP 04 / 04',
     name: 'MBAC 徽章',
     note: '↑ tiny collectible pin',
-    src: '/assets/prop-badge-mbac.png',
+    src: '/assets/prop-badge-mbac.webp',
   },
 ];
 
@@ -347,7 +347,7 @@ export const timelineEvents: TimelineEvent[] = [
       '[ 待填入 · 团队协作与组织规模 ]',
     ],
     tags: ['Campus', 'Visual', 'Teamwork'],
-    image: '/assets/v2/PICKUP.jpg',
+    image: '/assets/v2/PICKUP.webp',
   },
   {
     id: 'tl-proj-agent',
@@ -368,7 +368,7 @@ export const timelineEvents: TimelineEvent[] = [
       '[ 待填入 · 竞赛奖项 / 评审反馈或量化指标 ]',
     ],
     tags: ['AI Agent', 'Workflow', 'Prompt', 'Competition'],
-    image: '/assets/v2/MINDSCAPE.jpg',
+    image: '/assets/v2/MINDSCAPE.webp',
   },
   {
     id: 'tl-proj-airp',
@@ -389,7 +389,7 @@ export const timelineEvents: TimelineEvent[] = [
       '[ 待填入 · 交互原型验证或核心创新点 ]',
     ],
     tags: ['Design System', 'UI/UX', 'Figma', 'Interaction'],
-    image: '/assets/08-ipad-stickers.jpg',
+    image: '/assets/08-ipad-stickers.webp',
   },
   {
     id: 'tl-intern-01',
@@ -410,7 +410,7 @@ export const timelineEvents: TimelineEvent[] = [
       '[ 待填入 · 关键产出 02：量化结果、效率提升或团队采纳情况 ]',
     ],
     tags: ['Internship', '[ 待填入 · 技能 1 ]', '[ 待填入 · 技能 2 ]'],
-    image: '/assets/09-intern-cubicle.jpg',
+    image: '/assets/09-intern-cubicle.webp',
     flippable: true,
   },
   {
@@ -432,7 +432,7 @@ export const timelineEvents: TimelineEvent[] = [
       '[ 待填入 · 实际产出物与验证反馈 ]',
     ],
     tags: ['Product', 'AI Workflow', 'Research', 'User Flow'],
-    image: '/assets/v2/DESK.jpg',
+    image: '/assets/v2/DESK.webp',
   },
   {
     id: 'tl-intern-02',

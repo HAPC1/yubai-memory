@@ -9,7 +9,7 @@ import { gsap } from 'gsap';
  */
 
 const STORY_PATH_KEY = 'yubai:last-story-path';
-const DEFAULT_STORY_PATH = '/comic-proto/';
+const DEFAULT_STORY_PATH = '/';
 
 // 兼容历史旧锚点与新 6 格目录 / 右侧抽屉 / 3D 魔方的统一目标路由表
 const TARGET_MAP = {
@@ -20,18 +20,19 @@ const TARGET_MAP = {
   'strengths-intro': { type: 'scroll', id: 'recruiter-strengths-intro' },
   'recruiter-skills': { type: 'scroll', id: 'recruiter-strengths-intro' },
   'recruiter-strengths-intro': { type: 'scroll', id: 'recruiter-strengths-intro' },
-  projects: { type: 'scroll', id: 'recruiter-experience-hub' },
-  'recruiter-projects': { type: 'scroll', id: 'recruiter-experience-hub' },
+  projects: { type: 'timeline', kind: 'project', id: 'recruiter-experience-hub' },
+  'recruiter-projects': { type: 'timeline', kind: 'project', id: 'recruiter-experience-hub' },
   'recruiter-experience-hub': { type: 'scroll', id: 'recruiter-experience-hub' },
-  intern: { type: 'scroll', id: 'recruiter-experience-hub' },
-  internship: { type: 'scroll', id: 'recruiter-experience-hub' },
-  'recruiter-intern': { type: 'scroll', id: 'recruiter-experience-hub' },
+  intern: { type: 'timeline', kind: 'internship', id: 'recruiter-experience-hub' },
+  internship: { type: 'timeline', kind: 'internship', id: 'recruiter-experience-hub' },
+  'recruiter-intern': { type: 'timeline', kind: 'internship', id: 'recruiter-experience-hub' },
+  'recruiter-internship': { type: 'timeline', kind: 'internship', id: 'recruiter-experience-hub' },
   edu: { type: 'scroll', id: 'recruiter-education' },
   education: { type: 'scroll', id: 'recruiter-education' },
   'recruiter-edu': { type: 'scroll', id: 'recruiter-education' },
   'recruiter-education': { type: 'scroll', id: 'recruiter-education' },
-  campus: { type: 'scroll', id: 'recruiter-experience-hub' },
-  'recruiter-campus': { type: 'scroll', id: 'recruiter-experience-hub' },
+  campus: { type: 'timeline', kind: 'campus', id: 'recruiter-experience-hub' },
+  'recruiter-campus': { type: 'timeline', kind: 'campus', id: 'recruiter-experience-hub' },
   about: { type: 'scroll', id: 'recruiter-self-review' },
   summary: { type: 'scroll', id: 'recruiter-self-review' },
   'recruiter-about': { type: 'scroll', id: 'recruiter-self-review' },
@@ -142,6 +143,9 @@ export function initSiteMode() {
     if (resolved.type === 'drawer') {
       scrollRecruiterTo('recruiter-top');
       window.dispatchEvent(new CustomEvent('yubai:recruiter-drawer', { detail: { key: resolved.key } }));
+    } else if (resolved.type === 'timeline') {
+      window.dispatchEvent(new CustomEvent('yubai:recruiter-drawer', { detail: { close: true } }));
+      window.dispatchEvent(new CustomEvent('yubai:timeline-jump', { detail: { kind: resolved.kind } }));
     } else {
       window.dispatchEvent(new CustomEvent('yubai:recruiter-drawer', { detail: { close: true } }));
       scrollRecruiterTo(resolved.id);
@@ -388,6 +392,11 @@ export function initSiteMode() {
       const openDrawer = document.querySelector('[data-rc-drawer-root].is-open');
       if (openDrawer) {
         window.dispatchEvent(new CustomEvent('yubai:recruiter-drawer', { detail: { close: true } }));
+        return;
+      }
+      const s3Theater = document.querySelector('[data-s3-theater]');
+      if (s3Theater && s3Theater.getAttribute('data-s3-wing') && s3Theater.getAttribute('data-s3-wing') !== 'center') {
+        window.dispatchEvent(new CustomEvent('yb-stage3-reset'));
         return;
       }
       if (!isStandaloneRecruiter && overlay && !overlay.hidden) {

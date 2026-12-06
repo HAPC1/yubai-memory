@@ -84,7 +84,7 @@ function updateHudPosition() {
   }
   if (hudPinBtn && st) {
     hudPinBtn.classList.toggle('is-on', st.pinned);
-    hudPinBtn.textContent = st.pinned ? '📌 已钉屏' : '📌 钉屏';
+    hudPinBtn.textContent = st.pinned ? '已钉屏' : '钉屏';
   }
   if (hudFlipCardBtn) {
     hudFlipCardBtn.hidden = !selectedEl.hasAttribute('data-flip-card');
@@ -463,103 +463,7 @@ function setupFlipCards() {
 }
 
 /* ---------------------------------------------------------
-   3. 可拖动 2D 显影透视镜（X-Ray / Mindscape Lens · 兼容未来视频/动图）
-   --------------------------------------------------------- */
-function setupXrayLens() {
-  const lens = document.querySelector('[data-xray-lens]');
-  const dockBtn = document.querySelector('[data-dock-xray]');
-  const closeBtn = lens?.querySelector('[data-xray-close]');
-  const resizeBtn = lens?.querySelector('[data-xray-resize]');
-  const tagEl = lens?.querySelector('[data-xray-tag]');
-  const thoughtEl = lens?.querySelector('[data-xray-thought]');
-  if (!lens || !dockBtn) return;
-
-  let notes = {};
-  try {
-    notes = JSON.parse(lens.getAttribute('data-xray-notes') || '{}');
-  } catch {
-    notes = {};
-  }
-
-  const probeUnderLens = () => {
-    if (lens.hidden) return;
-    const r = lens.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
-    const stack = document.elementsFromPoint(cx, cy);
-
-    let key = '';
-    for (const node of stack) {
-      if (node === lens || lens.contains(node)) continue;
-      const stage = node.closest?.('[data-gaze-stage], #mindscape-cinema, #desk-explore');
-      if (stage) {
-        const g = stage.getAttribute('data-gaze-stage');
-        if (g) key = g;
-        else if (stage.id === 'mindscape-cinema') key = 'mindscape';
-        else if (stage.id === 'desk-explore') key = 'desk';
-        if (key) break;
-      }
-    }
-
-    const found = notes[key];
-    if (found && tagEl && thoughtEl) {
-      tagEl.textContent = found.tag;
-      thoughtEl.textContent = found.thought;
-    }
-  };
-
-  const setOpen = (open) => {
-    lens.hidden = !open;
-    dockBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
-    if (open) {
-      probeUnderLens();
-      if (!reduced) {
-        gsap.fromTo(lens, { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(1.6)' });
-      }
-    }
-  };
-
-  dockBtn.addEventListener('click', () => setOpen(lens.hidden));
-  closeBtn?.addEventListener('click', () => setOpen(false));
-
-  Draggable.create(lens, {
-    type: 'x,y',
-    bounds: spawnLayer || mainBounds,
-    edgeResistance: 0.85,
-    clickableTest(target) {
-      return Boolean(target?.closest?.('button'));
-    },
-    onDrag: probeUnderLens,
-    onRelease: probeUnderLens,
-  });
-
-  // Resize handle
-  resizeBtn?.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const startX = e.clientX;
-    const startY = e.clientY;
-    const startW = lens.offsetWidth;
-    const startH = lens.offsetHeight;
-
-    const onMove = (ev) => {
-      lens.style.width = `${Math.max(240, Math.min(680, startW + (ev.clientX - startX)))}px`;
-      lens.style.height = `${Math.max(170, Math.min(480, startH + (ev.clientY - startY)))}px`;
-      probeUnderLens();
-    };
-    const onUp = () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-    };
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-  });
-
-  window.addEventListener('scroll', probeUnderLens, { passive: true });
-}
-
-/* ---------------------------------------------------------
-   4. 贴纸抽屉盒（Sticker Toybox）+ 本地导入贴纸 / 自定义背景 + 全局复位
+   3. 贴纸抽屉盒（Sticker Toybox）+ 本地导入贴纸 / 自定义背景 + 全局复位
    --------------------------------------------------------- */
 function setupToyboxDrawer() {
   const drawer = document.querySelector('[data-toy-drawer]');
@@ -573,6 +477,8 @@ function setupToyboxDrawer() {
   const bgImg = document.querySelector('[data-custom-backdrop-img]');
   const bgOpacityWrap = document.querySelector('[data-bg-opacity-wrap]');
   const bgOpacityInput = document.querySelector('[data-bg-opacity]');
+  const objectUrls = new Set();
+  let bgObjectUrl = null;
 
   const toggleDrawer = (open) => {
     if (!drawer || !dockBtn) return;
@@ -635,6 +541,7 @@ function setupToyboxDrawer() {
     const file = e.target?.files?.[0];
     if (!file) return;
     const url = URL.createObjectURL(file);
+    objectUrls.add(url);
     spawnToy({ kind: 'prop', src: url, label: file.name });
     e.target.value = '';
   });
@@ -643,8 +550,9 @@ function setupToyboxDrawer() {
   importBgInput?.addEventListener('change', (e) => {
     const file = e.target?.files?.[0];
     if (!file || !bgLayer || !bgImg) return;
-    const url = URL.createObjectURL(file);
-    bgImg.src = url;
+    if (bgObjectUrl) URL.revokeObjectURL(bgObjectUrl);
+    bgObjectUrl = URL.createObjectURL(file);
+    bgImg.src = bgObjectUrl;
     bgLayer.hidden = false;
     if (clearBgBtn) clearBgBtn.hidden = false;
     if (bgOpacityWrap) bgOpacityWrap.hidden = false;
@@ -657,6 +565,10 @@ function setupToyboxDrawer() {
   });
 
   const clearCustomBg = () => {
+    if (bgObjectUrl) {
+      URL.revokeObjectURL(bgObjectUrl);
+      bgObjectUrl = null;
+    }
     if (bgLayer) bgLayer.hidden = true;
     if (bgImg) bgImg.removeAttribute('src');
     if (clearBgBtn) clearBgBtn.hidden = true;
@@ -675,220 +587,9 @@ function setupToyboxDrawer() {
         resetElement(el);
       }
     });
+    objectUrls.forEach((u) => URL.revokeObjectURL(u));
+    objectUrls.clear();
     clearCustomBg();
-  });
-}
-
-/* ---------------------------------------------------------
-   5. SNAP ZINE 拍立得纪念卡片合成导出（零依赖离线 Canvas 合图）
-   --------------------------------------------------------- */
-function setupSnapZine() {
-  const dockSnap = document.querySelector('[data-dock-snap]');
-  const modal = document.querySelector('[data-snap-modal]');
-  const canvas = document.querySelector('[data-snap-canvas]');
-  const captionInput = document.querySelector('[data-snap-caption]');
-  const rerenderBtn = document.querySelector('[data-snap-rerender]');
-  const downloadLink = document.querySelector('[data-snap-download]');
-  if (!dockSnap || !modal || !canvas) return;
-
-  const renderPolaroid = () => {
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const W = canvas.width;
-    const H = canvas.height;
-    const padX = 44;
-    const padTop = 44;
-    const frameW = W - padX * 2;
-    const frameH = H - 180;
-
-    // 1. Polaroid off-white card base
-    ctx.fillStyle = '#FAF8F3';
-    ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = '#18181B';
-    ctx.lineWidth = 6;
-    ctx.strokeRect(3, 3, W - 6, H - 6);
-
-    // 2. Inner viewport comic paper canvas
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(padX, padTop, frameW, frameH);
-    ctx.clip();
-
-    ctx.fillStyle = '#ECEEEF';
-    ctx.fillRect(padX, padTop, frameW, frameH);
-
-    // Halftone dot texture
-    ctx.fillStyle = 'rgba(20, 21, 24, 0.06)';
-    for (let x = padX; x < padX + frameW; x += 16) {
-      for (let y = padTop; y < padTop + frameH; y += 16) {
-        ctx.beginPath();
-        ctx.arc(x, y, 1.3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const sx = frameW / vw;
-    const sy = frameH / vh;
-
-    // Custom backdrop if active
-    const bgLayer = document.querySelector('[data-custom-backdrop]');
-    const bgImg = document.querySelector('[data-custom-backdrop-img]');
-    if (bgLayer && !bgLayer.hidden && bgImg?.complete && bgImg.naturalWidth > 0) {
-      ctx.save();
-      ctx.globalAlpha = Number(getComputedStyle(bgLayer).opacity || 0.45);
-      ctx.drawImage(bgImg, padX, padTop, frameW, frameH);
-      ctx.restore();
-    }
-
-    // Collect visible comic images, props, spawned toys, and cards
-    const drawItems = [];
-    const pushIfVisible = (el, priority) => {
-      const r = el.getBoundingClientRect();
-      if (r.width < 8 || r.height < 8) return;
-      if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) return;
-      if (getComputedStyle(el).visibility === 'hidden' || Number(getComputedStyle(el).opacity) < 0.05) return;
-      const z = Number(getComputedStyle(el).zIndex) || 0;
-      drawItems.push({ el, r, order: priority * 1000 + z });
-    };
-
-    document
-      .querySelectorAll('.hero-bg, .hero-fg, .panel-bg-photo, .pack-bg-img, .ms-portrait-img')
-      .forEach((el) => pushIfVisible(el, 1));
-    document.querySelectorAll('[data-storyboard-slot]').forEach((el) => pushIfVisible(el, 2));
-    document.querySelectorAll('.micro-inset').forEach((el) => pushIfVisible(el, 4));
-    document.querySelectorAll('.popout-prop').forEach((el) => pushIfVisible(el, 5));
-    document
-      .querySelectorAll('.narrative-pill, .sheet-caption-bar, .panel-footnote, .spawned-toy')
-      .forEach((el) => pushIfVisible(el, 6));
-
-    drawItems.sort((a, b) => a.order - b.order);
-
-    for (const { el, r } of drawItems) {
-      const dx = padX + r.left * sx;
-      const dy = padTop + r.top * sy;
-      const dw = r.width * sx;
-      const dh = r.height * sy;
-
-      // Draw images (panel photos, transparent props, spawned image stickers)
-      const img = el.tagName === 'IMG' ? el : el.classList.contains('spawned-toy--prop') ? el.querySelector('img') : null;
-      if (img && img.complete && img.naturalWidth > 0) {
-        const st = stateMap.get(el);
-        ctx.save();
-        ctx.translate(dx + dw / 2, dy + dh / 2);
-        if (st?.rot) ctx.rotate((st.rot * Math.PI) / 180);
-        if (st?.flipX === -1) ctx.scale(-1, 1);
-        try {
-          ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
-        } catch {
-          // ignore tainted image
-        }
-        ctx.restore();
-        continue;
-      }
-
-      // Draw Storyboard blueprint slots cleanly
-      if (el.hasAttribute('data-storyboard-slot')) {
-        ctx.save();
-        ctx.fillStyle = '#E8EDF3';
-        ctx.fillRect(dx, dy, dw, dh);
-        ctx.strokeStyle = '#18181B';
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(dx, dy, dw, dh);
-        ctx.fillStyle = '#2255E8';
-        ctx.font = 'bold 14px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(el.getAttribute('data-storyboard-slot') || 'SLOT', dx + dw / 2, dy + dh / 2);
-        ctx.restore();
-        continue;
-      }
-
-      // Draw Micro-inset cards / captions / spawned badges
-      if (
-        el.classList.contains('micro-inset') ||
-        el.classList.contains('narrative-pill') ||
-        el.classList.contains('sheet-caption-bar') ||
-        el.classList.contains('spawned-toy--badge')
-      ) {
-        const st = stateMap.get(el);
-        ctx.save();
-        ctx.translate(dx + dw / 2, dy + dh / 2);
-        if (st?.rot) ctx.rotate((st.rot * Math.PI) / 180);
-        const bg = el.classList.contains('spawned-toy--alert')
-          ? '#E84D3D'
-          : el.classList.contains('spawned-toy--cobalt')
-            ? '#3B6EE8'
-            : el.classList.contains('spawned-toy--lime')
-              ? '#D2F400'
-              : '#FFFFFF';
-        ctx.fillStyle = bg;
-        ctx.fillRect(-dw / 2, -dh / 2, dw, dh);
-        ctx.strokeStyle = '#18181B';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(-dw / 2, -dh / 2, dw, dh);
-        ctx.fillStyle = bg === '#E84D3D' || bg === '#3B6EE8' ? '#FFFFFF' : '#18181B';
-        ctx.font = 'bold 15px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 26);
-        ctx.fillText(txt, 0, 0, Math.max(40, dw - 14));
-        ctx.restore();
-      }
-    }
-
-    // Inner Polaroid frame stroke
-    ctx.strokeStyle = '#18181B';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(padX, padTop, frameW, frameH);
-    ctx.restore();
-
-    // 3. Polaroid Footer Signature & Stamp
-    const footerY = padTop + frameH + 62;
-    ctx.fillStyle = '#18181B';
-    ctx.font = '900 28px monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText(captionInput?.value || 'YUBAI. · 13:14 INTERVIEW', padX, footerY);
-
-    ctx.fillStyle = '#3B6EE8';
-    ctx.font = 'bold 18px monospace';
-    ctx.fillText('ISSUE #01 // INTERACTIVE COMIC ZINE', padX, footerY + 34);
-
-    // Acid-lime stamp pill on bottom right
-    const stampW = 190;
-    const stampH = 42;
-    const stampX = W - padX - stampW;
-    const stampY = footerY - 26;
-    ctx.fillStyle = '#D2F400';
-    ctx.fillRect(stampX, stampY, stampW, stampH);
-    ctx.strokeStyle = '#18181B';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(stampX, stampY, stampW, stampH);
-    ctx.fillStyle = '#18181B';
-    ctx.font = '900 18px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('13:14 // SNAP!', stampX + stampW / 2, stampY + 27);
-
-    if (downloadLink) {
-      downloadLink.href = canvas.toDataURL('image/png');
-    }
-  };
-
-  dockSnap.addEventListener('click', () => {
-    // Hide transform HUD during capture so borders stay crisp
-    selectElement(null);
-    renderPolaroid();
-    modal.hidden = false;
-  });
-
-  rerenderBtn?.addEventListener('click', renderPolaroid);
-  captionInput?.addEventListener('input', renderPolaroid);
-
-  modal.querySelectorAll('[data-snap-close]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      modal.hidden = true;
-    });
   });
 }
 
@@ -899,9 +600,7 @@ function initComicToybox() {
   document.querySelectorAll(DRAGGABLE_SELECTOR).forEach((el) => registerToyDraggable(el));
   setupTransformHud();
   setupFlipCards();
-  setupXrayLens();
   setupToyboxDrawer();
-  setupSnapZine();
 }
 
 initComicToybox();

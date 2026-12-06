@@ -1,0 +1,127 @@
+---
+import '../styles/tokens.css';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import RecruiterOverlay from '../components/RecruiterOverlay.astro';
+import { nextScreen } from '../data/hero';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content="YUBAI. · 正午午睡，14:30 面试 —— 七幕滚动叙事作品集" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>YUBAI. · 14:30 INTERVIEW</title>
+
+    <link rel="preload" href="/fonts/hapc/hapc-vinyl.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/specimen/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/zh/chill-round-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/hero-bg-room.webp" as="image" fetchpriority="high" />
+
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim-pending');
+        setTimeout(function () {
+          document.documentElement.classList.remove('anim-pending');
+        }, 2500);
+      }
+    </script>
+  </head>
+  <body>
+    <Navbar />
+
+    <main>
+      <Hero />
+
+      <section class="next" id="next" aria-labelledby="next-title">
+        <div class="next-inner">
+          <p class="next-kicker">{nextScreen.kicker}</p>
+          <h2 class="next-title" id="next-title">{nextScreen.title}</h2>
+          <p class="next-note">{nextScreen.note}</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+            <a class="next-proto-link" href="/comic-proto/">进入漫画态分镜交互原型 →</a>
+            <a class="next-proto-link" href="/story/">进入七幕叙事框架（Act 00–06） →</a>
+            <a class="next-proto-link" href="/recruiter/">进入 RECRUITER 极速简历 →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <RecruiterOverlay />
+
+    <script>
+      import '../scripts/hero.js';
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(html.is-recruiter),
+  :global(html.is-recruiter body) {
+    overflow: hidden;
+  }
+
+  .next {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 96px var(--safe-x);
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(rgba(20, 21, 24, 0.05) 1px, transparent 1.2px);
+    background-size: 14px 14px;
+  }
+
+  .next-inner {
+    max-width: 68ch;
+    text-align: center;
+    display: grid;
+    gap: 12px;
+  }
+
+  .next-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .next-title {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.22;
+  }
+
+  .next-note {
+    font-size: 1rem;
+    color: var(--ink-secondary);
+  }
+
+  .next-proto-link {
+    margin-top: 12px;
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--bg-surface);
+    font-family: var(--font-zh);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s var(--ease-out);
+  }
+
+  .next-proto-link:hover {
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+    transform: translateY(-2px);
+  }
+</style>

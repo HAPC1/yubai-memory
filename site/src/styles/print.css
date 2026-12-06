@@ -1,0 +1,121 @@
+/* =========================================================
+   Yubai Memory · 简历打印样式（@media print）
+   面向 HR Ctrl+P / 导出 PDF：
+   - 隐藏固定顶栏、3D Canvas、装饰脊线与交互按钮
+   - 解除固定视口滚动容器，支持多页 A4 自然分页
+   - 展平横向滚动轨道为纵向卡片流，防止内容被裁切
+   ========================================================= */
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #141518 !important;
+    overflow: visible !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 隐藏顶栏、装饰背板、3D 舞台与纯交互控件 */
+  [data-nav],
+  .nav,
+  .rc-paper-bg,
+  .rc-master-spine,
+  .rc-bar-actions,
+  .rc-bar-hand,
+  .rc-hand,
+  .cj-bg-layer,
+  .cj-stage--intro,
+  .cj-canvas-layer,
+  [data-cj-viewport],
+  [data-cl-cube-viewport],
+  .cl-cube-col,
+  .cj-hud,
+  .cj-ticket,
+  .cj-do-cta,
+  .hb-hud,
+  .dh-hud,
+  canvas {
+    display: none !important;
+  }
+
+  /* 首页处于故事态时隐藏无关浮层；简历打开或独立页时解除定位锁定 */
+  .recruiter[hidden] {
+    display: none !important;
+  }
+
+  .recruiter,
+  .recruiter.is-standalone,
+  .rc-scroll {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .rc-stage {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 解除 Sticky 与横向滚动轨道，全部展平为纵向打印流 */
+  .cj-stage,
+  .cj-safe-zone,
+  .hb-stage,
+  .dh-stage,
+  [data-hb-viewport],
+  [data-dh-viewport] {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 8px 0 !important;
+    margin: 0 0 12px !important;
+  }
+
+  [data-hb-track],
+  [data-dh-track] {
+    display: block !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+
+  /* 深色章节在纸面打印时切换为白底深字，省墨且清晰 */
+  .cj-stage--dark,
+  .is-dark,
+  .is-recruiter-dark {
+    background: #ffffff !important;
+    color: #141518 !important;
+  }
+
+  /* 避免单张卡片或履历条目被分页硬截断 */
+  .rc-panel,
+  .cl-card,
+  section,
+  article,
+  li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.78em;
+    color: #5f6570;
+    word-break: break-all;
+  }
+}
