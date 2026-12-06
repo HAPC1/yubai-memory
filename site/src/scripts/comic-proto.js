@@ -64,11 +64,12 @@ function setupHeroToP13Morph() {
   // 0.05 -> 0.36：粗黑脊骨 + 黄蓝动能光条从顶到底自然滑下
   tl.to(spinePaths, { strokeDashoffset: 0, duration: 0.31, ease: 'none', stagger: 0.015 }, 0.05)
 
-    // 0.12 -> 0.50：同一张 Hero 画面无缝收缩为中央倒梯形独立漫画框（图二精确坐标）
+    // 0.12 -> 0.50：同一张 Hero 画面无缝收缩为中央 14 顶点 S 曲线梯形独立漫画框
     .to(
       heroShell,
       {
-        clipPath: 'polygon(23.2% 3.2%, 77.6% 3.2%, 62.6% 94.5%, 37.6% 94.5%)',
+        clipPath:
+          'polygon(77.88% 3.17%, 77.48% 17.91%, 74.45% 33.93%, 70.07% 50.00%, 65.68% 66.07%, 62.64% 82.09%, 62.10% 94.55%, 37.91% 94.55%, 37.44% 82.09%, 34.59% 66.07%, 30.42% 50.00%, 26.26% 33.93%, 23.43% 17.91%, 23.11% 3.17%)',
         duration: 0.38,
         ease: 'power2.inOut',
       },
@@ -97,6 +98,7 @@ function setupHeroToP13Morph() {
 function setupP14ThenPhoneRise() {
   const track = document.querySelector('[data-p14-phone-track]');
   const scene = document.querySelector('[data-p14-scene]');
+  const scrim = document.querySelector('[data-p14-scrim]');
   const spineGlows = [...document.querySelectorAll('[data-p14-spine]')];
   const yNode = document.querySelector('[data-p14-y]');
   const pillL = document.querySelector('[data-p14-pill="left"]');
@@ -146,7 +148,9 @@ function setupP14ThenPhoneRise() {
     // 0.36 -> 0.44：给读者留出 P14 完全展露的呼吸停顿
 
     // 0.44 -> 0.72：P14 展示完全后！巨型倾斜手机 (-11deg) 从底部升起压在 P14 上，双警报条射出
-    .to(scene, { filter: 'brightness(0.56) blur(2.5px)', scale: 0.975, duration: 0.26, ease: 'none' }, 0.44)
+    // 60fps 优化：用轻量暗角层 opacity 替代高开销实时 blur 动画
+    .to(scene, { scale: 0.975, duration: 0.26, ease: 'none' }, 0.44)
+    .to(scrim, { opacity: 1, duration: 0.26, ease: 'none' }, 0.44)
     .to(phone, { y: 0, scale: 1.04, rotation: -11, opacity: 1, duration: 0.28, ease: 'power3.out' }, 0.44)
     .to(barTR, { x: 0, opacity: 1, duration: 0.18, ease: 'power3.out' }, 0.54)
     .to(barBL, { x: 0, opacity: 1, duration: 0.18, ease: 'power3.out' }, 0.56)
@@ -179,9 +183,9 @@ function setupP15TwoPanels() {
     ease: 'none',
     scrollTrigger: {
       trigger: sheet15,
-      start: 'top 78%',
-      end: 'top 12%',
-      scrub: 0.5,
+      start: 'top 98%',
+      end: 'top 18%',
+      scrub: 0.45,
     },
   });
 
@@ -230,6 +234,7 @@ function setupSantioniGaze() {
     y: gsap.quickTo(el, 'y', qOpts),
   }));
   const fgs = [...document.querySelectorAll('[data-gaze-fg]')].map((el) => ({
+    el,
     depth: Number(el.getAttribute('data-gaze-depth') || '1'),
     x: gsap.quickTo(el, 'x', qOpts),
     y: gsap.quickTo(el, 'y', qOpts),
@@ -237,7 +242,11 @@ function setupSantioniGaze() {
 
   const resetAll = () => {
     arts.forEach((m) => (m.x(0), m.y(0)));
-    fgs.forEach((m) => (m.x(0), m.y(0)));
+    fgs.forEach((m) => {
+      if (m.el.dataset.userDragged === 'true' || m.el.classList.contains('is-dragging')) return;
+      m.x(0);
+      m.y(0);
+    });
   };
 
   window.addEventListener(
@@ -252,6 +261,7 @@ function setupSantioniGaze() {
         m.y(-ny * 16 * m.depth);
       });
       fgs.forEach((m) => {
+        if (m.el.dataset.userDragged === 'true' || m.el.classList.contains('is-dragging')) return;
         m.x(nx * 14 * m.depth);
         m.y(ny * 9 * m.depth);
       });
@@ -284,19 +294,40 @@ function setupSantioniGaze() {
 }
 
 /* ---------------------------------------------------------
-   5. 底部黑胶进度胶囊（全局滚动进度 + 幕名切换）
+   5. 底部黑胶进度胶囊（全局滚动进度 + 幕名切换 + 13:14 → 14:30 滚动时钟）
    --------------------------------------------------------- */
 function setupVinylProgress() {
   const fill = document.querySelector('[data-vinyl-fill]');
   const label = document.querySelector('[data-vinyl-label]');
   const pill = document.querySelector('[data-vinyl-pill]');
+  const clockEl = document.querySelector('[data-vinyl-clock]');
 
-  if (fill) {
+  const START_MIN = 13 * 60 + 14; // 13:14
+  const END_MIN = 14 * 60 + 30;   // 14:30
+  const SPAN_MIN = END_MIN - START_MIN; // 76 min
+  let lastClockText = clockEl?.textContent || '13:14';
+
+  const updateClock = (progress) => {
+    if (!clockEl) return;
+    // 离开纯 Hero 首屏开始推进，滚到留白空屏底部刚好抵达 14:30
+    const norm = Math.max(0, Math.min(1, (progress - 0.08) / 0.92));
+    const mins = START_MIN + Math.round(norm * SPAN_MIN);
+    const hh = String(Math.floor(mins / 60)).padStart(2, '0');
+    const mm = String(mins % 60).padStart(2, '0');
+    const text = `${hh}:${mm}`;
+    if (text !== lastClockText) {
+      lastClockText = text;
+      clockEl.textContent = text;
+    }
+  };
+
+  if (fill || clockEl) {
     ScrollTrigger.create({
       start: 0,
       end: 'max',
       onUpdate(self) {
-        fill.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+        if (fill) fill.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+        updateClock(self.progress);
         if (isMobile() && pill) {
           pill.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6);
         }
@@ -316,20 +347,36 @@ function setupVinylProgress() {
 }
 
 /* ---------------------------------------------------------
-   6. 全局台词弹幕自由拖拽（与 Hero 贴纸同款物理手感，松手停留在拖放处）
+   6. 全站漫画浮件自由拖拽（字幕 / 旁白条 / 节奏条 / 画中画小框 / 破框透明道具）
+      - 与 Hero 贴纸同款抓起微抬 + 惯性滑行，松手停留在拖放处
+      - 一旦用户手动拖动，自动冻结该元素的鼠标视差或飞纸滚动动画，绝不弹回
    --------------------------------------------------------- */
 function setupDraggableDialoguePills() {
   if (reduced) return;
 
-  const pills = [...document.querySelectorAll('[data-draggable-pill]')];
-  if (!pills.length) return;
+  const selectors = [
+    '[data-draggable-pill]',
+    '.micro-inset',
+    '.popout-prop',
+    '.rhythm-strips',
+    '.sheet-caption-bar',
+    '.panel-footnote',
+    '.pack-card',
+    '.rc-copy--photo',
+  ].join(', ');
 
+  const items = [...new Set(document.querySelectorAll(selectors))];
+  if (!items.length) return;
+
+  const mainBounds = document.querySelector('.proto-main') || document.body;
   const drags = [];
 
-  pills.forEach((el) => {
-    const stageBounds =
-      el.closest('.hero-p13-sticky, .p14-phone-sticky, .mindscape-stage, section') ||
-      document.body;
+  items.forEach((el) => {
+    const isFreePopout = el.classList.contains('popout-prop') || el.classList.contains('micro-inset');
+    const stageBounds = isFreePopout
+      ? mainBounds
+      : el.closest('.hero-p13-sticky, .p14-phone-sticky, .mindscape-stage, .comic-sheet, .sheet-15, section') ||
+        mainBounds;
 
     let vx = 0;
     let vy = 0;
@@ -340,12 +387,22 @@ function setupDraggableDialoguePills() {
     const [drag] = Draggable.create(el, {
       type: 'x,y',
       bounds: stageBounds,
-      edgeResistance: 0.88,
+      edgeResistance: 0.85,
       minimumMovement: 4,
       zIndexBoost: true,
-      onPress() {
+      allowNativeTouchScrolling: false,
+      onPress(e) {
+        e?.stopPropagation?.();
+        // 如果该元素正受落叶飞纸 ScrollTrigger 驱动，先释放滚动控制权
+        if (el._flyTween) {
+          el._flyTween.scrollTrigger?.kill();
+          el._flyTween.kill();
+          el._flyTween = null;
+        }
         gsap.killTweensOf(el);
+        el.dataset.userDragged = 'true';
         el.classList.add('is-dragging');
+        gsap.to(el, { scale: 1.035, duration: 0.16, ease: 'power2.out', overwrite: 'auto' });
         vx = 0;
         vy = 0;
         prevX = this.x;
@@ -363,10 +420,11 @@ function setupDraggableDialoguePills() {
       },
       onRelease() {
         el.classList.remove('is-dragging');
+        gsap.to(el, { scale: 1, duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
         if (!this.isDragging) return;
 
-        const slideX = Math.max(-36, Math.min(36, vx * 95));
-        const slideY = Math.max(-36, Math.min(36, vy * 95));
+        const slideX = Math.max(-44, Math.min(44, vx * 105));
+        const slideY = Math.max(-44, Math.min(44, vy * 105));
         const br = stageBounds.getBoundingClientRect();
         const elr = el.getBoundingClientRect();
         const minDx = br.left - elr.left;
@@ -377,18 +435,19 @@ function setupDraggableDialoguePills() {
         gsap.to(el, {
           x: this.x + Math.max(minDx, Math.min(maxDx, slideX)),
           y: this.y + Math.max(minDy, Math.min(maxDy, slideY)),
-          duration: 0.42,
+          duration: 0.44,
           ease: 'power3.out',
         });
       },
     });
 
-    if (!fineDesktop.matches) drag.disable();
+    if (isMobile()) drag.disable();
     drags.push(drag);
   });
 
-  fineDesktop.addEventListener('change', (ev) => {
-    drags.forEach((d) => (ev.matches ? d.enable() : d.disable()));
+  window.addEventListener('resize', () => {
+    const mobile = isMobile();
+    drags.forEach((d) => (mobile ? d.disable() : d.enable()));
   });
 }
 
@@ -507,11 +566,296 @@ function setupSantioniHoldMoveDesk() {
   }
 }
 
+/* ---------------------------------------------------------
+   9. 全新满屏曲线 / 闪电漫画页脊线绘制 + 方向切入 + 画中画小格弹射 + SFX 轻弹
+   --------------------------------------------------------- */
+function setupDynamicComicSheets() {
+  if (reduced) return;
+
+  document.querySelectorAll('[data-comic-sheet]').forEach((sheet) => {
+    const spines = [...sheet.querySelectorAll('[data-sheet-spine]')];
+    if (spines.length) {
+      spines.forEach(prepStrokePath);
+      gsap.to(spines, {
+        strokeDashoffset: 0,
+        ease: 'none',
+        stagger: 0.04,
+        scrollTrigger: {
+          trigger: sheet,
+          start: 'top 98%',
+          end: 'top 20%',
+          scrub: 0.45,
+        },
+      });
+    }
+
+    if (!isMobile()) {
+      const panels = [...sheet.querySelectorAll('[data-sheet-panel]')];
+      panels.forEach((panel, idx) => {
+        const dir = panel.getAttribute('data-sheet-panel');
+        const fromVars =
+          dir === 'top'
+            ? { y: -32, opacity: 0.18 }
+            : dir === 'left'
+              ? { x: -38, opacity: 0.18 }
+              : dir === 'right'
+                ? { x: 38, opacity: 0.18 }
+                : { y: 34, opacity: 0.18 };
+
+        gsap.from(panel, {
+          ...fromVars,
+          duration: 0.65,
+          delay: idx * 0.08,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sheet,
+            start: 'top 74%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+
+        const media = panel.querySelector('.c-panel-art');
+        if (media) {
+          gsap.fromTo(
+            media,
+            { scale: 1.07 },
+            {
+              scale: 1,
+              duration: 0.85,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: sheet,
+                start: 'top 74%',
+                toggleActions: 'play none none reverse',
+              },
+            },
+          );
+        }
+      });
+    }
+  });
+
+  // 画中画小分镜格 & 极细节奏条弹射入场（排除 P13 内已由 Hero 时间线控制的节点）
+  document.querySelectorAll('[data-micro-panel]:not([data-p13-reveal])').forEach((el) => {
+    gsap.fromTo(
+      el,
+      { scale: 0.82, y: 18, opacity: 0 },
+      {
+        scale: 1,
+        y: 0,
+        opacity: 1,
+        duration: 0.54,
+        ease: 'back.out(1.7)',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 86%',
+          toggleActions: 'play none none reverse',
+        },
+      },
+    );
+  });
+
+  // SFX 拟声词角标弹射
+  document.querySelectorAll('[data-sfx]').forEach((tag) => {
+    gsap.fromTo(
+      tag,
+      { scale: 0.55, rotation: -12, opacity: 0 },
+      {
+        scale: 1,
+        rotation: -4,
+        opacity: 1,
+        duration: 0.48,
+        ease: 'back.out(1.9)',
+        scrollTrigger: {
+          trigger: tag,
+          start: 'top 88%',
+          toggleActions: 'play none none reverse',
+        },
+      },
+    );
+  });
+}
+
+/* ---------------------------------------------------------
+   9B. 参考图 6：落叶式 4 张透明纸张跨分镜飞舞联动（随滚动掠过闪电裂口并探出底边）
+   --------------------------------------------------------- */
+function setupFlyingPaperCascade() {
+  if (reduced || isMobile()) return;
+  const rushSheet = document.querySelector('#sheet-rush');
+  if (!rushSheet) return;
+
+  const motions = [
+    { sel: '[data-fly-prop="1"]', from: { x: -42, y: -36, rotation: -30 }, to: { x: 46, y: 52, rotation: 8 } },
+    { sel: '[data-fly-prop="2"]', from: { x: 54, y: -24, rotation: 34 }, to: { x: -34, y: 68, rotation: -12 } },
+    { sel: '[data-fly-prop="3"]', from: { x: -24, y: -30, rotation: -24 }, to: { x: 38, y: 58, rotation: 16 } },
+    { sel: '[data-fly-prop="4"]', from: { x: 36, y: -42, rotation: 10 }, to: { x: -28, y: 42, rotation: 32 } },
+  ];
+
+  motions.forEach(({ sel, from, to }) => {
+    const el = rushSheet.querySelector(sel);
+    if (!el) return;
+    el._flyTween = gsap.fromTo(el, from, {
+      ...to,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: rushSheet,
+        start: 'top 85%',
+        end: 'bottom 20%',
+        scrub: 0.7,
+      },
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   10. 空屏简历引导页 & 黄蓝双线门外发展页（脊线续绘 + 路线筛选 + 节点显现）
+   --------------------------------------------------------- */
+function setupBridgeAndEvolution() {
+  const bridge = document.querySelector('[data-recruiter-bridge]');
+  const evo = document.querySelector('[data-story-evolution]');
+
+  // 10A. 空屏内点击「向下展开发展页」平滑滚至发展页
+  bridge?.querySelector('.bridge-continue-cue')?.addEventListener('click', (e) => {
+    const href = e.currentTarget.getAttribute('href');
+    const target = href ? document.querySelector(href) : null;
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // 10B. 发展页黄蓝路线筛选器（ALL / YELLOW / BLUE）
+  if (evo) {
+    const tabs = [...evo.querySelectorAll('[data-evo-filter]')];
+    const rows = [...evo.querySelectorAll('[data-evo-node]')];
+
+    const applyTrack = (track) => {
+      evo.setAttribute('data-active-track', track);
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute('data-evo-filter') === track;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      rows.forEach((row) => {
+        const rowTrack = row.getAttribute('data-evo-track');
+        const dimmed = track !== 'all' && rowTrack !== track;
+        row.classList.toggle('is-dimmed', dimmed);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const track = tab.getAttribute('data-evo-filter') || 'all';
+        applyTrack(track);
+      });
+    });
+  }
+
+  if (reduced) return;
+
+  // 10C. 空屏黄蓝双线顺着滚动从 #sheet-exit 底部 x=806 连续滑入归中至 x=720
+  if (bridge) {
+    const core = [...bridge.querySelectorAll('[data-bridge-spine-core]')];
+    const glows = [...bridge.querySelectorAll('[data-bridge-spine]')];
+    const allPaths = [...core, ...glows];
+    allPaths.forEach(prepStrokePath);
+
+    if (allPaths.length) {
+      gsap.to(allPaths, {
+        strokeDashoffset: 0,
+        ease: 'none',
+        stagger: 0.02,
+        scrollTrigger: {
+          trigger: bridge,
+          start: 'top 96%',
+          end: 'bottom bottom',
+          scrub: 0.45,
+        },
+      });
+    }
+
+    const reveals = [...bridge.querySelectorAll('[data-bridge-reveal]')];
+    if (reveals.length) {
+      gsap.from(reveals, {
+        y: 22,
+        opacity: 0,
+        duration: 0.62,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: bridge,
+          start: 'top 68%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+    }
+  }
+
+  // 10D. 发展页顶部黄蓝承接颈 + 中轴双线随滚动延展 + 左右分支节点渐次显现
+  if (evo) {
+    const neckPaths = [...evo.querySelectorAll('[data-evo-neck-core], [data-evo-neck]')];
+    neckPaths.forEach(prepStrokePath);
+    if (neckPaths.length) {
+      gsap.to(neckPaths, {
+        strokeDashoffset: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: evo,
+          start: 'top 94%',
+          end: 'top 62%',
+          scrub: 0.4,
+        },
+      });
+    }
+
+    const timeline = evo.querySelector('[data-evo-timeline]');
+    const spineFill = evo.querySelector('[data-evo-spine-fill]');
+    if (timeline && spineFill) {
+      gsap.fromTo(
+        spineFill,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: timeline,
+            start: 'top 76%',
+            end: 'bottom 68%',
+            scrub: 0.45,
+          },
+        },
+      );
+    }
+
+    const evoNodes = [...evo.querySelectorAll('[data-evo-node]')];
+    evoNodes.forEach((row) => {
+      const isYellow = row.getAttribute('data-evo-track') === 'yellow';
+      const card = row.querySelector('.evo-card');
+      if (!card) return;
+      gsap.from(card, {
+        x: isMobile() ? 0 : isYellow ? -26 : 26,
+        y: 18,
+        opacity: 0,
+        duration: 0.56,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: row,
+          start: 'top 84%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+    });
+  }
+}
+
 setupHeroToP13Morph();
 setupP14ThenPhoneRise();
 setupMindscapeCinema();
 setupSantioniHoldMoveDesk();
 setupP15TwoPanels();
+setupDynamicComicSheets();
+setupFlyingPaperCascade();
 setupSantioniGaze();
 setupVinylProgress();
-setupDraggableDialoguePills();
+setupBridgeAndEvolution();

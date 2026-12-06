@@ -1,0 +1,47 @@
+:root {
+  /* SANKE VI 2.0 Primitive Tokens */
+  --sanke-day-canvas: #F4F1EA;
+  --sanke-day-surface: #ECE7DC;
+  --sanke-sage: #465B4B;
+  --sanke-sage-deep: #2E3D32;
+  --sanke-latte-roast: #8C6A4A;
+
+  --sanke-night-canvas: #161816;
+  --sanke-night-surface: #1F2320;
+  --sanke-wine-lees: #7A2E3A;
+  --sanke-amber-brass: #B89B72;
+
+  --sanke-day-ink: #1E241F;
+  --sanke-day-muted: #6B746C;
+  --sanke-day-border: #DCD7CC;
+
+  --sanke-night-ink: #EFECE4;
+  --sanke-night-muted: #8E958E;
+  --sanke-night-border: #2C322D;
+
+  /* Typography */
+  --font-display-zh: 'Noto Serif SC', 'Source Han Serif SC', serif;
+  --font-display-en: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', 'Noto Sans SC', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-sanke-mode="day"] {
+  --bg: var(--sanke-day-canvas);
+  --surface: var(--sanke-day-surface);
+  --primary: var(--sanke-sage);
+  --accent: var(--sanke-latte-roast);
+  --ink: var(--sanke-day-ink);
+  --muted: var(--sanke-day-muted);
+  --border: var(--sanke-day-border);
+}
+
+[data-sanke-mode="night"] {
+  --bg: var(--sanke-night-canvas);
+  --surface: var(--sanke-night-surface);
+  --primary: var(--sanke-amber-brass);
+  --accent: var(--sanke-wine-lees);
+  --ink: var(--sanke-night-ink);
+  --muted: var(--sanke-night-muted);
+  --border: var(--sanke-night-border);
+}

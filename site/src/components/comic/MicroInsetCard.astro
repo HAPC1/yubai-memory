@@ -1,0 +1,319 @@
+---
+import StoryboardSlot from './StoryboardSlot.astro';
+import type { MicroInsetSpec } from '../../data/comicProto';
+
+interface Props {
+  item: MicroInsetSpec;
+  variantClass: string;
+  polaroid?: boolean;
+  p13Reveal?: boolean;
+}
+
+const { item, variantClass, polaroid = false, p13Reveal = false } = Astro.props;
+---
+
+<aside
+  class:list={['micro-inset', { 'micro-inset--polaroid': polaroid }, variantClass]}
+  data-micro-panel
+  data-flip-card
+  data-flipped="false"
+  data-toy-draggable="pip"
+  data-p13-reveal={p13Reveal ? '' : undefined}
+>
+  <div class="pip-flipper">
+    <!-- 正面：漫画画中画特写 -->
+    <div class="pip-face pip-face--front">
+      <div class="micro-inset-media">
+        {
+          item.image ? (
+            <img src={item.image} alt={item.title} loading="lazy" />
+          ) : (
+            <StoryboardSlot
+              filename={item.placeholder.filename}
+              ratio={item.placeholder.ratio}
+              styleLabel={item.placeholder.styleLabel}
+              hint={item.placeholder.hint}
+              badge={item.placeholder.badge}
+              compact={true}
+            />
+          )
+        }
+        {item.sfx && <span class="comic-sfx-tag comic-sfx-tag--alert sfx-micro" data-sfx>{item.sfx}</span>}
+        <button
+          type="button"
+          class="pip-flip-btn"
+          data-flip-toggle
+          title="翻转查看幕后设计笔记与简历入口"
+          aria-label={`翻转 ${item.code} 查看幕后笔记`}
+        >
+          ↻ 幕后
+        </button>
+      </div>
+      <div class="micro-inset-foot">
+        <span class="micro-code">{item.code} // {item.badge}</span>
+        <strong>{item.title}</strong>
+      </div>
+    </div>
+
+    <!-- 背面：暗黑潮玩幕后笔记 + RECRUITER 转化按钮 -->
+    <div class="pip-face pip-face--back">
+      <div class="pip-back-top">
+        <span class="pip-back-kicker">{item.backNote.kicker}</span>
+        <button
+          type="button"
+          class="pip-flip-btn pip-flip-btn--back"
+          data-flip-toggle
+          title="翻回漫画画面"
+          aria-label="翻回正面漫画画面"
+        >
+          ↻ 正面
+        </button>
+      </div>
+
+      <h4 class="pip-back-title">{item.backNote.heading}</h4>
+      <p class="pip-back-detail">{item.backNote.detail}</p>
+
+      <div class="pip-back-tech">
+        {item.backNote.tech.map((t) => <span>{t}</span>)}
+      </div>
+
+      {
+        item.backNote.recruiterTarget && (
+          <button
+            type="button"
+            class="pip-recruiter-cta"
+            data-open-recruiter={item.backNote.recruiterTarget}
+          >
+            {item.backNote.recruiterLabel ?? '直达 RECRUITER ↗'}
+          </button>
+        )
+      }
+    </div>
+  </div>
+</aside>
+
+<style>
+  .micro-inset {
+    position: absolute;
+    z-index: 30;
+    width: clamp(205px, 17vw, 260px);
+    perspective: 1100px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+    padding: 0;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    will-change: transform, opacity;
+  }
+
+  .micro-inset-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 2.5px solid var(--ink-primary);
+    background: #eef1f5;
+  }
+
+  .micro-inset--polaroid .micro-inset-media {
+    border: 2px solid var(--ink-primary);
+  }
+
+  .micro-inset-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  .micro-inset-foot {
+    padding: 7px 9px 9px;
+    display: grid;
+    gap: 2px;
+  }
+
+  .micro-code {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--burst-cobalt);
+  }
+
+  .micro-inset-foot strong {
+    font-family: var(--font-zh);
+    font-size: 0.78rem;
+    color: var(--ink-primary);
+  }
+
+  .sfx-micro {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 4;
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 2px solid var(--ink-primary);
+    background: var(--burst-alert);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 900;
+    transform: rotate(-4deg);
+    box-shadow: 2px 2px 0 var(--ink-primary);
+    pointer-events: none;
+  }
+
+  .pip-flipper {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .micro-inset[data-flipped='true'] .pip-flipper {
+    transform: rotateY(180deg);
+  }
+
+  .pip-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--bg-surface);
+    border: 3px solid var(--ink-primary);
+    box-shadow: 7px 8px 0 rgba(24, 24, 27, 0.34);
+    overflow: hidden;
+    border-radius: 6px;
+  }
+
+  .micro-inset--polaroid .pip-face--front {
+    padding: 7px 7px 0;
+    background: #fbfaf6;
+    border-radius: 4px;
+  }
+
+  .pip-face--back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    background: #16181e;
+    color: var(--ink-display-light);
+    border-color: var(--burst-yellow);
+    box-shadow: 7px 8px 0 rgba(24, 24, 27, 0.45);
+    padding: 11px 12px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 6px;
+    align-content: start;
+  }
+
+  .pip-flip-btn {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    z-index: 6;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--ink-primary);
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink-primary);
+    transition: transform 0.18s var(--ease-snap), background 0.18s;
+  }
+
+  .pip-flip-btn:hover {
+    background: var(--ink-primary);
+    color: var(--burst-yellow);
+    transform: translateY(-1px);
+  }
+
+  .pip-back-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .pip-flip-btn--back {
+    position: static;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: none;
+  }
+
+  .pip-flip-btn--back:hover {
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+    border-color: var(--burst-yellow);
+  }
+
+  .pip-back-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--burst-yellow);
+  }
+
+  .pip-back-title {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 0.82rem;
+    line-height: 1.3;
+    color: #fff;
+  }
+
+  .pip-back-detail {
+    margin: 0;
+    font-family: var(--font-zh);
+    font-size: 0.7rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.78);
+    overflow: hidden;
+  }
+
+  .pip-back-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .pip-back-tech span {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: #d6e4ff;
+  }
+
+  .pip-recruiter-cta {
+    width: 100%;
+    padding: 5px 8px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--burst-yellow);
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+  }
+
+  .pip-recruiter-cta:hover {
+    background: var(--burst-cobalt);
+    border-color: var(--burst-cobalt);
+    color: #fff;
+  }
+</style>

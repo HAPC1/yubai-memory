@@ -11,8 +11,8 @@ interface Props extends HTMLAttributes<'div'> {
 
 const {
   variant,
-  primaryColor = 'var(--burst-yellow)',
-  secondaryColor = 'var(--burst-cobalt)',
+  primaryColor = 'var(--spine-yellow)',
+  secondaryColor = 'var(--spine-blue)',
   marqueeText = '// 13:14!! // 76 MINUTES TO 14:30 INTERVIEW // WAKE UP //',
   spineId,
   class: className,
@@ -130,8 +130,8 @@ const {
     transform: translate(-50%, -50%) rotate(45deg);
     background: linear-gradient(
       135deg,
-      var(--sp-primary, var(--burst-yellow)) 0% 50%,
-      var(--sp-secondary, var(--burst-cobalt)) 50% 100%
+      var(--sp-primary, var(--spine-yellow)) 0% 50%,
+      var(--sp-secondary, var(--spine-blue)) 50% 100%
     );
     border: 4px solid var(--bg-surface);
     box-shadow: 0 0 0 3px var(--ink-primary);
@@ -143,11 +143,11 @@ const {
     width: 100%;
     overflow: hidden;
     background: var(--ink-primary);
-    color: var(--mq-primary, var(--burst-yellow));
+    color: var(--mq-primary, var(--spine-yellow));
     border-top: 3px solid var(--ink-primary);
     border-bottom: 3px solid var(--ink-primary);
-    box-shadow: inset 0 3px 0 var(--mq-primary, var(--burst-yellow)),
-      inset 0 -3px 0 var(--mq-secondary, var(--burst-cobalt));
+    box-shadow: inset 0 3px 0 var(--mq-primary, var(--spine-yellow)),
+      inset 0 -3px 0 var(--mq-secondary, var(--spine-blue));
     padding: 10px 0;
     z-index: var(--z-title);
   }

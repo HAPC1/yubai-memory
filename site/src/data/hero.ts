@@ -6,9 +6,16 @@ export const PENDING = '[ 待填入 ]';
 export const nav = {
   brand: 'YUBAI.',
   links: [
-    { label: 'Story', href: '#next', action: 'scroll' },
-    { label: 'Projects', href: '#recruiter-projects', action: 'recruiter' },
-    { label: 'About', href: '#recruiter-top', action: 'recruiter' },
+    { label: 'Story', href: '#next', action: 'story', target: 'story' },
+    { label: '3D Skills', href: '/recruiter/#recruiter-strengths-intro', action: 'recruiter', target: 'strengths-intro' },
+    { label: 'Projects', href: '/recruiter/?target=projects', action: 'recruiter', target: 'projects' },
+    { label: 'Contact', href: '/recruiter/?target=contact', action: 'recruiter', target: 'contact' },
+  ],
+  recruiterLinks: [
+    { label: '目录 Directory', href: '#recruiter-top', action: 'recruiter', target: 'top' },
+    { label: '3D 能力魔方', href: '#recruiter-strengths-intro', action: 'recruiter', target: 'strengths-intro' },
+    { label: '经历时间轴', href: '#recruiter-experience-hub', action: 'recruiter', target: 'projects' },
+    { label: '联系 / PDF', href: '#recruiter-contact', action: 'recruiter', target: 'contact' },
   ],
 } as const;
 
@@ -17,8 +24,8 @@ export const hero = {
   titleWord: 'INTERVIEW',
   srSummary: '正午午睡，14:30 面试。滚动唤醒故事。',
   cta: 'Scroll to wake',
-  bg: { src: '/assets/hero-bg-room.webp', width: 1376, height: 768 },
-  fg: { src: '/assets/hero-fg-subject.png', width: 1376, height: 768 },
+  bg: { src: '/assets/v2/13B.jpg', width: 1600, height: 900 },
+  fg: { src: '/assets/v2/hero-fg-13b.png', width: 1600, height: 900 },
 };
 
 export type StickerId = 'starburst' | 'polaroid' | 'sleepy' | 'clock' | 'battery';
@@ -194,6 +201,14 @@ export const recruiter = {
       rows: [
         { k: '社团 / 活动', v: PENDING },
         { k: '角色 / 收获', v: PENDING },
+      ],
+    },
+    {
+      id: 'about',
+      title: '个人评价',
+      rows: [
+        { k: '核心特质', v: PENDING },
+        { k: '自我总结', v: PENDING },
       ],
     },
   ],

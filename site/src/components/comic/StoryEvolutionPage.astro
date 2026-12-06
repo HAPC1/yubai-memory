@@ -1,0 +1,898 @@
+---
+import { storyEvolutionData } from '../../data/comicProto';
+
+const data = storyEvolutionData;
+---
+
+<!-- =================================================================
+     EVOLUTION · 黄蓝双线门外发展页（承接空屏中轴 x=720 / 50% 无限向下生长）
+     - 顶部精确对齐 RecruiterBridgeScreen 底部 50% 中轴黄蓝双线，零断层衔接
+     - 黄线（左侧分支）承载故事续写槽，蓝线（右侧分支）承载作品与简历演进
+     - 数据驱动：后续在 comicProto.ts -> storyEvolutionData.nodes 追加节点即可自动生长
+     - 底部保留开放中轴接口（50% CENTER），未来可直接在其下方挂载新全屏章节
+     ================================================================= -->
+<section
+  class="story-evolution"
+  id="story-evolution"
+  data-story-evolution
+  data-gaze-stage="evolution"
+  data-active-track="all"
+  data-stage-section={data.stageLabel}
+  aria-labelledby="evolution-heading"
+>
+  <div class="evo-paper-bg" aria-hidden="true"></div>
+
+  <!-- 顶部无断层承接段：全幅 1440 坐标系严格对齐空屏底部 (720, 1000) 的黄蓝双线 -->
+  <div class="evo-entry-neck" aria-hidden="true">
+    <svg class="evo-neck-svg" viewBox="0 0 1440 112" preserveAspectRatio="none" fill="none">
+      <path data-evo-neck-core d="M 720 0 L 720 96" stroke="#18181B" stroke-width="15" stroke-linecap="butt" />
+      <path data-evo-neck stroke="#DFC052" stroke-width="4.5" stroke-linecap="butt" d="M 717 0 L 717 96" />
+      <path data-evo-neck stroke="#5B88C2" stroke-width="4.5" stroke-linecap="butt" d="M 723 0 L 723 96" />
+    </svg>
+    <span class="evo-entry-diamond"></span>
+  </div>
+
+  <div class="evo-shell">
+    <!-- 发展页头部：标题 + 双线筛选器 -->
+    <header class="evo-header" data-evo-reveal>
+      <div class="evo-kicker-pill">
+        <span class="evo-dual-dots" aria-hidden="true">
+          <i class="is-y"></i>
+          <i class="is-b"></i>
+        </span>
+        <span>{data.kicker}</span>
+      </div>
+
+      <h2 class="evo-heading" id="evolution-heading">{data.heading}</h2>
+      <p class="evo-subheading">{data.subheading}</p>
+
+      <div class="evo-track-tabs" role="tablist" aria-label="按黄蓝路线筛选发展节点">
+        {
+          data.tracks.map((t, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['evo-tab', idx === 0 && 'is-active']}
+              data-evo-filter={t.id}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              <span class:list={['evo-tab-dot', `evo-tab-dot--${t.dot}`]} aria-hidden="true"></span>
+              <span>{t.label}</span>
+            </button>
+          ))
+        }
+      </div>
+    </header>
+
+    <!-- 可扩展黄蓝双轨时间轴舞台（桌面端左黄右蓝交替展开，移动端统一左轨单列） -->
+    <div class="evo-timeline" data-evo-timeline>
+      <!-- 贯穿中轴黄蓝双线（随节点数量自动延展高度，不拉伸线宽） -->
+      <div class="evo-central-spine" aria-hidden="true">
+        <span class="evo-spine-fill" data-evo-spine-fill>
+          <i class="evo-rail-yellow"></i>
+          <i class="evo-rail-blue"></i>
+        </span>
+      </div>
+
+      <ol class="evo-node-list">
+        {
+          data.nodes.map((node) => (
+            <li
+              class:list={[
+                'evo-row',
+                `evo-row--${node.track}`,
+                `evo-row--${node.status}`,
+              ]}
+              data-evo-node
+              data-evo-track={node.track}
+            >
+              <!-- 中轴节点菱形锚点 + 分支连接臂 -->
+              <div class="evo-branch-pin" aria-hidden="true">
+                <span class="evo-pin-diamond"></span>
+                <span class="evo-pin-arm"></span>
+              </div>
+
+              <!-- 发展节点卡片 -->
+              <article class="evo-card">
+                <div class="evo-card-top">
+                  <span class:list={['evo-code-tag', `evo-code-tag--${node.track}`]}>
+                    <span>{node.code}</span>
+                    <span class="evo-code-sep">/</span>
+                    <span>{node.timeMark}</span>
+                  </span>
+                  <span class:list={['evo-status-pill', `evo-status-pill--${node.status}`]}>
+                    <i class="evo-status-dot" aria-hidden="true"></i>
+                    <span>{node.statusLabel}</span>
+                  </span>
+                </div>
+
+                <div class="evo-card-body">
+                  <span class="evo-track-caption">{node.trackLabel}</span>
+                  <h3 class="evo-card-title">{node.title}</h3>
+                  <p class="evo-card-summary">{node.summary}</p>
+                </div>
+
+                <div class="evo-slot-blueprint">
+                  <span class="evo-blueprint-kicker">GROWTH SLOT</span>
+                  <p>{node.placeholderNote}</p>
+                </div>
+
+                <div class="evo-card-foot">
+                  <div class="evo-tags">
+                    {node.tags.map((tag) => <span class="evo-tag">{tag}</span>)}
+                  </div>
+
+                  {
+                    node.action &&
+                      (node.action.recruiterTarget ? (
+                        <button
+                          type="button"
+                          class="evo-action-btn"
+                          data-open-recruiter={node.action.recruiterTarget}
+                        >
+                          <span>{node.action.label}</span>
+                          <span aria-hidden="true">↗</span>
+                        </button>
+                      ) : (
+                        <a class="evo-action-btn" href={node.action.href}>
+                          <span>{node.action.label}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      ))
+                  }
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <!-- 底部开放中轴接口（TO BE CONTINUED）：明确标示黄蓝线可持续向下续接新页面 -->
+    <footer class="evo-socket-footer" data-evo-reveal>
+      <div class="evo-open-tail" aria-hidden="true">
+        <svg class="evo-tail-svg" viewBox="0 0 120 128" fill="none">
+          <path d="M 60 0 L 60 58" stroke="#18181B" stroke-width="15" stroke-linecap="butt" />
+          <path d="M 57 0 L 57 58" stroke="#DFC052" stroke-width="4.5" stroke-linecap="butt" />
+          <path d="M 63 0 L 63 58" stroke="#5B88C2" stroke-width="4.5" stroke-linecap="butt" />
+          <!-- 虚线生长尾端 -->
+          <path d="M 57 66 L 57 110" stroke="#DFC052" stroke-width="4.5" stroke-dasharray="8 8" stroke-linecap="round" />
+          <path d="M 63 66 L 63 110" stroke="#5B88C2" stroke-width="4.5" stroke-dasharray="8 8" stroke-linecap="round" />
+          <path d="M 48 104 L 60 118 L 72 104" stroke="#18181B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="evo-socket-card">
+        <span class="evo-socket-code">{data.socket.code}</span>
+        <strong class="evo-socket-title">{data.socket.title}</strong>
+        <p class="evo-socket-note">{data.socket.note}</p>
+
+        <div class="evo-socket-actions">
+          <button type="button" class="evo-foot-btn evo-foot-btn--primary" data-open-recruiter="top">
+            <span>进入 RECRUITER 简历模式</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <a class="evo-foot-btn" href="#hero">
+            <span>The end. Start again.</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .story-evolution {
+    position: relative;
+    width: 100%;
+    padding: 0 var(--safe-x) clamp(92px, 11vh, 136px);
+    background-color: var(--bg-canvas);
+    overflow: hidden;
+    z-index: 14;
+  }
+
+  .evo-paper-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(rgba(20, 21, 24, 0.05) 1px, transparent 1.25px);
+    background-size: 14px 14px;
+    pointer-events: none;
+  }
+
+  /* 顶部承接颈：严格对齐空屏底部 50% 中轴（全幅 1440 坐标系，任意分辨率零宽差） */
+  .evo-entry-neck {
+    position: relative;
+    z-index: 3;
+    width: calc(100% + var(--safe-x) * 2);
+    margin-left: calc(var(--safe-x) * -1);
+    height: 112px;
+    margin-bottom: 10px;
+  }
+
+  .evo-neck-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .evo-entry-diamond {
+    position: absolute;
+    left: 50%;
+    bottom: 7px;
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--spine-yellow);
+    border: 3px solid #18181b;
+    transform: translateX(-50%) rotate(45deg);
+    z-index: 4;
+  }
+
+  .evo-shell {
+    position: relative;
+    z-index: 4;
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(32px, 5vw, 54px);
+  }
+
+  /* 头部标题区 */
+  .evo-header {
+    max-width: 68ch;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .evo-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    border: 2px solid var(--ink-primary);
+    box-shadow: 3px 3px 0 var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-primary);
+  }
+
+  .evo-dual-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .evo-dual-dots i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .evo-dual-dots i.is-y {
+    background: var(--spine-yellow);
+  }
+
+  .evo-dual-dots i.is-b {
+    background: var(--spine-blue);
+  }
+
+  .evo-heading {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: clamp(1.65rem, 3.1vw, 2.55rem);
+    line-height: 1.2;
+    color: var(--ink-primary);
+  }
+
+  .evo-subheading {
+    font-family: var(--font-zh);
+    font-size: clamp(0.95rem, 1.1vw, 1.02rem);
+    line-height: 1.75;
+    color: var(--ink-secondary);
+  }
+
+  /* 双线筛选胶囊 */
+  .evo-track-tabs {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .evo-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    border: 2px solid rgba(20, 21, 24, 0.22);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s var(--ease-snap),
+      box-shadow 0.2s var(--ease-snap);
+  }
+
+  .evo-tab:hover {
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+    transform: translateY(-2px);
+  }
+
+  .evo-tab.is-active {
+    background: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: var(--bg-surface);
+    box-shadow: 3px 3px 0 rgba(20, 21, 24, 0.22);
+  }
+
+  .evo-tab-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .evo-tab-dot--yellow {
+    background: var(--spine-yellow);
+  }
+
+  .evo-tab-dot--blue {
+    background: var(--spine-blue);
+  }
+
+  .evo-tab-dot--dual {
+    background: linear-gradient(135deg, var(--spine-yellow) 50%, var(--spine-blue) 50%);
+  }
+
+  /* 双轨时间轴容器 */
+  .evo-timeline {
+    position: relative;
+    width: 100%;
+    padding: 12px 0 8px;
+  }
+
+  /* 中央黄蓝双轨（与上方 1440 坐标系同比例 1.0417vw 黑底 + 0.3125vw 双色） */
+  .evo-central-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(12px, 1.0417vw, 20px);
+    background: rgba(24, 24, 27, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .evo-spine-fill {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    background: #18181b;
+    padding: 0 2px;
+    transform-origin: center top;
+    will-change: transform;
+  }
+
+  .evo-rail-yellow,
+  .evo-rail-blue {
+    display: block;
+    width: clamp(3.5px, 0.3125vw, 6px);
+    height: 100%;
+    transition: opacity 0.28s ease;
+  }
+
+  .evo-rail-yellow {
+    background: var(--spine-yellow);
+  }
+
+  .evo-rail-blue {
+    background: var(--spine-blue);
+  }
+
+  /* 筛选某条线时，另一条轨柔和退让 */
+  .story-evolution[data-active-track='yellow'] .evo-rail-blue {
+    opacity: 0.22;
+  }
+
+  .story-evolution[data-active-track='blue'] .evo-rail-yellow {
+    opacity: 0.22;
+  }
+
+  .evo-node-list {
+    list-style: none;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: clamp(22px, 3.2vw, 34px);
+  }
+
+  .evo-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 72px 1fr;
+    align-items: center;
+    transition: opacity 0.28s ease, transform 0.28s var(--ease-snap);
+  }
+
+  .evo-row.is-dimmed {
+    opacity: 0.34;
+    transform: scale(0.985);
+  }
+
+  /* 黄线节点落左列，蓝线节点落右列 */
+  .evo-row--yellow .evo-card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .evo-row--blue .evo-card {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .evo-branch-pin {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    height: 32px;
+    display: grid;
+    place-items: center;
+  }
+
+  .evo-pin-diamond {
+    position: relative;
+    z-index: 3;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    transform: rotate(45deg);
+    border: 2.5px solid var(--ink-primary);
+    background: var(--bg-surface);
+    transition: transform 0.25s var(--ease-punch);
+  }
+
+  .evo-row--yellow .evo-pin-diamond {
+    background: var(--spine-yellow);
+  }
+
+  .evo-row--blue .evo-pin-diamond {
+    background: var(--spine-blue);
+  }
+
+  .evo-row:hover .evo-pin-diamond {
+    transform: rotate(45deg) scale(1.22);
+  }
+
+  .evo-pin-arm {
+    position: absolute;
+    top: 50%;
+    height: 4px;
+    width: 36px;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+
+  .evo-row--yellow .evo-pin-arm {
+    left: 0;
+    background: linear-gradient(90deg, var(--ink-primary), var(--spine-yellow));
+  }
+
+  .evo-row--blue .evo-pin-arm {
+    right: 0;
+    background: linear-gradient(90deg, var(--spine-blue), var(--ink-primary));
+  }
+
+  /* 节点卡片：延续 RecruiterOverlay 纸面编辑感 + 漫画模切角标 */
+  .evo-card {
+    position: relative;
+    padding: clamp(18px, 2.4vw, 26px);
+    border-radius: 18px;
+    background: var(--bg-surface);
+    border: 2.5px solid var(--ink-primary);
+    box-shadow: 5px 5px 0 var(--ink-primary);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition:
+      transform 0.24s var(--ease-snap),
+      box-shadow 0.24s var(--ease-snap),
+      background 0.24s ease;
+  }
+
+  .evo-row--yellow .evo-card {
+    border-top: 6px solid var(--spine-yellow);
+  }
+
+  .evo-row--blue .evo-card {
+    border-top: 6px solid var(--spine-blue);
+  }
+
+  .evo-row--slot .evo-card {
+    background: color-mix(in srgb, var(--bg-surface) 92%, var(--pastel-butter));
+  }
+
+  .evo-card:hover {
+    transform: translate(-2px, -3px);
+    box-shadow: 8px 8px 0 var(--ink-primary);
+  }
+
+  .evo-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .evo-code-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 2px solid var(--bg-surface);
+    outline: 1.8px solid var(--ink-primary);
+    outline-offset: -3.5px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .evo-code-tag--yellow {
+    background: var(--spine-yellow);
+    color: var(--ink-primary);
+  }
+
+  .evo-code-tag--blue {
+    background: var(--spine-blue);
+    color: var(--bg-surface);
+  }
+
+  .evo-code-sep {
+    opacity: 0.6;
+  }
+
+  .evo-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 1.5px solid rgba(20, 21, 24, 0.18);
+    background: var(--bg-canvas);
+    color: var(--ink-secondary);
+  }
+
+  .evo-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-secondary);
+  }
+
+  .evo-status-pill--live {
+    background: var(--pastel-mint);
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+  }
+
+  .evo-status-pill--live .evo-status-dot {
+    background: var(--burst-mint);
+  }
+
+  .evo-status-pill--slot {
+    border-style: dashed;
+  }
+
+  .evo-status-pill--slot .evo-status-dot {
+    background: var(--spine-yellow);
+  }
+
+  .evo-status-pill--open .evo-status-dot {
+    background: var(--spine-blue);
+  }
+
+  .evo-card-body {
+    display: grid;
+    gap: 6px;
+  }
+
+  .evo-track-caption {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+  }
+
+  .evo-card-title {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: clamp(1.18rem, 1.7vw, 1.44rem);
+    line-height: 1.28;
+    color: var(--ink-primary);
+  }
+
+  .evo-card-summary {
+    font-family: var(--font-zh);
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--ink-secondary);
+  }
+
+  /* 扩展蓝图槽提示区 */
+  .evo-slot-blueprint {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--bg-canvas) 82%, var(--bg-surface));
+    border: 1.5px dashed rgba(20, 21, 24, 0.28);
+    display: grid;
+    gap: 3px;
+  }
+
+  .evo-blueprint-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--spine-blue);
+  }
+
+  .evo-slot-blueprint p {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+
+  .evo-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .evo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .evo-tag {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-canvas);
+    border: 1px solid rgba(20, 21, 24, 0.16);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-secondary);
+  }
+
+  .evo-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--spine-yellow);
+    border: 2px solid var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s var(--ease-snap);
+  }
+
+  .evo-action-btn:hover {
+    background: var(--spine-yellow);
+    color: var(--ink-primary);
+    transform: translateY(-2px);
+  }
+
+  /* 底部开放续接接口 */
+  .evo-socket-footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: -18px;
+  }
+
+  .evo-open-tail {
+    display: flex;
+    justify-content: center;
+  }
+
+  .evo-tail-svg {
+    width: 120px;
+    height: 128px;
+    overflow: visible;
+  }
+
+  .evo-socket-card {
+    width: min(100%, 660px);
+    padding: clamp(22px, 3.2vw, 32px) clamp(20px, 3.6vw, 36px);
+    border-radius: 22px;
+    background: var(--bg-surface);
+    border: 2px dashed rgba(20, 21, 24, 0.34);
+    box-shadow: 0 14px 36px rgba(20, 21, 24, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .evo-socket-code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--spine-blue);
+  }
+
+  .evo-socket-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+    letter-spacing: 0.06em;
+    color: var(--ink-primary);
+  }
+
+  .evo-socket-note {
+    max-width: 48ch;
+    font-family: var(--font-zh);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+
+  .evo-socket-actions {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .evo-foot-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 2px solid var(--ink-primary);
+    box-shadow: 3px 3px 0 var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s var(--ease-snap);
+  }
+
+  .evo-foot-btn:hover {
+    background: var(--pastel-butter);
+    transform: translate(-1px, -2px);
+  }
+
+  .evo-foot-btn--primary {
+    background: var(--ink-primary);
+    color: var(--spine-yellow);
+  }
+
+  .evo-foot-btn--primary:hover {
+    background: var(--spine-yellow);
+    color: var(--ink-primary);
+  }
+
+  /* 移动端与窄屏：自动收敛为左侧黄蓝双轨单列，保持 0px 横向溢出 */
+  @media (max-width: 960px) {
+    .evo-neck-svg {
+      display: none;
+    }
+
+    .evo-entry-neck {
+      height: 76px;
+    }
+
+    .evo-entry-neck::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      background:
+        linear-gradient(
+          90deg,
+          #18181b 0 2px,
+          var(--spine-yellow) 2px 5px,
+          #18181b 5px 7px,
+          var(--spine-blue) 7px 10px,
+          #18181b 10px 12px
+        );
+    }
+
+    .evo-central-spine {
+      left: 16px;
+      transform: none;
+      width: 12px;
+    }
+
+    .evo-rail-yellow,
+    .evo-rail-blue {
+      width: 3.5px;
+    }
+
+    .evo-row {
+      grid-template-columns: 44px 1fr;
+    }
+
+    .evo-row--yellow .evo-card,
+    .evo-row--blue .evo-card {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .evo-branch-pin {
+      grid-column: 1;
+      grid-row: 1;
+      justify-items: start;
+      padding-left: 14px;
+    }
+
+    .evo-row--yellow .evo-pin-arm,
+    .evo-row--blue .evo-pin-arm {
+      left: 22px;
+      right: auto;
+      width: 22px;
+    }
+  }
+</style>

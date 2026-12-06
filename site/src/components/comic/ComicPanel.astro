@@ -1,10 +1,21 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import StoryboardSlot from './StoryboardSlot.astro';
+
+interface PlaceholderSpec {
+  filename: string;
+  ratio?: string;
+  styleLabel?: string;
+  hint: string;
+  badge?: string;
+  compact?: boolean;
+}
 
 interface Props extends HTMLAttributes<'article'> {
   code: string;
   image?: string;
   imageAlt?: string;
+  placeholder?: PlaceholderSpec;
   artStyle?: '3d' | '2d';
   clipPolygon?: string;
   boil?: boolean;
@@ -16,6 +27,7 @@ const {
   code,
   image,
   imageAlt = '',
+  placeholder,
   artStyle = '2d',
   clipPolygon,
   boil = false,
@@ -49,7 +61,7 @@ const panelStyle = [
     data-boil={boil ? '' : undefined}
   >
     {
-      image && (
+      image ? (
         <img
           class="c-panel-bg"
           src={image}
@@ -57,6 +69,17 @@ const panelStyle = [
           loading="lazy"
           decoding="async"
         />
+      ) : (
+        placeholder && (
+          <StoryboardSlot
+            filename={placeholder.filename}
+            ratio={placeholder.ratio}
+            styleLabel={placeholder.styleLabel}
+            hint={placeholder.hint}
+            badge={placeholder.badge}
+            compact={placeholder.compact}
+          />
+        )
       )
     }
     {artStyle === '2d' && <div class="halftone-layer" aria-hidden="true" />}

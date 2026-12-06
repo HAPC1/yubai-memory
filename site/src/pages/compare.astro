@@ -1,0 +1,840 @@
+---
+import '../styles/tokens.css';
+
+interface CompareOption {
+  id: string;
+  label: string;
+  tag: 'OLD' | 'NEW' | 'ALT';
+  src: string;
+  filename: string;
+  note?: string;
+}
+
+interface CompareSlot {
+  code: string;
+  act: string;
+  title: string;
+  defaultPick: string;
+  options: CompareOption[];
+}
+
+const duplicateSlots: CompareSlot[] = [
+  {
+    code: '13-A',
+    act: 'ACT 0 · P13 左格',
+    title: '桌面手机连环震动',
+    defaultPick: 'new',
+    options: [
+      {
+        id: 'old',
+        label: '旧版',
+        tag: 'OLD',
+        src: '/assets/shot-13a-phone-buzz-3d.jpg',
+        filename: 'shot-13a-phone-buzz-3d.jpg',
+      },
+      {
+        id: 'new',
+        label: '新版',
+        tag: 'NEW',
+        src: '/assets/v2/13A.jpg',
+        filename: 'v2/13A.jpg',
+      },
+    ],
+  },
+  {
+    code: '13-B',
+    act: 'ACT 0 · HERO / P13 中央主格',
+    title: '正午斜光 · 趴睡主视角',
+    defaultPick: 'old',
+    options: [
+      {
+        id: 'old',
+        label: '旧版（当前 Hero 分层交互）',
+        tag: 'OLD',
+        src: '/assets/hero-fg-composite-pillow.png',
+        filename: 'hero-bg-room.webp + hero-fg-subject.png',
+        note: '支持前景/背景视差与可拖拽贴纸',
+      },
+      {
+        id: 'alt',
+        label: '旧版备选（单图 3D）',
+        tag: 'ALT',
+        src: '/assets/shot-01-nap-phone-3d.jpg',
+        filename: 'shot-01-nap-phone-3d.jpg',
+      },
+      {
+        id: 'new',
+        label: '新版（13B 单图）',
+        tag: 'NEW',
+        src: '/assets/v2/13B.jpg',
+        filename: 'v2/13B.jpg',
+      },
+    ],
+  },
+  {
+    code: '13-C',
+    act: 'ACT 0 · P13 右格',
+    title: '迷糊瞥一眼，反手按掉',
+    defaultPick: 'new',
+    options: [
+      {
+        id: 'old',
+        label: '旧版',
+        tag: 'OLD',
+        src: '/assets/shot-13c-push-phone-3d.jpg',
+        filename: 'shot-13c-push-phone-3d.jpg',
+      },
+      {
+        id: 'new',
+        label: '新版',
+        tag: 'NEW',
+        src: '/assets/v2/13C.jpg',
+        filename: 'v2/13C.jpg',
+      },
+    ],
+  },
+  {
+    code: '14-A',
+    act: 'ACT 1 · P14 顶部 V 型框',
+    title: '房间角落特写 · 正午斜光',
+    defaultPick: 'new',
+    options: [
+      {
+        id: 'old',
+        label: '旧版',
+        tag: 'OLD',
+        src: '/assets/shot-14a-noon-desk-3d.jpg',
+        filename: 'shot-14a-noon-desk-3d.jpg',
+      },
+      {
+        id: 'new',
+        label: '新版',
+        tag: 'NEW',
+        src: '/assets/v2/14A.jpg',
+        filename: 'v2/14A.jpg',
+      },
+    ],
+  },
+  {
+    code: '14-B',
+    act: 'ACT 1 · P14 左闪电框',
+    title: '大脑延迟 0.5 秒突然惊醒',
+    defaultPick: 'new',
+    options: [
+      {
+        id: 'old',
+        label: '旧版',
+        tag: 'OLD',
+        src: '/assets/shot-14b-waking-grope-3d.jpg',
+        filename: 'shot-14b-waking-grope-3d.jpg',
+      },
+      {
+        id: 'new',
+        label: '新版',
+        tag: 'NEW',
+        src: '/assets/v2/14B.jpg',
+        filename: 'v2/14B.jpg',
+      },
+    ],
+  },
+  {
+    code: '14-C',
+    act: 'ACT 1 · P14 右闪电框',
+    title: '一把掀开枕头猛抬头',
+    defaultPick: 'new',
+    options: [
+      {
+        id: 'old',
+        label: '旧版',
+        tag: 'OLD',
+        src: '/assets/shot-05-wake-shock-3d.jpg',
+        filename: 'shot-05-wake-shock-3d.jpg',
+      },
+      {
+        id: 'new',
+        label: '新版',
+        tag: 'NEW',
+        src: '/assets/v2/14C.jpg',
+        filename: 'v2/14C.jpg',
+      },
+    ],
+  },
+  {
+    code: 'MINDSCAPE',
+    act: 'ACT 2 · 绝区零影画节点',
+    title: '全屏 2D 影画自我介绍底图',
+    defaultPick: 'new',
+    options: [
+      {
+        id: 'old',
+        label: '旧版（原临时图）',
+        tag: 'OLD',
+        src: '/assets/shot-04-shock-face.webp',
+        filename: 'shot-04-shock-face.webp',
+      },
+      {
+        id: 'new',
+        label: '新版（2D 影画）',
+        tag: 'NEW',
+        src: '/assets/v2/MINDSCAPE.jpg',
+        filename: 'v2/MINDSCAPE.jpg',
+      },
+    ],
+  },
+  {
+    code: 'RUSH 01',
+    act: 'ACT 4 · 冲刺摔倒顶格',
+    title: '狂扫桌面：4 份资料 + iPad 全塞进包',
+    defaultPick: 'new',
+    options: [
+      {
+        id: 'old',
+        label: '旧版',
+        tag: 'OLD',
+        src: '/assets/shot-06-desk-papers.webp',
+        filename: 'shot-06-desk-papers.webp',
+      },
+      {
+        id: 'new',
+        label: '新版',
+        tag: 'NEW',
+        src: '/assets/v2/RUSH01.jpg',
+        filename: 'v2/RUSH01.jpg',
+      },
+    ],
+  },
+  {
+    code: 'RUSH 03',
+    act: 'ACT 4 · 冲刺摔倒右下格',
+    title: '脚下一滑扑倒！4 份资料扇形飞散',
+    defaultPick: 'new',
+    options: [
+      {
+        id: 'old',
+        label: '旧版',
+        tag: 'OLD',
+        src: '/assets/shot-03-trip-fall-3d.jpg',
+        filename: 'shot-03-trip-fall-3d.jpg',
+      },
+      {
+        id: 'new',
+        label: '新版',
+        tag: 'NEW',
+        src: '/assets/v2/RUSH03.jpg',
+        filename: 'v2/RUSH03.jpg',
+      },
+    ],
+  },
+  {
+    code: '15-A',
+    act: 'ACT 4B · P15 左斜切格',
+    title: '2D 漫画分镜 · 收拾东西',
+    defaultPick: 'new',
+    options: [
+      {
+        id: 'old',
+        label: '旧版',
+        tag: 'OLD',
+        src: '/assets/shot-06-desk-papers.webp',
+        filename: 'shot-06-desk-papers.webp',
+      },
+      {
+        id: 'new',
+        label: '新版',
+        tag: 'NEW',
+        src: '/assets/v2/15A.jpg',
+        filename: 'v2/15A.jpg',
+      },
+    ],
+  },
+  {
+    code: '15-B',
+    act: 'ACT 4B · P15 右斜切格',
+    title: '3D 画风动作分镜位',
+    defaultPick: 'new',
+    options: [
+      {
+        id: 'old',
+        label: '旧版',
+        tag: 'OLD',
+        src: '/assets/shot-03-trip-fall-3d.jpg',
+        filename: 'shot-03-trip-fall-3d.jpg',
+      },
+      {
+        id: 'new',
+        label: '新版',
+        tag: 'NEW',
+        src: '/assets/v2/15B.jpg',
+        filename: 'v2/15B.jpg',
+      },
+    ],
+  },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YUBAI. · 重复分镜版本对比挑选（共 11 格）</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="kicker">VERSION PICKER // 11 DUPLICATE SLOTS</span>
+          <h1>新旧版本逐格对比挑选</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-ghost" href="/comic-proto/" target="_blank">去漫画页看整体效果 ↗</a>
+          <button type="button" class="btn btn-ghost" id="btn-all-old">全选旧版</button>
+          <button type="button" class="btn btn-ghost" id="btn-all-new">全选新版</button>
+          <button type="button" class="btn btn-primary" id="btn-copy">
+            复制选择清单 (<span id="pick-count">11</span>/11)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p class="intro">
+        下面列出了<strong>全部 11 个同时存在旧版与新版的分镜格</strong>（其余 18 个原空白占位格已自动全部填入新版）。
+        点击任意图片卡片即可选中该版本；点右上角「放大」可看全屏细节。选完后点顶部「复制选择清单」发给我，我会立刻按你的选择切换！
+      </p>
+
+      <div class="slot-list">
+        {
+          duplicateSlots.map((slot, index) => (
+            <section
+              class="slot-card"
+              data-slot={slot.code}
+              data-default={slot.defaultPick}
+            >
+              <div class="slot-head">
+                <span class="slot-idx">{String(index + 1).padStart(2, '0')}</span>
+                <strong class="slot-code">{slot.code}</strong>
+                <span class="slot-act">{slot.act}</span>
+                <span class="slot-title">{slot.title}</span>
+                <span class="slot-current" data-slot-status>
+                  当前选择：—
+                </span>
+              </div>
+
+              <div class:list={['opt-grid', slot.options.length === 3 && 'opt-grid--3']}>
+                {slot.options.map((opt) => (
+                  <div
+                    class:list={['opt-card', opt.id === slot.defaultPick && 'is-selected']}
+                    data-option={opt.id}
+                    data-option-label={opt.label}
+                    data-filename={opt.filename}
+                    role="button"
+                    tabindex="0"
+                  >
+                    <div class="opt-media">
+                      <img src={opt.src} alt={`${slot.code} ${opt.label}`} loading="lazy" />
+                      <span class:list={['opt-badge', `opt-badge--${opt.tag.toLowerCase()}`]}>
+                        {opt.tag}
+                      </span>
+                      <span class="opt-check" aria-hidden="true">✓ 已选</span>
+                      <button
+                        type="button"
+                        class="opt-zoom"
+                        data-zoom-src={opt.src}
+                        data-zoom-caption={`${slot.code} · ${opt.label} (${opt.filename})`}
+                        title="放大查看"
+                      >
+                        ⤢ 放大
+                      </button>
+                    </div>
+                    <div class="opt-meta">
+                      <strong>{opt.label}</strong>
+                      <code>{opt.filename}</code>
+                      {opt.note && <small>{opt.note}</small>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+
+      <section class="summary-box">
+        <div class="summary-head">
+          <strong>当前选择清单预览（可直接复制发给我）</strong>
+          <button type="button" class="btn btn-primary" id="btn-copy-bottom">一键复制清单</button>
+        </div>
+        <pre id="summary-text"></pre>
+      </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <div class="lightbox-backdrop" data-close-lb></div>
+      <figure class="lightbox-content">
+        <img id="lb-img" src="" alt="" />
+        <figcaption>
+          <span id="lb-caption"></span>
+          <button type="button" class="btn btn-ghost" data-close-lb>关闭 (ESC)</button>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="toast" id="toast" hidden>已复制到剪贴板，直接粘贴发给我即可！</div>
+
+    <script is:inline>
+      (function () {
+        const STORAGE_KEY = 'yubai_v2_compare_picks_v1';
+        const cards = Array.from(document.querySelectorAll('.slot-card'));
+        let picks = {};
+        try {
+          picks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+        } catch {
+          picks = {};
+        }
+
+        function save() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(picks));
+          } catch {}
+        }
+
+        function render() {
+          const lines = [];
+          cards.forEach((slotEl) => {
+            const code = slotEl.dataset.slot;
+            const chosen = picks[code] || slotEl.dataset.default || 'new';
+            picks[code] = chosen;
+            const opts = Array.from(slotEl.querySelectorAll('.opt-card'));
+            let chosenLabel = '';
+            let chosenFile = '';
+            opts.forEach((o) => {
+              const isSel = o.dataset.option === chosen;
+              o.classList.toggle('is-selected', isSel);
+              if (isSel) {
+                chosenLabel = o.dataset.optionLabel || chosen;
+                chosenFile = o.dataset.filename || '';
+              }
+            });
+            const statusEl = slotEl.querySelector('[data-slot-status]');
+            if (statusEl) statusEl.textContent = '当前选择：' + chosenLabel;
+            lines.push(`${code}: ${chosenLabel} (${chosenFile})`);
+          });
+          document.getElementById('pick-count').textContent = String(cards.length);
+          document.getElementById('summary-text').textContent = lines.join('\n');
+          save();
+        }
+
+        cards.forEach((slotEl) => {
+          const code = slotEl.dataset.slot;
+          slotEl.querySelectorAll('.opt-card').forEach((optEl) => {
+            const pickThis = () => {
+              picks[code] = optEl.dataset.option;
+              render();
+            };
+            optEl.addEventListener('click', (e) => {
+              if (e.target.closest('.opt-zoom')) return;
+              pickThis();
+            });
+            optEl.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                pickThis();
+              }
+            });
+          });
+        });
+
+        document.getElementById('btn-all-old').addEventListener('click', () => {
+          cards.forEach((c) => (picks[c.dataset.slot] = 'old'));
+          render();
+        });
+
+        document.getElementById('btn-all-new').addEventListener('click', () => {
+          cards.forEach((c) => (picks[c.dataset.slot] = 'new'));
+          render();
+        });
+
+        function showToast(msg) {
+          const t = document.getElementById('toast');
+          t.textContent = msg;
+          t.hidden = false;
+          clearTimeout(window.__toastTimer);
+          window.__toastTimer = setTimeout(() => (t.hidden = true), 2600);
+        }
+
+        async function copySummary() {
+          const txt = document.getElementById('summary-text').textContent;
+          try {
+            await navigator.clipboard.writeText(txt);
+            showToast('已复制 11 格选择清单！直接粘贴发给我即可');
+          } catch {
+            showToast('复制失败，请手动复制页面底部清单');
+          }
+        }
+
+        document.getElementById('btn-copy').addEventListener('click', copySummary);
+        document.getElementById('btn-copy-bottom').addEventListener('click', copySummary);
+
+        // Lightbox
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img');
+        const lbCap = document.getElementById('lb-caption');
+
+        document.querySelectorAll('.opt-zoom').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            lbImg.src = btn.dataset.zoomSrc;
+            lbCap.textContent = btn.dataset.zoomCaption;
+            lb.hidden = false;
+          });
+        });
+
+        function closeLb() {
+          lb.hidden = true;
+          lbImg.src = '';
+        }
+
+        document.querySelectorAll('[data-close-lb]').forEach((el) => {
+          el.addEventListener('click', closeLb);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !lb.hidden) closeLb();
+        });
+
+        render();
+      })();
+    </script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f3ee;
+        color: #151619;
+        font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+        padding-bottom: 80px;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(245, 243, 238, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 2px solid #151619;
+      }
+      .topbar-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .kicker {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #2146ff;
+      }
+      h1 {
+        margin: 2px 0 0;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .topbar-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .btn {
+        appearance: none;
+        border: 2px solid #151619;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.12s ease, background 0.12s ease;
+        font-family: inherit;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        background: #fff;
+        color: #151619;
+      }
+      .btn-primary {
+        background: #2146ff;
+        color: #fff;
+        border-color: #151619;
+      }
+      .wrap {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .intro {
+        margin: 0 0 24px;
+        padding: 14px 18px;
+        background: #fff;
+        border: 2px solid #151619;
+        border-radius: 12px;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .slot-list {
+        display: grid;
+        gap: 28px;
+      }
+      .slot-card {
+        background: #fff;
+        border: 2px solid #151619;
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 4px 4px 0 #151619;
+      }
+      .slot-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px dashed rgba(21, 22, 25, 0.2);
+      }
+      .slot-idx {
+        background: #151619;
+        color: #ffe234;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 6px;
+      }
+      .slot-code {
+        font-size: 18px;
+        font-weight: 900;
+      }
+      .slot-act {
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 99px;
+        background: #eef1f8;
+        color: #2146ff;
+        font-weight: 700;
+      }
+      .slot-title {
+        font-size: 14px;
+        color: #4b505c;
+      }
+      .slot-current {
+        margin-left: auto;
+        font-size: 13px;
+        font-weight: 700;
+        color: #118a43;
+      }
+      .opt-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .opt-grid--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .opt-card {
+        border: 3px solid rgba(21, 22, 25, 0.16);
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        background: #faf9f6;
+        transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .opt-card:hover {
+        border-color: #2146ff;
+        transform: translateY(-2px);
+      }
+      .opt-card.is-selected {
+        border-color: #118a43;
+        box-shadow: 0 0 0 3px rgba(17, 138, 67, 0.2);
+        background: #f2fbf5;
+      }
+      .opt-media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        background: #1a1c22;
+        overflow: hidden;
+      }
+      .opt-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .opt-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 4px 10px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      .opt-badge--old {
+        background: #ffe234;
+        color: #151619;
+      }
+      .opt-badge--new {
+        background: #2146ff;
+        color: #fff;
+      }
+      .opt-badge--alt {
+        background: #e5e7eb;
+        color: #151619;
+      }
+      .opt-check {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        background: #118a43;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 99px;
+        opacity: 0;
+        transform: scale(0.9);
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .opt-card.is-selected .opt-check {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .opt-zoom {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        border: 0;
+        background: rgba(21, 22, 25, 0.78);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .opt-zoom:hover {
+        background: #2146ff;
+      }
+      .opt-meta {
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .opt-meta strong {
+        font-size: 14px;
+      }
+      .opt-meta code {
+        font-size: 12px;
+        color: #5b6270;
+      }
+      .opt-meta small {
+        font-size: 12px;
+        color: #2146ff;
+      }
+      .summary-box {
+        margin-top: 32px;
+        background: #151619;
+        color: #f5f3ee;
+        border-radius: 16px;
+        padding: 20px;
+      }
+      .summary-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .summary-box pre {
+        margin: 0;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        font-size: 13px;
+        line-height: 1.7;
+        overflow-x: auto;
+      }
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .lightbox[hidden] {
+        display: none;
+      }
+      .lightbox-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 11, 14, 0.86);
+      }
+      .lightbox-content {
+        position: relative;
+        z-index: 2;
+        margin: 0;
+        max-width: 92vw;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .lightbox-content img {
+        max-width: 92vw;
+        max-height: 80vh;
+        object-fit: contain;
+        border-radius: 10px;
+        background: #111;
+      }
+      .lightbox-content figcaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #fff;
+        font-size: 14px;
+        gap: 16px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 120;
+        background: #118a43;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+      @media (max-width: 900px) {
+        .opt-grid,
+        .opt-grid--3 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </body>
+</html>

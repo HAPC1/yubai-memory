@@ -1,0 +1,1264 @@
+---
+import {
+  creativeBridgeMeta,
+  spread01,
+  spread02,
+  spread03,
+  spread04,
+} from '../data/creativeNarrative';
+import HorizontalArtMedia from './HorizontalArtMedia.astro';
+---
+
+<!-- =========================================================
+     STAGE 01.5 · 创意魔方 → 数据魔方 横向滚动叙事中间页
+     基于 ui-ux-pro-max（Spacious Density + Minimalist Swiss Editorial + Motion-Driven）
+     参考：pulsenova.ch/bio/ 大留白横向画廊叙事
+     - 蓝色 = 3D 魔方伴行区（实时像素锁位，随首屏轨道同速左移）
+     - 黑色 = 作品图片占位（哑光画框质感 + 细标图注）
+     - 文字 = 直接排布在纯净白底上的瑞士杂志式裸排字体（无灰色块底框）
+     ========================================================= -->
+<div
+  class="cj-stage cj-stage--hscroll"
+  data-cj-stage="2"
+  id="cj-stage-hscroll"
+  aria-label="创意魔方与数据魔方之间的横向滚动视觉叙事"
+>
+  <div class="hb-sticky" data-hb-sticky>
+    <!-- 顶部极简眉标 -->
+    <div class="hb-top-meta" aria-hidden="true">
+      <span class="hb-meta-kicker">{creativeBridgeMeta.kicker}</span>
+      <span class="hb-meta-hint">SCROLL ↓ TO PAN HORIZONTALLY →</span>
+    </div>
+
+    <!-- 横向连续画廊轨道（4 幕大留白分布 + 贯通黄蓝双线） -->
+    <div class="hb-viewport" data-hb-viewport>
+      <div class="hb-track" data-hb-track>
+        <!-- 全卷贯通黄蓝双轨脊线（z:1 穿行于图文底层，随滚动实时绘制延展，衔接 3D 管道与数据魔方） -->
+        <svg class="hb-spine-svg" data-hb-spine-svg aria-hidden="true">
+          <!-- 极淡预轨迹虚线，提示横向阅读动线 -->
+          <path class="hb-spine-ghost" data-hb-spine="ghost" fill="none" />
+          <!-- 轻墨底衬（极细，保持瑞士画廊轻盈感同时呼应漫画脊线基因） -->
+          <path class="hb-spine-ink" data-hb-spine="ink" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- 绝区零黄蓝双轨（与 Hero 漫画脊线 + 3D 管道同源 #DFC052 / #5B88C2） -->
+          <path class="hb-spine-yellow" data-hb-spine="yellow" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="hb-spine-blue" data-hb-spine="blue" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- 章节交汇菱形微节点（由脚本按真实坐标动态落位） -->
+          <g class="hb-spine-nodes" data-hb-spine-nodes></g>
+          <!-- 实时跟随笔尖前进的黄蓝引导微点 -->
+          <circle class="hb-spine-tip is-yellow" data-hb-spine-tip="yellow" r="4.5" cx="-20" cy="-20" />
+          <circle class="hb-spine-tip is-blue" data-hb-spine-tip="blue" r="4.5" cx="-20" cy="-20" />
+        </svg>
+        <!-- =================================================
+             SPREAD 01（对应参考图第 6 页）
+             左：蓝色魔方承接区 | 右上：黑图占位 | 右下：偏移裸排大字叙事
+             ================================================= -->
+        <article class="hb-spread hb-spread--1" data-hb-spread="0">
+          <!-- 蓝色区域：承接统一 WebGL 3D 魔方（FACE 02 · VIS） -->
+          <div class="hb-cube-slot" data-hb-cube-slot>
+            <div class="hb-cube-slot-top">
+              <span class="hb-mono-badge is-blue">01 / CUBE STAGE</span>
+              <span class="hb-mono-sub">{spread01.cubeTag}</span>
+            </div>
+            <div class="hb-cube-slot-center" aria-hidden="true">
+              <span class="hb-crosshair"></span>
+            </div>
+            <div class="hb-cube-slot-foot">
+              <p class="hb-cube-slot-title">{spread01.cubeTitle}</p>
+              <span class="hb-cube-slot-hint">{spread01.cubeHint}</span>
+            </div>
+          </div>
+
+          <!-- 右侧：黑图占位（偏左）+ 裸排编辑文字（偏右） -->
+          <div class="hb-s1-right">
+            <figure class="hb-figure hb-s1-figure">
+              <div class="hb-img hb-s1-img" data-hb-skew data-hb-liquid-media>
+                <HorizontalArtMedia spec={spread01.featureImage} />
+                <div class="hb-img-head">
+                  <span>{spread01.featureImage.fig}</span>
+                  <span>{spread01.featureImage.ratio}</span>
+                </div>
+                <div class="hb-img-center">
+                  <span class="hb-img-label">{spread01.featureImage.label}</span>
+                  <span class="hb-img-cap">{spread01.featureImage.caption}</span>
+                </div>
+              </div>
+            </figure>
+
+            <div class="hb-copy hb-copy--lead hb-s1-text">
+              <div class="hb-eyebrow">
+                <span class="hb-rule-short" aria-hidden="true"></span>
+                <span>{spread01.leadText.tag}</span>
+              </div>
+              <h3 class="hb-display-title">{spread01.leadText.title}</h3>
+              <p class="hb-body-lg">{spread01.leadText.body}</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================
+             SPREAD 02（对应参考图第 7 页）
+             3 列大留白错落图文节奏（黑图 + 裸排注释文字）
+             ================================================= -->
+        <article class="hb-spread hb-spread--2" data-hb-spread="1">
+          <!-- Column 1: 黑图 → 裸排字 → 黑图 -->
+          <div class="hb-s2-col hb-s2-col--1">
+            <figure class="hb-img hb-s2-img" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread02.col1.topImg} />
+              <div class="hb-img-head">
+                <span>{spread02.col1.topImg.fig}</span>
+                <span>{spread02.col1.topImg.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread02.col1.topImg.label}</span>
+                <span class="hb-img-cap">{spread02.col1.topImg.caption}</span>
+              </div>
+            </figure>
+
+            <div class="hb-copy hb-copy--note">
+              <div class="hb-eyebrow">
+                <span class="hb-rule-short" aria-hidden="true"></span>
+                <span>{spread02.col1.midText.tag}</span>
+              </div>
+              <p class="hb-body-sm">{spread02.col1.midText.text}</p>
+            </div>
+
+            <figure class="hb-img hb-s2-img" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread02.col1.botImg} />
+              <div class="hb-img-head">
+                <span>{spread02.col1.botImg.fig}</span>
+                <span>{spread02.col1.botImg.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread02.col1.botImg.label}</span>
+                <span class="hb-img-cap">{spread02.col1.botImg.caption}</span>
+              </div>
+            </figure>
+          </div>
+
+          <!-- Column 2: 裸排字 → 黑图 → 裸排字 -->
+          <div class="hb-s2-col hb-s2-col--2">
+            <div class="hb-copy hb-copy--note">
+              <div class="hb-eyebrow">
+                <span class="hb-rule-short" aria-hidden="true"></span>
+                <span>{spread02.col2.topText.tag}</span>
+              </div>
+              <p class="hb-body-sm">{spread02.col2.topText.text}</p>
+            </div>
+
+            <figure class="hb-img hb-s2-img hb-s2-img--focus" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread02.col2.midImg} />
+              <div class="hb-img-head">
+                <span>{spread02.col2.midImg.fig}</span>
+                <span>{spread02.col2.midImg.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread02.col2.midImg.label}</span>
+                <span class="hb-img-cap">{spread02.col2.midImg.caption}</span>
+              </div>
+            </figure>
+
+            <div class="hb-copy hb-copy--note">
+              <div class="hb-eyebrow">
+                <span class="hb-rule-short" aria-hidden="true"></span>
+                <span>{spread02.col2.botText.tag}</span>
+              </div>
+              <p class="hb-body-sm">{spread02.col2.botText.text}</p>
+            </div>
+          </div>
+
+          <!-- Column 3: 黑图 → 裸排字 → 黑图 -->
+          <div class="hb-s2-col hb-s2-col--3">
+            <figure class="hb-img hb-s2-img" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread02.col3.topImg} />
+              <div class="hb-img-head">
+                <span>{spread02.col3.topImg.fig}</span>
+                <span>{spread02.col3.topImg.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread02.col3.topImg.label}</span>
+                <span class="hb-img-cap">{spread02.col3.topImg.caption}</span>
+              </div>
+            </figure>
+
+            <div class="hb-copy hb-copy--note">
+              <div class="hb-eyebrow">
+                <span class="hb-rule-short" aria-hidden="true"></span>
+                <span>{spread02.col3.midText.tag}</span>
+              </div>
+              <p class="hb-body-sm">{spread02.col3.midText.text}</p>
+            </div>
+
+            <figure class="hb-img hb-s2-img" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread02.col3.botImg} />
+              <div class="hb-img-head">
+                <span>{spread02.col3.botImg.fig}</span>
+                <span>{spread02.col3.botImg.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread02.col3.botImg.label}</span>
+                <span class="hb-img-cap">{spread02.col3.botImg.caption}</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <!-- =================================================
+             SPREAD 03（对应参考图第 8 页）
+             左：巨幅黑图 + 底部 3 个虚线卡片
+             右：中轴裸排长文专栏 + 左上/右下对角黑图视差呼应
+             ================================================= -->
+        <article class="hb-spread hb-spread--3" data-hb-spread="2">
+          <!-- 左半：巨幅黑图 + 3 个可点选虚线竖卡 -->
+          <div class="hb-img hb-hero-black" data-hb-hero data-hb-liquid-media>
+            <HorizontalArtMedia spec={spread03.heroImage} />
+            <div class="hb-img-grid" aria-hidden="true"></div>
+            <div class="hb-img-head">
+              <span>{spread03.heroImage.fig}</span>
+              <span>{spread03.heroImage.ratio}</span>
+            </div>
+
+            <div class="hb-hero-mid">
+              <span class="hb-img-label">{spread03.heroImage.label}</span>
+              <p class="hb-hero-active-desc" data-hb-hero-desc>
+                {spread03.dashedCards[0].detail}
+              </p>
+            </div>
+
+            <div class="hb-dashed-row" role="tablist" aria-label="核心创意维度切换">
+              {
+                spread03.dashedCards.map((card, idx) => (
+                  <button
+                    type="button"
+                    class:list={['hb-dashed-card', { 'is-active': idx === 0 }]}
+                    role="tab"
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                    data-hb-pillar={idx}
+                    data-hb-detail={card.detail}
+                  >
+                    <span class="hb-dashed-idx">{card.index}</span>
+                    <strong class="hb-dashed-title">{card.title}</strong>
+                    <span class="hb-dashed-metric">{card.metric}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- 右半：无底框杂志专栏文字 + 左上/右下对角黑图（严格避让字行） -->
+          <div class="hb-collage">
+            <figure class="hb-img hb-collage-img hb-collage-img--top" data-hb-parallax="-26" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread03.overlapTopImg} />
+              <div class="hb-img-head">
+                <span>{spread03.overlapTopImg.fig}</span>
+                <span>{spread03.overlapTopImg.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread03.overlapTopImg.label}</span>
+                <span class="hb-img-cap">{spread03.overlapTopImg.caption}</span>
+              </div>
+            </figure>
+
+            <div class="hb-copy hb-collage-essay">
+              <div class="hb-eyebrow">
+                <span class="hb-rule-short" aria-hidden="true"></span>
+                <span>{spread03.collageText.tag}</span>
+              </div>
+              <h3 class="hb-section-title">{spread03.collageText.title}</h3>
+              <div class="hb-essay-paras">
+                {spread03.collageText.paragraphs.map((p) => <p class="hb-body-md">{p}</p>)}
+              </div>
+            </div>
+
+            <figure class="hb-img hb-collage-img hb-collage-img--bot" data-hb-parallax="26" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread03.overlapBotImg} />
+              <div class="hb-img-head">
+                <span>{spread03.overlapBotImg.fig}</span>
+                <span>{spread03.overlapBotImg.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread03.overlapBotImg.label}</span>
+                <span class="hb-img-cap">{spread03.overlapBotImg.caption}</span>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <!-- =================================================
+             SPREAD 04（对应参考图第 9 页）
+             上下两排大留白错落竖黑图 + 裸排编辑文字长廊
+             ================================================= -->
+        <article class="hb-spread hb-spread--4" data-hb-spread="3">
+          <!-- 上排：黑竖图 · 裸排小标 · 黑竖图 · 裸排洞察 · 黑竖图 -->
+          <div class="hb-s4-row hb-s4-row--top" data-hb-parallax="-12">
+            <figure class="hb-img hb-s4-portrait" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread04.topRow.img1} />
+              <div class="hb-img-head">
+                <span>{spread04.topRow.img1.fig}</span>
+                <span>{spread04.topRow.img1.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread04.topRow.img1.label}</span>
+                <span class="hb-img-cap">{spread04.topRow.img1.caption}</span>
+              </div>
+            </figure>
+
+            <div class="hb-copy hb-s4-chip">
+              <div class="hb-eyebrow">
+                <span class="hb-rule-short" aria-hidden="true"></span>
+                <span>{spread04.topRow.pill.tag}</span>
+              </div>
+              <p class="hb-kicker-line">{spread04.topRow.pill.text}</p>
+            </div>
+
+            <figure class="hb-img hb-s4-portrait hb-s4-portrait--drop" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread04.topRow.img2} />
+              <div class="hb-img-head">
+                <span>{spread04.topRow.img2.fig}</span>
+                <span>{spread04.topRow.img2.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread04.topRow.img2.label}</span>
+                <span class="hb-img-cap">{spread04.topRow.img2.caption}</span>
+              </div>
+            </figure>
+
+            <div class="hb-copy hb-s4-note">
+              <div class="hb-eyebrow">
+                <span class="hb-rule-short" aria-hidden="true"></span>
+                <span>{spread04.topRow.midNote.tag}</span>
+              </div>
+              <h4 class="hb-sub-title">{spread04.topRow.midNote.title}</h4>
+              <p class="hb-body-sm">{spread04.topRow.midNote.text}</p>
+            </div>
+
+            <figure class="hb-img hb-s4-portrait" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread04.topRow.img3} />
+              <div class="hb-img-head">
+                <span>{spread04.topRow.img3.fig}</span>
+                <span>{spread04.topRow.img3.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread04.topRow.img3.label}</span>
+                <span class="hb-img-cap">{spread04.topRow.img3.caption}</span>
+              </div>
+            </figure>
+          </div>
+
+          <!-- 下排（错位）：裸排大数字 · 黑竖图 · 裸排过渡语 · 黑竖图 · 裸排章尾引导 -->
+          <div class="hb-s4-row hb-s4-row--bot" data-hb-parallax="12">
+            <div class="hb-copy hb-s4-stat">
+              <span class="hb-eyebrow-plain">{spread04.botRow.sqNote.tag}</span>
+              <strong class="hb-s4-metric">{spread04.botRow.sqNote.metric}</strong>
+              <p class="hb-body-sm">{spread04.botRow.sqNote.text}</p>
+            </div>
+
+            <figure class="hb-img hb-s4-portrait" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread04.botRow.img4} />
+              <div class="hb-img-head">
+                <span>{spread04.botRow.img4.fig}</span>
+                <span>{spread04.botRow.img4.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread04.botRow.img4.label}</span>
+                <span class="hb-img-cap">{spread04.botRow.img4.caption}</span>
+              </div>
+            </figure>
+
+            <div class="hb-copy hb-s4-note">
+              <div class="hb-eyebrow">
+                <span class="hb-rule-short" aria-hidden="true"></span>
+                <span>{spread04.botRow.midNote.tag}</span>
+              </div>
+              <h4 class="hb-sub-title">{spread04.botRow.midNote.title}</h4>
+              <p class="hb-body-sm">{spread04.botRow.midNote.text}</p>
+            </div>
+
+            <figure class="hb-img hb-s4-portrait hb-s4-portrait--lift" data-hb-skew data-hb-liquid-media>
+              <HorizontalArtMedia spec={spread04.botRow.img5} />
+              <div class="hb-img-head">
+                <span>{spread04.botRow.img5.fig}</span>
+                <span>{spread04.botRow.img5.ratio}</span>
+              </div>
+              <div class="hb-img-center">
+                <span class="hb-img-label">{spread04.botRow.img5.label}</span>
+                <span class="hb-img-cap">{spread04.botRow.img5.caption}</span>
+              </div>
+            </figure>
+
+            <div class="hb-copy hb-s4-closing">
+              <div class="hb-eyebrow">
+                <span class="hb-rule-short is-accent" aria-hidden="true"></span>
+                <span>{spread04.botRow.closingNote.tag}</span>
+              </div>
+              <h4 class="hb-closing-title">{spread04.botRow.closingNote.title}</h4>
+              <p class="hb-body-sm">{spread04.botRow.closingNote.text}</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 底部 Pulsenova 风格横向进度条与章节快跳 -->
+    <footer class="hb-rail">
+      <div class="hb-rail-chapters" role="navigation" aria-label="横向叙事章节">
+        {
+          creativeBridgeMeta.chapters.map((ch, idx) => (
+            <button
+              type="button"
+              class:list={['hb-ch-btn', { 'is-active': idx === 0 }]}
+              data-hb-jump={ch.ratio}
+              data-hb-ch={idx}
+            >
+              <span class="hb-ch-num">{ch.num}</span>
+              <span class="hb-ch-label">{ch.label}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="hb-rail-track" aria-hidden="true">
+        <div class="hb-rail-fill" data-hb-bar></div>
+      </div>
+
+      <span class="hb-rail-pct" data-hb-pct>00%</span>
+    </footer>
+  </div>
+</div>
+
+<style>
+  /* =========================================================
+     横向滚动叙事中间页 · ui-ux-pro-max Spacious Swiss Editorial
+     密度档位：Spacious (--space-md: 24px → --space-3xl: 96px)
+     字体对比：纯白底 #FFFFFF + 墨黑 #141518 (AAA > 17:1) + 裸排编辑排版
+     ========================================================= */
+  .cj-stage--hscroll {
+    --hb-bg: #ffffff;
+    --hb-ink: #141518;
+    --hb-body: #373e49;
+    --hb-muted: #5e6673;
+    --hb-hairline: rgba(20, 21, 24, 0.14);
+    --hb-img-bg: #101114;
+
+    --hb-space-sm: 8px;
+    --hb-space-md: 24px;
+    --hb-space-lg: 32px;
+    --hb-space-xl: 48px;
+    --hb-space-2xl: 64px;
+    --hb-space-3xl: 96px;
+
+    position: relative;
+    height: 660dvh;
+    width: 100%;
+    z-index: 4;
+  }
+
+  .hb-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background: var(--hb-bg);
+    color: var(--hb-ink);
+    border-top: 1px solid rgba(20, 21, 24, 0.08);
+    border-bottom: 1px solid rgba(20, 21, 24, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hb-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 66px clamp(52px, 5.5vw, 92px) 6px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--hb-muted);
+    flex-shrink: 0;
+  }
+
+  .hb-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .hb-track {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: clamp(130px, 15vw, 240px);
+    height: 100%;
+    padding: clamp(22px, 3.8vh, 44px) clamp(88px, 9.5vw, 156px) clamp(24px, 4vh, 48px);
+    width: max-content;
+    will-change: transform;
+  }
+
+  .hb-spread {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  /* 全卷贯通黄蓝双线（穿插在图片与裸排文字背后，不遮字不抢主视觉） */
+  .hb-spine-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .hb-spine-ghost {
+    stroke: rgba(20, 21, 24, 0.05);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 9;
+  }
+  .hb-spine-ink {
+    stroke: transparent;
+    stroke-width: 0;
+  }
+  .hb-spine-yellow {
+    stroke: var(--spine-yellow);
+    stroke-width: 2.6;
+  }
+  .hb-spine-blue {
+    stroke: var(--spine-blue);
+    stroke-width: 2.6;
+  }
+  .hb-spine-tip {
+    stroke: #141518;
+    stroke-width: 1.6;
+  }
+  .hb-spine-tip.is-yellow {
+    fill: var(--spine-yellow);
+  }
+  .hb-spine-tip.is-blue {
+    fill: var(--spine-blue);
+  }
+  :global(.hb-spine-node) {
+    fill: #ffffff;
+    stroke: #141518;
+    stroke-width: 1.8;
+    opacity: 0.25;
+    transition: opacity 0.35s ease, fill 0.35s ease;
+  }
+  :global(.hb-spine-node.is-lit) {
+    opacity: 1;
+    fill: var(--spine-yellow);
+  }
+
+  /* =========================================================
+     瑞士杂志裸排文字系统（无灰色底框，靠字阶/细线/留白建层级）
+     ========================================================= */
+  .hb-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .hb-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hb-muted);
+  }
+  .hb-eyebrow-plain {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hb-muted);
+  }
+  .hb-rule-short {
+    width: 22px;
+    height: 1.5px;
+    background: var(--hb-ink);
+    flex-shrink: 0;
+  }
+  .hb-rule-short.is-accent {
+    background: var(--spine-blue);
+    width: 28px;
+  }
+
+  .hb-display-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    color: var(--hb-ink);
+    text-wrap: balance;
+  }
+  .hb-section-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1.32rem, 1.85vw, 1.76rem);
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    color: var(--hb-ink);
+    text-wrap: balance;
+  }
+  .hb-sub-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1rem, 1.22vw, 1.18rem);
+    line-height: 1.32;
+    color: var(--hb-ink);
+    text-wrap: balance;
+  }
+  .hb-closing-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1.18rem, 1.5vw, 1.44rem);
+    line-height: 1.28;
+    color: var(--hb-ink);
+    text-wrap: balance;
+  }
+  .hb-kicker-line {
+    font-family: var(--font-zh);
+    font-size: clamp(0.92rem, 1.05vw, 1.04rem);
+    line-height: 1.45;
+    color: var(--hb-ink);
+  }
+
+  .hb-body-lg {
+    font-family: var(--font-zh);
+    font-size: clamp(0.92rem, 1.04vw, 1.02rem);
+    line-height: 1.72;
+    color: var(--hb-body);
+    max-width: 38ch;
+  }
+  .hb-body-md {
+    font-family: var(--font-zh);
+    font-size: clamp(0.86rem, 0.96vw, 0.95rem);
+    line-height: 1.74;
+    color: var(--hb-body);
+    max-width: 34ch;
+  }
+  .hb-body-sm {
+    font-family: var(--font-zh);
+    font-size: clamp(0.8rem, 0.9vw, 0.88rem);
+    line-height: 1.66;
+    color: var(--hb-body);
+    max-width: 26ch;
+  }
+
+  /* =========================================================
+     黑色画框图片占位（哑光画作感 + 克制柔和投影）
+     ========================================================= */
+  .hb-img {
+    position: relative;
+    isolation: isolate;
+    cursor: pointer;
+    border-radius: 18px;
+    background: var(--hb-img-bg);
+    color: #f7f8fa;
+    overflow: hidden;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 14px 36px rgba(16, 17, 20, 0.09);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+    will-change: transform;
+  }
+  .hb-img:hover {
+    box-shadow: 0 22px 48px rgba(16, 17, 20, 0.16);
+  }
+
+  .hb-img-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+
+  .hb-img-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: rgba(247, 248, 250, 0.56);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hb-img-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+  }
+  .hb-img-label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: rgba(247, 248, 250, 0.48);
+  }
+  .hb-img-cap {
+    font-family: var(--font-zh);
+    font-size: clamp(0.84rem, 0.98vw, 0.94rem);
+    color: rgba(247, 248, 250, 0.92);
+    line-height: 1.4;
+  }
+
+  /* =========================================================
+     SPREAD 01（参考图第 6 页 · 宽松开场）
+     ========================================================= */
+  .hb-spread--1 {
+    width: clamp(960px, 96vw, 1440px);
+    display: grid;
+    grid-template-columns: minmax(300px, 37%) 1fr;
+    gap: clamp(72px, 8.5vw, 144px);
+    align-items: center;
+  }
+
+  /* 蓝色魔方区（轻薄建筑线框，不抢 3D 魔方本身风头） */
+  .hb-cube-slot {
+    position: relative;
+    height: 82%;
+    border-radius: 24px;
+    background: linear-gradient(155deg, rgba(61, 114, 168, 0.09), rgba(91, 136, 194, 0.03));
+    border: 1px solid rgba(61, 114, 168, 0.26);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hb-cube-slot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hb-mono-badge.is-blue {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #3d72a8;
+    color: #ffffff;
+  }
+  .hb-mono-sub {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: #2f5e8f;
+  }
+  .hb-cube-slot-center {
+    flex: 1;
+    display: grid;
+    place-items: center;
+  }
+  .hb-crosshair {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px dashed rgba(61, 114, 168, 0.34);
+  }
+  .hb-cube-slot-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .hb-cube-slot-title {
+    font-family: var(--font-zh);
+    font-size: 1rem;
+    color: #1c3a59;
+  }
+  .hb-cube-slot-hint {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: #3d638a;
+  }
+
+  .hb-s1-right {
+    height: 82%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(32px, 4.8vh, 56px);
+  }
+  .hb-s1-figure {
+    width: 64%;
+    height: 54%;
+    margin: 0;
+  }
+  .hb-s1-img {
+    width: 100%;
+    height: 100%;
+  }
+  .hb-s1-text {
+    width: 74%;
+    margin-left: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--hb-hairline);
+  }
+
+  /* =========================================================
+     SPREAD 02（参考图第 7 页 · 分散悬浮 3 列图文）
+     ========================================================= */
+  .hb-spread--2 {
+    width: clamp(1040px, 108vw, 1540px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(64px, 7vw, 116px);
+    align-items: center;
+  }
+
+  .hb-s2-col {
+    height: 88%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(24px, 3.4vh, 42px);
+    min-height: 0;
+  }
+  .hb-s2-col--1 {
+    padding-bottom: 5vh;
+  }
+  .hb-s2-col--2 {
+    padding: 2vh 0;
+    align-items: center;
+  }
+  .hb-s2-col--3 {
+    padding-top: 5vh;
+  }
+
+  .hb-s2-img {
+    width: clamp(156px, 15.8vw, 228px);
+    height: clamp(128px, 20.5dvh, 182px);
+    flex: none;
+    border-radius: 18px;
+  }
+  .hb-s2-img--focus {
+    width: clamp(174px, 17.6vw, 248px);
+    height: clamp(148px, 23.5dvh, 204px);
+  }
+
+  .hb-copy--note {
+    width: clamp(188px, 19vw, 268px);
+    padding-top: 10px;
+    border-top: 1px solid var(--hb-hairline);
+  }
+
+  /* =========================================================
+     SPREAD 03（参考图第 8 页 · 巨幅黑图 + 宽留白 + 专栏长文对角双图）
+     ========================================================= */
+  .hb-spread--3 {
+    width: clamp(1260px, 132vw, 1880px);
+    display: grid;
+    grid-template-columns: minmax(420px, 43%) 1fr;
+    gap: clamp(96px, 11vw, 176px);
+    align-items: center;
+  }
+
+  .hb-hero-black {
+    height: 92%;
+    border-radius: 24px;
+    padding: 28px 30px;
+    gap: 20px;
+  }
+  .hb-hero-mid {
+    position: relative;
+    z-index: 2;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 36ch;
+  }
+  .hb-hero-active-desc {
+    font-family: var(--font-zh);
+    font-size: clamp(0.98rem, 1.22vw, 1.16rem);
+    line-height: 1.66;
+    color: rgba(247, 248, 250, 0.92);
+  }
+
+  .hb-dashed-row {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(14px, 1.5vw, 20px);
+  }
+  .hb-dashed-card {
+    text-align: left;
+    min-height: clamp(106px, 17.5dvh, 152px);
+    padding: 15px 14px;
+    border-radius: 16px;
+    border: 1.5px dashed rgba(255, 255, 255, 0.48);
+    background: rgba(255, 255, 255, 0.025);
+    color: #f7f8fa;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s var(--ease-out);
+  }
+  .hb-dashed-card:hover {
+    border-color: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-3px);
+  }
+  .hb-dashed-card:focus-visible {
+    outline: 2px solid #dfc052;
+    outline-offset: 3px;
+  }
+  .hb-dashed-card.is-active {
+    border-style: dashed;
+    border-color: #dfc052;
+    background: rgba(223, 192, 82, 0.14);
+  }
+  .hb-dashed-idx {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: rgba(247, 248, 250, 0.6);
+    font-variant-numeric: tabular-nums;
+  }
+  .hb-dashed-title {
+    font-family: var(--font-zh);
+    font-size: clamp(0.88rem, 1vw, 0.98rem);
+    font-weight: 400;
+    color: #ffffff;
+  }
+  .hb-dashed-metric {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #dfc052;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 右侧：裸排长文专栏居中 + 左上/右下双黑图对角呼应（零文字遮挡） */
+  .hb-collage {
+    position: relative;
+    height: 90%;
+    display: grid;
+    grid-template-columns: minmax(170px, 28%) minmax(260px, 42%) minmax(170px, 28%);
+    gap: clamp(24px, 2.8vw, 44px);
+    align-items: center;
+  }
+  .hb-collage-essay {
+    align-self: center;
+    padding: 20px 0 20px 22px;
+    border-left: 1px solid var(--hb-hairline);
+    gap: 14px;
+  }
+  .hb-essay-paras {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hb-collage-img {
+    width: 100%;
+    height: clamp(160px, 28dvh, 232px);
+    border-radius: 18px;
+  }
+  .hb-collage-img--top {
+    align-self: start;
+    margin-top: 2vh;
+  }
+  .hb-collage-img--bot {
+    align-self: end;
+    margin-bottom: 2vh;
+  }
+
+  /* =========================================================
+     SPREAD 04（参考图第 9 页 · 大留白错落画廊长廊）
+     ========================================================= */
+  .hb-spread--4 {
+    width: clamp(1440px, 158vw, 2220px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(38px, 5.2vh, 64px);
+  }
+
+  .hb-s4-row {
+    display: grid;
+    gap: clamp(48px, 5.4vw, 88px);
+    align-items: center;
+    will-change: transform;
+  }
+  .hb-s4-row--top {
+    grid-template-columns: 1.15fr 0.72fr 1.15fr 0.96fr 1.15fr;
+  }
+  .hb-s4-row--bot {
+    grid-template-columns: 0.84fr 1.15fr 0.94fr 1.15fr 1.05fr;
+    padding-left: clamp(32px, 3.6vw, 68px);
+  }
+
+  .hb-s4-portrait {
+    border-radius: 18px;
+    height: clamp(164px, 26.5dvh, 238px);
+  }
+  .hb-s4-portrait--drop {
+    margin-top: 22px;
+  }
+  .hb-s4-portrait--lift {
+    margin-bottom: 22px;
+  }
+
+  .hb-s4-chip {
+    align-self: start;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hb-hairline);
+  }
+
+  .hb-s4-stat {
+    align-self: center;
+    gap: 6px;
+    padding-left: 16px;
+    border-left: 2px solid var(--hb-ink);
+  }
+  .hb-s4-metric {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 3.8vw, 3.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--hb-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hb-s4-note {
+    align-self: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--hb-hairline);
+  }
+
+  .hb-s4-closing {
+    align-self: center;
+    padding-top: 16px;
+    border-top: 2px solid var(--hb-ink);
+    gap: 8px;
+  }
+
+  /* =========================================================
+     底部 Pulsenova 风格横向进度条
+     ========================================================= */
+  .hb-rail {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px clamp(52px, 5.5vw, 92px) 18px;
+    border-top: 1px solid rgba(20, 21, 24, 0.08);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+  }
+  .hb-rail-chapters {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hb-ch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--hb-muted);
+    border: 1px solid transparent;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .hb-ch-btn:hover {
+    color: var(--hb-ink);
+    background: rgba(20, 21, 24, 0.05);
+  }
+  .hb-ch-btn:focus-visible {
+    outline: 2px solid var(--spine-blue);
+    outline-offset: 2px;
+  }
+  .hb-ch-btn.is-active {
+    background: var(--hb-ink);
+    color: #ffffff;
+  }
+  .hb-ch-btn.is-active .hb-ch-num {
+    color: #dfc052;
+  }
+  .hb-ch-label {
+    font-family: var(--font-zh);
+    font-size: 0.74rem;
+  }
+
+  .hb-rail-track {
+    flex: 1;
+    height: 2.5px;
+    background: rgba(20, 21, 24, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .hb-rail-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--spine-blue) 0%, var(--spine-yellow) 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+  .hb-rail-pct {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--hb-ink);
+    font-variant-numeric: tabular-nums;
+    min-width: 34px;
+    text-align: right;
+  }
+
+  /* =========================================================
+     移动端降级：清晰大留白纵向编辑流
+     ========================================================= */
+  @media (max-width: 900px) {
+    .cj-stage--hscroll {
+      height: auto;
+    }
+    .hb-sticky {
+      position: relative;
+      height: auto;
+      overflow: visible;
+    }
+    .hb-top-meta {
+      padding: 24px 20px 8px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .hb-viewport {
+      overflow: visible;
+      display: block;
+    }
+    .hb-track {
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      padding: 16px 20px 40px;
+      gap: 48px;
+      transform: none !important;
+    }
+    .hb-spine-svg {
+      display: none;
+    }
+    .hb-spread,
+    .hb-spread--1,
+    .hb-spread--2,
+    .hb-spread--3,
+    .hb-spread--4 {
+      width: 100%;
+      height: auto;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .hb-cube-slot {
+      height: auto;
+      min-height: 220px;
+    }
+    .hb-s1-right {
+      height: auto;
+      gap: 24px;
+    }
+    .hb-s1-figure,
+    .hb-s1-text {
+      width: 100%;
+      height: auto;
+      margin-left: 0;
+    }
+    .hb-s1-img {
+      min-height: 190px;
+    }
+    .hb-s2-col,
+    .hb-s2-col--1,
+    .hb-s2-col--2,
+    .hb-s2-col--3 {
+      height: auto;
+      padding: 0;
+      align-items: stretch;
+      gap: 20px;
+    }
+    .hb-s2-img,
+    .hb-s2-img--focus,
+    .hb-copy--note {
+      width: 100%;
+      height: auto;
+    }
+    .hb-s2-img,
+    .hb-s2-img--focus {
+      min-height: 160px;
+    }
+    .hb-hero-black {
+      height: auto;
+      min-height: 360px;
+    }
+    .hb-dashed-row {
+      grid-template-columns: 1fr;
+    }
+    .hb-dashed-card {
+      min-height: 82px;
+    }
+    .hb-collage {
+      height: auto;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .hb-collage-img,
+    .hb-collage-img--top,
+    .hb-collage-img--bot {
+      margin: 0;
+      min-height: 170px;
+      height: auto;
+      transform: none !important;
+    }
+    .hb-s4-row--top,
+    .hb-s4-row--bot {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-left: 0;
+      transform: none !important;
+    }
+    .hb-s4-portrait,
+    .hb-s4-portrait--drop,
+    .hb-s4-portrait--lift {
+      margin: 0;
+      min-height: 185px;
+      height: auto;
+    }
+    .hb-body-lg,
+    .hb-body-md,
+    .hb-body-sm {
+      max-width: none;
+    }
+    .hb-rail {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,1517 @@
+---
+import '../styles/tokens.css';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mode 2 · 字体与组件动效原型 · YUBAI-MEMORY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-accent-font="reenie" data-mode="recruiter">
+    <!-- 顶部 3px 阅读进度条 -->
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+    <!-- 0.4s 遮罩擦除转场层（Dennis 风格圆弧 / 1px 细线可选） -->
+    <div class="curtain" id="curtain" aria-hidden="true">
+      <div class="curtain-edge"></div>
+      <div class="curtain-label">
+        <span class="curtain-dot"></span>
+        <span id="curtainText">SWITCHING TO STORY MODE</span>
+      </div>
+    </div>
+
+    <!-- 顶部导航 -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-code">YB-M2</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-title">FONT &amp; MOTION PROTOTYPE</span>
+        </div>
+
+        <nav class="top-links" aria-label="原型分区">
+          <a href="#sec-type">01 字体实验</a>
+          <a href="#sec-motion">02 组件动效</a>
+          <a href="#sec-preview">03 联动预览</a>
+        </nav>
+
+        <div class="top-actions">
+          <div class="mode-switch magnetic" data-strength="0.25" id="modeSwitch" role="group" aria-label="模式切换">
+            <button type="button" class="mode-btn" data-target-mode="story">STORY</button>
+            <button type="button" class="mode-btn is-active" data-target-mode="recruiter">RECRUITER</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <!-- 顶部说明 Bento 头 -->
+      <section class="intro-grid">
+        <div class="cell intro-main">
+          <div class="meta-row">
+            <span class="badge badge-amber"><span class="pulse-dot"></span>PROTOTYPE v0.1</span>
+            <span class="mono-dim">80% EDITORIAL ORDER · 20% PLAYFUL CRAFT</span>
+          </div>
+          <h1 class="hero-h1">
+            Yubai-Memory <span class="accent-word">Recruiter</span> 模式<br />
+            字体气质与微动效实验室
+          </h1>
+          <p class="hero-desc">
+            基于低饱和绝区零黄蓝（<code>#DFC052</code> / <code>#5B88C2</code>）与暗夜 CRT 基底（<code>#0C0D10</code>）。
+            实时测试手写/斜体装饰字混排、磁吸按钮、液态上滑填充、0.4s 遮罩转场与技能联动抽屉。
+          </p>
+        </div>
+
+        <div class="cell intro-palette">
+          <div class="cell-label">COLOR SCALE · AMBER &amp; COBALT</div>
+          <div class="swatches">
+            <div class="swatch-row">
+              <span class="mono-dim">AMBER</span>
+              <div class="swatch-chips">
+                <i style="background: var(--amber-900)" title="900"></i>
+                <i style="background: var(--amber-700)" title="700"></i>
+                <i style="background: var(--amber-500)" title="500 #DFC052"></i>
+                <i style="background: var(--amber-300)" title="300"></i>
+                <i style="background: var(--amber-100)" title="100"></i>
+              </div>
+            </div>
+            <div class="swatch-row">
+              <span class="mono-dim">COBALT</span>
+              <div class="swatch-chips">
+                <i style="background: var(--cobalt-900)" title="900"></i>
+                <i style="background: var(--cobalt-700)" title="700"></i>
+                <i style="background: var(--cobalt-500)" title="500 #5B88C2"></i>
+                <i style="background: var(--cobalt-300)" title="300"></i>
+                <i style="background: var(--cobalt-100)" title="100"></i>
+              </div>
+            </div>
+          </div>
+          <div class="hand-note">
+            <svg class="hand-arrow" viewBox="0 0 48 24" fill="none" aria-hidden="true">
+              <path d="M4 18 C16 18, 26 8, 42 7 M35 3 L43 7 L36 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="accent-hand">low-sat CRT vibe</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 01: 手写 / 装饰斜体字体实验（Rauno 风格混排）
+           ========================================================= -->
+      <section class="section" id="sec-type">
+        <div class="section-head">
+          <div>
+            <span class="sec-index">01 / TYPOGRAPHY ACCENT</span>
+            <h2>手写与装饰斜体混排（仅占 5%–10% 点缀）</h2>
+          </div>
+          <div class="pill-tabs" id="fontTabs" role="tablist" aria-label="装饰字体切换">
+            <button type="button" class="pill-tab" data-font="instrument">Instrument Serif Italic</button>
+            <button type="button" class="pill-tab" data-font="caveat">Caveat 手写</button>
+            <button type="button" class="pill-tab is-active" data-font="reenie">Reenie Beanie 漫画批注</button>
+          </div>
+        </div>
+
+        <div class="type-grid">
+          <!-- 场景 A：Hero 混排 -->
+          <div class="cell type-card">
+            <div class="cell-label">A · HERO 关键词混排</div>
+            <p class="specimen-hero">
+              设计工程与交互叙事，<br />
+              把产品做成 <span class="accent-word">tactile</span> 且克制的作品。
+            </p>
+            <p class="specimen-meta">
+              正文保持无衬线 <code>ChillRoundF / Space Grotesk</code>，仅对 1~2 个英文情绪词注入装饰字，拉出“人味”。
+            </p>
+          </div>
+
+          <!-- 场景 B：静物展示窗角标批注 -->
+          <div class="cell type-card">
+            <div class="cell-label">B · P02 静物展示窗旁白</div>
+            <div class="still-frame">
+              <div class="still-badge">P02 · DESK KIT</div>
+              <div class="still-visual">
+                <div class="still-disc"></div>
+                <div class="still-tag-group">
+                  <span class="accent-hand still-hand">↑ daily gear &amp; sketchbook</span>
+                  <span class="mono-dim">HOVER TO SCALE 1.03x</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 场景 C：个人 SVG 手写签名描边 -->
+          <div class="cell type-card">
+            <div class="cell-label-row">
+              <span class="cell-label">C · SVG 手写签名（0.7s 轻绘）</span>
+              <button type="button" class="mini-btn" id="replaySig">重播描边 ↻</button>
+            </div>
+            <div class="sig-stage">
+              <svg class="sig-svg" viewBox="0 0 260 88" fill="none" aria-label="Yubai 手写签名示意">
+                <path
+                  id="sigPath1"
+                  d="M18 24 C24 44, 32 56, 38 42 C46 24, 52 16, 48 48 C44 74, 34 80, 26 74"
+                  stroke="var(--amber-500)"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  id="sigPath2"
+                  d="M62 46 C64 58, 74 60, 82 46 C86 38, 86 58, 96 56 C106 54, 114 20, 112 56 C112 62, 126 60, 130 48 C134 38, 120 38, 118 52 M146 46 C138 44, 134 58, 144 58 C152 58, 158 46, 158 46 C158 46, 158 58, 166 56 C174 54, 180 42, 182 56 M196 42 L194 56"
+                  stroke="var(--ink-100)"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  id="sigPath3"
+                  d="M196 31 L197 32 M56 70 C118 64, 182 62, 236 67"
+                  stroke="var(--cobalt-300)"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="mono-dim">可替换为你自己手写的一笔 SVG 路径，体积 &lt; 1KB</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 02: Dennis Snellenberg 风格组件动效实验室
+           ========================================================= -->
+      <section class="section" id="sec-motion">
+        <div class="section-head">
+          <div>
+            <span class="sec-index">02 / COMPONENT MOTION</span>
+            <h2>磁吸按钮 · 液态上滑填充 · 0.4s 遮罩擦除</h2>
+          </div>
+          <div class="controls-inline">
+            <label class="slider-wrap">
+              <span class="mono-dim">磁吸强度 <strong id="strengthVal">0.40</strong></span>
+              <input type="range" id="strengthSlider" min="0.12" max="0.55" step="0.02" value="0.40" />
+            </label>
+          </div>
+        </div>
+
+        <div class="motion-grid">
+          <!-- 2A: 磁吸按钮组 -->
+          <div class="cell motion-card">
+            <div class="cell-label">A · MAGNETIC BUTTON + 内层文字视差</div>
+            <p class="card-sub">外层按强度跟随鼠标，内层叠加 0.45x 视差；移出使用 <code>elastic.out(1, 0.35)</code> 轻弹复位。</p>
+            <div class="demo-row">
+              <button type="button" class="mag-circle magnetic" data-strength="0.32" aria-label="查看详情">
+                <span class="mag-inner">↗</span>
+              </button>
+
+              <button type="button" class="mag-pill magnetic" data-strength="0.32" data-open-drawer="contact">
+                <span class="mag-inner">打开联系抽屉</span>
+              </button>
+
+              <button type="button" class="mag-close magnetic" data-strength="0.32" aria-label="关闭示意">
+                <span class="mag-inner">✕</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2B: 液态上滑填充 CTA -->
+          <div class="cell motion-card">
+            <div class="cell-label">B · LIQUID FILL SLIDE-UP（Dennis 招牌按钮）</div>
+            <p class="card-sub">Hover 时底部圆形色块上涌填满并反色文字，Leave 时顺势向上滑出，具备潮玩机械按键阻尼。</p>
+            <div class="demo-row">
+              <button type="button" class="liquid-btn liquid-amber magnetic" data-strength="0.28" data-open-drawer="contact">
+                <span class="liquid-fill" aria-hidden="true"></span>
+                <span class="liquid-label mag-inner">联系我 · Get in touch ↗</span>
+              </button>
+
+              <button type="button" class="liquid-btn liquid-cobalt magnetic" data-strength="0.28" id="copyEmailQuick">
+                <span class="liquid-fill" aria-hidden="true"></span>
+                <span class="liquid-label mag-inner">复制邮箱 · Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2C: 0.4s 遮罩擦除测试 -->
+          <div class="cell motion-card motion-wide">
+            <div class="cell-label">C · 0.4s 遮罩擦除转场（STORY ↔ RECRUITER）</div>
+            <div class="curtain-controls">
+              <p class="card-sub">
+                对比不同时长与边缘样式，测试从故事站切到简历站的连贯度（不阻塞、无长加载）。
+              </p>
+              <div class="demo-row">
+                <button type="button" class="liquid-btn liquid-outline" data-wipe-duration="0.4" data-wipe-style="amber-line">
+                  <span class="liquid-fill" aria-hidden="true"></span>
+                  <span class="liquid-label">测试 0.4s · 1px 琥珀细线擦除</span>
+                </button>
+                <button type="button" class="liquid-btn liquid-outline" data-wipe-duration="0.52" data-wipe-style="curved">
+                  <span class="liquid-fill" aria-hidden="true"></span>
+                  <span class="liquid-label">测试 0.52s · 深色弧幕擦除</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 03: 技能联动高亮 + 右侧抽屉迷你预览
+           ========================================================= -->
+      <section class="section" id="sec-preview">
+        <div class="section-head">
+          <div>
+            <span class="sec-index">03 / INTERACTION PREVIEW</span>
+            <h2>技能矩阵联动高亮 + 项目详情抽屉</h2>
+          </div>
+          <span class="accent-hand" style="font-size: 1.25rem; color: var(--amber-300)">click a skill pill ↓</span>
+        </div>
+
+        <div class="skill-bar" id="skillBar">
+          <button type="button" class="skill-pill is-active" data-skill="all">ALL (4)</button>
+          <button type="button" class="skill-pill" data-skill="astro">Astro</button>
+          <button type="button" class="skill-pill" data-skill="gsap">GSAP Motion</button>
+          <button type="button" class="skill-pill" data-skill="react">React / Islands</button>
+          <button type="button" class="skill-pill" data-skill="design">Design System</button>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <article class="cell project-card" data-skills="astro,gsap,design" data-project="yubai">
+            <div class="proj-top">
+              <span class="mono-dim">01 · PORTFOLIO</span>
+              <span class="proj-arrow">↗</span>
+            </div>
+            <h3>Yubai-Memory 双模式个人站</h3>
+            <p>七幕漫画分镜滚动叙事 + HR 10 秒速读简历站，共享一套低饱和黄蓝 Token。</p>
+            <div class="proj-tags">
+              <span>Astro</span><span>GSAP Motion</span><span>Design System</span>
+            </div>
+          </article>
+
+          <article class="cell project-card" data-skills="react,design" data-project="tokens">
+            <div class="proj-top">
+              <span class="mono-dim">02 · SYSTEM</span>
+              <span class="proj-arrow">↗</span>
+            </div>
+            <h3>多端设计 Token 与组件规范</h3>
+            <p>三层变量体系（Primitive → Semantic → Component），支持暗夜低饱和色阶无痛换肤。</p>
+            <div class="proj-tags">
+              <span>React / Islands</span><span>Design System</span>
+            </div>
+          </article>
+
+          <article class="cell project-card" data-skills="gsap,react" data-project="motion">
+            <div class="proj-top">
+              <span class="mono-dim">03 · MOTION</span>
+              <span class="proj-arrow">↗</span>
+            </div>
+            <h3>微交互组件库与阻尼实验</h3>
+            <p>磁吸按钮、液态填充、非阻塞抽屉与 ScrollTrigger.batch 瀑布流显现封装。</p>
+            <div class="proj-tags">
+              <span>GSAP Motion</span><span>React / Islands</span>
+            </div>
+          </article>
+
+          <article class="cell project-card" data-skills="astro,react" data-project="resume">
+            <div class="proj-top">
+              <span class="mono-dim">04 · ARCHITECTURE</span>
+              <span class="proj-arrow">↗</span>
+            </div>
+            <h3>多岗位简历数据引擎</h3>
+            <p>通过 <code>resume.ts</code> 统一管理前端、产品与设计工程三套投递文案，一键切换视图。</p>
+            <div class="proj-tags">
+              <span>Astro</span><span>React / Islands</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- 右侧滑入抽屉（ESC / 点击空白关闭） -->
+    <div class="drawer-root" id="drawerRoot" aria-hidden="true">
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+      <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <div class="drawer-header">
+          <span class="mono-dim" id="drawerKicker">DETAIL DRAWER</span>
+          <button type="button" class="mag-close magnetic" data-strength="0.28" id="drawerClose" aria-label="关闭抽屉">
+            <span class="mag-inner">✕</span>
+          </button>
+        </div>
+        <div class="drawer-body">
+          <h3 id="drawerTitle">项目详情</h3>
+          <p class="drawer-lead" id="drawerLead"></p>
+          <div class="drawer-meta" id="drawerMeta"></div>
+          <div class="drawer-actions">
+            <button type="button" class="liquid-btn liquid-amber" id="drawerCopyBtn">
+              <span class="liquid-fill" aria-hidden="true"></span>
+              <span class="liquid-label">一键复制邮箱 · yubai@example.com</span>
+            </button>
+          </div>
+        </div>
+        <div class="drawer-footer mono-dim">
+          <span>PRESS ESC OR CLICK BACKDROP TO CLOSE</span>
+          <span class="accent-hand" style="color: var(--amber-300); font-size: 1.15rem">smooth &amp; fast</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 轻提示 Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">已复制到剪贴板</div>
+
+    <style>
+      :root {
+        /* 暗夜 CRT 基底 */
+        --m2-bg: #0c0d10;
+        --m2-surface: #14161c;
+        --m2-elevated: #1b1e26;
+        --m2-hairline: rgba(255, 255, 255, 0.09);
+        --m2-hairline-strong: rgba(255, 255, 255, 0.2);
+
+        /* 文字 */
+        --ink-100: #eef0f4;
+        --ink-300: #a4acb9;
+        --ink-500: #6b7280;
+
+        /* 暖琥珀黄 100 -> 900（低饱和） */
+        --amber-100: #faf3d8;
+        --amber-300: #edd98d;
+        --amber-500: #dfc052;
+        --amber-700: #8c752b;
+        --amber-900: rgba(223, 192, 82, 0.11);
+
+        /* 石板钴蓝 100 -> 900（低饱和） */
+        --cobalt-100: #dce7f7;
+        --cobalt-300: #93b4e0;
+        --cobalt-500: #5b88c2;
+        --cobalt-700: #365680;
+        --cobalt-900: rgba(91, 136, 194, 0.12);
+
+        /* 动态装饰字体变量 */
+        --font-accent: 'Instrument Serif', Georgia, serif;
+        --font-accent-style: italic;
+        --font-accent-scale: 1.16em;
+        --font-hand: 'Caveat', cursive;
+      }
+
+      body[data-accent-font='instrument'] {
+        --font-accent: 'Instrument Serif', Georgia, serif;
+        --font-accent-style: italic;
+        --font-accent-scale: 1.16em;
+        --font-hand: 'Instrument Serif', Georgia, serif;
+      }
+
+      body[data-accent-font='caveat'] {
+        --font-accent: 'Caveat', cursive;
+        --font-accent-style: normal;
+        --font-accent-scale: 1.24em;
+        --font-hand: 'Caveat', cursive;
+      }
+
+      body[data-accent-font='reenie'] {
+        --font-accent: 'Reenie Beanie', cursive;
+        --font-accent-style: normal;
+        --font-accent-scale: 1.38em;
+        --font-hand: 'Reenie Beanie', cursive;
+      }
+
+      body {
+        background: var(--m2-bg);
+        color: var(--ink-100);
+        font-family: 'Space Grotesk', 'ChillRoundF', system-ui, sans-serif;
+        min-height: 100vh;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+        background-size: 24px 24px;
+      }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.85em;
+        color: var(--amber-300);
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1px 6px;
+        border-radius: 4px;
+      }
+
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--cobalt-500), var(--amber-500));
+        z-index: 120;
+      }
+
+      /* 0.4s 遮罩擦除层 */
+      .curtain {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: #090a0d;
+        transform: translateY(105%);
+        pointer-events: none;
+        display: grid;
+        place-items: center;
+      }
+      .curtain.is-curved {
+        border-top-left-radius: 50% 18%;
+        border-top-right-radius: 50% 18%;
+      }
+      .curtain-edge {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--amber-500);
+        opacity: 0.9;
+      }
+      .curtain-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        letter-spacing: 0.18em;
+        color: var(--amber-300);
+      }
+      .curtain-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--amber-500);
+      }
+
+      /* 顶部导航 */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        background: rgba(12, 13, 16, 0.82);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--m2-hairline);
+      }
+      .topbar-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+      }
+      .brand-code {
+        color: var(--amber-500);
+        font-weight: 700;
+      }
+      .brand-sep {
+        color: var(--ink-500);
+      }
+      .brand-title {
+        color: var(--ink-300);
+      }
+      .top-links {
+        display: flex;
+        gap: 20px;
+        font-size: 0.85rem;
+        color: var(--ink-300);
+      }
+      .top-links a {
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .top-links a:hover {
+        color: var(--ink-100);
+      }
+
+      /* 模式开关 */
+      .mode-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 999px;
+        border: 1px solid var(--m2-hairline-strong);
+        background: var(--m2-surface);
+        will-change: transform;
+      }
+      .mode-btn {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        padding: 6px 13px;
+        border-radius: 999px;
+        color: var(--ink-300);
+        transition: background 0.2s, color 0.2s;
+      }
+      .mode-btn.is-active {
+        background: var(--amber-500);
+        color: #0c0d10;
+        font-weight: 700;
+      }
+
+      /* 主容器与 1px 细线网格 */
+      .page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 32px 24px 96px;
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+      }
+
+      .cell {
+        background: var(--m2-surface);
+        border: 1px solid var(--m2-hairline);
+        padding: 24px;
+        position: relative;
+        transition: border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+      }
+      .cell:hover {
+        border-color: var(--m2-hairline-strong);
+      }
+
+      .cell-label {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        color: var(--ink-500);
+        margin-bottom: 14px;
+      }
+      .cell-label-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .cell-label-row .cell-label {
+        margin-bottom: 0;
+      }
+
+      .mono-dim {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-500);
+      }
+
+      /* Intro Bento */
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 1.75fr 1fr;
+        gap: 1px;
+        background: var(--m2-hairline);
+        border: 1px solid var(--m2-hairline);
+      }
+      .intro-grid .cell {
+        border: 0;
+      }
+      .meta-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+      .badge-amber {
+        background: var(--amber-900);
+        border: 1px solid var(--amber-700);
+        color: var(--amber-300);
+      }
+      .pulse-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--amber-500);
+        box-shadow: 0 0 8px var(--amber-500);
+      }
+      .hero-h1 {
+        font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+        line-height: 1.24;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin-bottom: 14px;
+      }
+      .hero-desc {
+        color: var(--ink-300);
+        max-width: 62ch;
+        font-size: 0.95rem;
+        line-height: 1.75;
+      }
+
+      /* 装饰字体类 */
+      .accent-word {
+        font-family: var(--font-accent);
+        font-style: var(--font-accent-style);
+        font-size: var(--font-accent-scale);
+        font-weight: 400;
+        color: var(--amber-300);
+        letter-spacing: 0.01em;
+        padding: 0 2px;
+      }
+      .accent-hand {
+        font-family: var(--font-hand);
+        font-style: var(--font-accent-style);
+        color: var(--amber-300);
+        letter-spacing: 0.02em;
+      }
+
+      /* 色板卡 */
+      .intro-palette {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .swatches {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 8px 0 18px;
+      }
+      .swatch-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .swatch-chips {
+        display: flex;
+        gap: 6px;
+      }
+      .swatch-chips i {
+        display: block;
+        width: 26px;
+        height: 26px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .hand-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--amber-300);
+        font-size: 1.25rem;
+      }
+      .hand-arrow {
+        width: 38px;
+        height: 20px;
+      }
+
+      /* Section 标题 */
+      .section {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--m2-hairline);
+      }
+      .sec-index {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        color: var(--cobalt-300);
+        margin-bottom: 6px;
+      }
+      .section-head h2 {
+        font-size: 1.35rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      /* 字体切换 Tabs */
+      .pill-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pill-tab {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--m2-hairline-strong);
+        color: var(--ink-300);
+        background: var(--m2-surface);
+        transition: all 0.2s ease;
+      }
+      .pill-tab:hover {
+        color: var(--ink-100);
+        border-color: var(--amber-700);
+      }
+      .pill-tab.is-active {
+        background: var(--amber-500);
+        border-color: var(--amber-500);
+        color: #0c0d10;
+        font-weight: 700;
+      }
+
+      /* Section 01 网格 */
+      .type-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .specimen-hero {
+        font-size: 1.45rem;
+        line-height: 1.45;
+        margin-bottom: 14px;
+      }
+      .specimen-meta {
+        font-size: 0.84rem;
+        color: var(--ink-300);
+        line-height: 1.65;
+      }
+      .still-frame {
+        border: 1px solid var(--m2-hairline);
+        background: linear-gradient(145deg, #101218, #191d27);
+        padding: 16px;
+        min-height: 148px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+      .still-badge {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--cobalt-300);
+        letter-spacing: 0.14em;
+      }
+      .still-visual {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 12px;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .still-frame:hover .still-visual {
+        transform: scale(1.03);
+      }
+      .still-disc {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: radial-gradient(circle at 35% 35%, var(--cobalt-500), #172033 65%, #0c0d10);
+        border: 1px solid var(--cobalt-300);
+        box-shadow: 0 0 24px rgba(91, 136, 194, 0.25);
+      }
+      .still-tag-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .still-hand {
+        font-size: 1.35rem;
+        line-height: 1.1;
+      }
+
+      .mini-btn {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        padding: 4px 10px;
+        border: 1px solid var(--m2-hairline-strong);
+        border-radius: 999px;
+        color: var(--amber-300);
+        transition: background 0.2s;
+      }
+      .mini-btn:hover {
+        background: var(--amber-900);
+      }
+      .sig-stage {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 148px;
+        padding: 12px;
+        border: 1px dashed var(--m2-hairline);
+        background: rgba(12, 13, 16, 0.5);
+      }
+      .sig-svg {
+        width: 100%;
+        max-width: 240px;
+        height: auto;
+      }
+
+      /* Section 02 动效网格 */
+      .slider-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .slider-wrap strong {
+        color: var(--amber-300);
+      }
+      .slider-wrap input[type='range'] {
+        accent-color: var(--amber-500);
+        cursor: pointer;
+      }
+      .motion-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .motion-wide {
+        grid-column: 1 / -1;
+      }
+      .card-sub {
+        font-size: 0.86rem;
+        color: var(--ink-300);
+        margin-bottom: 22px;
+        line-height: 1.65;
+      }
+      .demo-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+      .curtain-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .curtain-controls .card-sub {
+        margin-bottom: 0;
+        max-width: 48ch;
+      }
+
+      /* 磁吸组件 */
+      .magnetic {
+        will-change: transform;
+      }
+      .mag-inner {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .mag-circle {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 1px solid var(--m2-hairline-strong);
+        background: var(--m2-elevated);
+        color: var(--ink-100);
+        display: grid;
+        place-items: center;
+        font-size: 1.15rem;
+        transition: border-color 0.2s, color 0.2s;
+      }
+      .mag-circle:hover {
+        border-color: var(--amber-500);
+        color: var(--amber-300);
+      }
+      .mag-pill {
+        padding: 12px 22px;
+        border-radius: 999px;
+        border: 1px solid var(--cobalt-700);
+        background: var(--cobalt-900);
+        color: var(--cobalt-100);
+        font-size: 0.88rem;
+        transition: border-color 0.2s;
+      }
+      .mag-pill:hover {
+        border-color: var(--cobalt-300);
+      }
+      .mag-close {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid var(--m2-hairline-strong);
+        color: var(--ink-300);
+        display: grid;
+        place-items: center;
+        transition: border-color 0.2s, color 0.2s;
+      }
+      .mag-close:hover {
+        border-color: var(--amber-500);
+        color: var(--ink-100);
+      }
+
+      /* 液态上滑填充按钮 */
+      .liquid-btn {
+        position: relative;
+        overflow: hidden;
+        padding: 13px 24px;
+        border-radius: 999px;
+        border: 1px solid var(--m2-hairline-strong);
+        background: var(--m2-elevated);
+        color: var(--ink-100);
+        font-size: 0.88rem;
+        font-weight: 500;
+        isolation: isolate;
+      }
+      .liquid-fill {
+        position: absolute;
+        left: -30%;
+        top: 108%;
+        width: 160%;
+        height: 240%;
+        border-radius: 44% 56% 52% 48% / 46% 54% 46% 54%;
+        z-index: -1;
+        pointer-events: none;
+        will-change: transform, top;
+      }
+      .liquid-fill::before,
+      .liquid-fill::after {
+        content: '';
+        position: absolute;
+        inset: -6% -8%;
+        border-radius: 41% 59% 54% 46% / 48% 44% 56% 52%;
+        background: inherit;
+        opacity: 0.55;
+        animation: m2LiquidWave 5.4s linear infinite;
+      }
+      .liquid-fill::after {
+        border-radius: 53% 47% 43% 57% / 55% 49% 51% 45%;
+        opacity: 0.35;
+        animation-duration: 7.6s;
+        animation-direction: reverse;
+      }
+      @keyframes m2LiquidWave {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .liquid-label {
+        position: relative;
+        z-index: 1;
+        transition: color 0.62s ease;
+      }
+      .liquid-amber {
+        border-color: var(--amber-700);
+      }
+      .liquid-amber .liquid-fill {
+        background: var(--amber-500);
+      }
+      .liquid-amber.is-hovered .liquid-label {
+        color: #0c0d10;
+      }
+      .liquid-cobalt {
+        border-color: var(--cobalt-700);
+      }
+      .liquid-cobalt .liquid-fill {
+        background: var(--cobalt-500);
+      }
+      .liquid-cobalt.is-hovered .liquid-label {
+        color: #0c0d10;
+      }
+      .liquid-outline .liquid-fill {
+        background: var(--ink-100);
+      }
+      .liquid-outline.is-hovered .liquid-label {
+        color: #0c0d10;
+      }
+
+      /* Section 03: 技能矩阵与项目卡片 */
+      .skill-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .skill-pill {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--m2-hairline-strong);
+        background: var(--m2-surface);
+        color: var(--ink-300);
+        transition: all 0.2s ease;
+      }
+      .skill-pill:hover {
+        border-color: var(--cobalt-500);
+        color: var(--ink-100);
+      }
+      .skill-pill.is-active {
+        background: var(--amber-500);
+        border-color: var(--amber-500);
+        color: #0c0d10;
+        font-weight: 700;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .project-card {
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .project-card:hover {
+        border-color: var(--amber-700);
+        background: #181b23;
+      }
+      .project-card.is-matched {
+        background: var(--cobalt-900);
+        border-color: var(--cobalt-500);
+      }
+      .project-card.is-dimmed {
+        opacity: 0.28;
+      }
+      .proj-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .proj-arrow {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid var(--m2-hairline-strong);
+        display: grid;
+        place-items: center;
+        font-size: 0.95rem;
+        color: var(--ink-300);
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, color 0.2s;
+      }
+      .project-card:hover .proj-arrow {
+        transform: translate(3px, -3px);
+        border-color: var(--amber-500);
+        color: var(--amber-300);
+      }
+      .project-card h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+      .project-card p {
+        font-size: 0.88rem;
+        color: var(--ink-300);
+        line-height: 1.65;
+      }
+      .proj-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 6px;
+      }
+      .proj-tags span {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        padding: 3px 9px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--cobalt-300);
+      }
+
+      /* 右侧抽屉 */
+      .drawer-root {
+        position: fixed;
+        inset: 0;
+        z-index: 150;
+        pointer-events: none;
+      }
+      .drawer-root.is-open {
+        pointer-events: auto;
+      }
+      .drawer-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(5, 6, 8, 0.68);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+      }
+      .drawer-panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: min(460px, 100vw);
+        height: 100%;
+        background: #12141a;
+        border-left: 1px solid var(--m2-hairline-strong);
+        transform: translateX(100%);
+        display: flex;
+        flex-direction: column;
+        padding: 24px 28px;
+      }
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--m2-hairline);
+      }
+      .drawer-body {
+        padding: 24px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex: 1;
+      }
+      .drawer-body h3 {
+        font-size: 1.45rem;
+      }
+      .drawer-lead {
+        color: var(--ink-300);
+        font-size: 0.94rem;
+        line-height: 1.75;
+      }
+      .drawer-meta {
+        display: grid;
+        gap: 10px;
+        padding: 16px;
+        border: 1px solid var(--m2-hairline);
+        background: var(--m2-bg);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--cobalt-300);
+      }
+      .drawer-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+        border-top: 1px solid var(--m2-hairline);
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        left: 50%;
+        transform: translate(-50%, 16px);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 220;
+        background: var(--amber-500);
+        color: #0c0d10;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 9px 18px;
+        border-radius: 999px;
+      }
+
+      @media (max-width: 900px) {
+        .intro-grid,
+        .type-grid,
+        .motion-grid,
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+        .top-links {
+          display: none;
+        }
+      }
+    </style>
+
+    <script>
+      import gsap from 'gsap';
+
+      const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. 顶部 3px 阅读进度条
+      const progressBar = document.getElementById('progressBar');
+      const updateProgress = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+        if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // 2. 装饰字体实时切换
+      const fontTabs = document.querySelectorAll('#fontTabs .pill-tab');
+      fontTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const font = btn.getAttribute('data-font') || 'instrument';
+          document.body.setAttribute('data-accent-font', font);
+          fontTabs.forEach((b) => b.classList.toggle('is-active', b === btn));
+        });
+      });
+
+      // 3. SVG 手写签名描边动画
+      const sigPaths = ['#sigPath1', '#sigPath2', '#sigPath3']
+        .map((sel) => document.querySelector(sel))
+        .filter(Boolean) as SVGPathElement[];
+
+      function playSignature() {
+        if (!sigPaths.length) return;
+        const tl = gsap.timeline();
+        sigPaths.forEach((p, idx) => {
+          const len = p.getTotalLength();
+          gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+          tl.to(
+            p,
+            {
+              strokeDashoffset: 0,
+              duration: idx === 1 ? 0.55 : 0.25,
+              ease: 'power2.out',
+            },
+            idx === 0 ? 0 : '-=0.05'
+          );
+        });
+      }
+      playSignature();
+      document.getElementById('replaySig')?.addEventListener('click', playSignature);
+
+      // 4. 磁吸按钮（Dennis Snellenberg 风格 + 实时滑块调强度）
+      let globalStrength = 0.40;
+      const slider = document.getElementById('strengthSlider') as HTMLInputElement | null;
+      const strengthVal = document.getElementById('strengthVal');
+      slider?.addEventListener('input', () => {
+        globalStrength = parseFloat(slider.value);
+        if (strengthVal) strengthVal.textContent = globalStrength.toFixed(2);
+      });
+
+      if (!isTouch && !reducedMotion) {
+        document.querySelectorAll<HTMLElement>('.magnetic').forEach((el) => {
+          const inner = el.querySelector<HTMLElement>('.mag-inner');
+          el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const custom = parseFloat(el.dataset.strength || '');
+            const strength = el.closest('#sec-motion') ? globalStrength : Number.isNaN(custom) ? globalStrength : custom;
+            const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+            const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+
+            gsap.to(el, { x: dx, y: dy, duration: 0.3, ease: 'power3.out', overwrite: 'auto' });
+            if (inner) {
+              gsap.to(inner, { x: dx * 0.45, y: dy * 0.45, duration: 0.3, ease: 'power3.out', overwrite: 'auto' });
+            }
+          });
+          el.addEventListener('mouseleave', () => {
+            gsap.to(el, { x: 0, y: 0, duration: 0.65, ease: 'elastic.out(1, 0.35)', overwrite: 'auto' });
+            if (inner) {
+              gsap.to(inner, { x: 0, y: 0, duration: 0.65, ease: 'elastic.out(1, 0.35)', overwrite: 'auto' });
+            }
+          });
+        });
+      }
+
+      // 5. 慢速液态波动填充按钮（Hover 自下波动涌入，Leave 顺势上滑离开）
+      document.querySelectorAll<HTMLElement>('.liquid-btn').forEach((btn) => {
+        const fill = btn.querySelector<HTMLElement>('.liquid-fill');
+        if (!fill) return;
+        btn.addEventListener('mouseenter', (e: MouseEvent) => {
+          btn.classList.add('is-hovered');
+          const r = btn.getBoundingClientRect();
+          const bias = r.width > 0 ? ((e.clientX - r.left) / r.width - 0.5) * 18 : 0;
+          gsap.killTweensOf(fill);
+          gsap.fromTo(
+            fill,
+            { top: '108%', x: bias, rotation: bias * 0.45, scaleX: 0.94 },
+            { top: '-58%', x: 0, rotation: 0, scaleX: 1.04, duration: 0.98, ease: 'power2.inOut' }
+          );
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.classList.remove('is-hovered');
+          gsap.killTweensOf(fill);
+          gsap.to(fill, { top: '-245%', rotation: -8, scaleX: 0.96, duration: 0.82, ease: 'power2.inOut' });
+        });
+      });
+
+      // 6. 0.4s 遮罩擦除转场
+      const curtain = document.getElementById('curtain');
+      const curtainText = document.getElementById('curtainText');
+      let isWiping = false;
+
+      function runCurtainWipe(label: string, duration = 0.4, curved = false, onMid?: () => void) {
+        if (!curtain || isWiping) return;
+        isWiping = true;
+        curtain.classList.toggle('is-curved', curved);
+        if (curtainText) curtainText.textContent = label;
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            isWiping = false;
+          },
+        });
+        tl.set(curtain, { yPercent: 105 })
+          .to(curtain, { yPercent: 0, duration: duration * 0.52, ease: 'power3.inOut' })
+          .add(() => onMid?.())
+          .to(curtain, { yPercent: -105, duration: duration * 0.48, ease: 'power3.inOut', delay: 0.08 });
+      }
+
+      document.querySelectorAll<HTMLElement>('[data-wipe-duration]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dur = parseFloat(btn.dataset.wipeDuration || '0.4');
+          const curved = btn.dataset.wipeStyle === 'curved';
+          runCurtainWipe(curved ? 'CURVED CURTAIN · MODE SWITCH' : '0.4S HAIRLINE WIPE · MODE SWITCH', dur, curved);
+        });
+      });
+
+      const modeBtns = document.querySelectorAll<HTMLButtonElement>('#modeSwitch .mode-btn');
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.targetMode || 'recruiter';
+          if (btn.classList.contains('is-active')) return;
+          runCurtainWipe(`SWITCHING TO ${target.toUpperCase()} MODE`, 0.4, false, () => {
+            document.body.setAttribute('data-mode', target);
+            modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+            showToast(`已切换至 ${target.toUpperCase()} 模式（原型演示）`);
+          });
+        });
+      });
+
+      // 7. 技能矩阵联动高亮
+      const skillPills = document.querySelectorAll<HTMLButtonElement>('#skillBar .skill-pill');
+      const projectCards = document.querySelectorAll<HTMLElement>('#projectGrid .project-card');
+
+      skillPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const skill = pill.dataset.skill || 'all';
+          skillPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+          projectCards.forEach((card) => {
+            const list = (card.dataset.skills || '').split(',');
+            if (skill === 'all') {
+              card.classList.remove('is-matched', 'is-dimmed');
+            } else if (list.includes(skill)) {
+              card.classList.add('is-matched');
+              card.classList.remove('is-dimmed');
+            } else {
+              card.classList.remove('is-matched');
+              card.classList.add('is-dimmed');
+            }
+          });
+        });
+      });
+
+      // 8. 右侧滑入抽屉（ESC / 点击空白关闭）
+      const drawerRoot = document.getElementById('drawerRoot');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const drawerPanel = document.getElementById('drawerPanel');
+      const drawerKicker = document.getElementById('drawerKicker');
+      const drawerTitle = document.getElementById('drawerTitle');
+      const drawerLead = document.getElementById('drawerLead');
+      const drawerMeta = document.getElementById('drawerMeta');
+
+      const drawerContent: Record<string, { kicker: string; title: string; lead: string; meta: string[] }> = {
+        contact: {
+          kicker: 'CONTACT · QUICK ACTION',
+          title: '联系我 / 预约沟通',
+          lead: '面向前端开发、设计工程与交互产品岗位。支持一键复制邮箱，无需跳转打断浏览进度。',
+          meta: ['EMAIL: yubai@example.com', 'STATUS: OPEN TO WORK · 2026', 'RESPONSE: < 24H'],
+        },
+        yubai: {
+          kicker: 'CASE 01 · PORTFOLIO',
+          title: 'Yubai-Memory 双模式个人站',
+          lead: '将七幕漫画分镜叙事与 HR 10 秒速读简历站收束在同一套 Astro + GSAP 骨架下，用 0.4s 遮罩实现同源切换。',
+          meta: ['STACK: Astro · GSAP · React Islands', 'PALETTE: #0C0D10 / #DFC052 / #5B88C2', 'ROLE: 设计与全栈开发'],
+        },
+        tokens: {
+          kicker: 'CASE 02 · DESIGN SYSTEM',
+          title: '多端设计 Token 与组件规范',
+          lead: '建立 Primitive → Semantic → Component 三层变量，用低饱和黄蓝五阶色板解决暗黑模式长阅读视觉疲劳。',
+          meta: ['TOKENS: 5-step Amber & Cobalt', 'GRID: 1px Hairline Editorial System', 'ACCESSIBILITY: Reduced-Motion Ready'],
+        },
+        motion: {
+          kicker: 'CASE 03 · MOTION CRAFT',
+          title: '微交互组件库与阻尼实验',
+          lead: '提炼磁吸按钮、液态上滑填充与非阻塞抽屉，桌面端提供 20% 潮玩手感，移动端自动降级为纯点击态。',
+          meta: ['ENGINE: GSAP 3.15', 'EASING: elastic.out(1, 0.35) / power3.out', 'PERFORMANCE: GPU transform only'],
+        },
+        resume: {
+          kicker: 'CASE 04 · DATA LAYER',
+          title: '多岗位简历数据引擎',
+          lead: '把个人经历、项目高亮与技能标签抽离为本地结构化数据，方便针对不同投递方向快速生成定制版本。',
+          meta: ['DATA: src/data/resume.ts', 'MODES: Frontend / Product / Design Eng', 'URL PARAM: ?mode=recruiter'],
+        },
+      };
+
+      function openDrawer(key: string) {
+        const data = drawerContent[key] || drawerContent.contact;
+        if (drawerKicker) drawerKicker.textContent = data.kicker;
+        if (drawerTitle) drawerTitle.textContent = data.title;
+        if (drawerLead) drawerLead.textContent = data.lead;
+        if (drawerMeta) drawerMeta.innerHTML = data.meta.map((line) => `<div>${line}</div>`).join('');
+
+        drawerRoot?.classList.add('is-open');
+        drawerRoot?.setAttribute('aria-hidden', 'false');
+        gsap.to(drawerBackdrop, { opacity: 1, duration: 0.28, ease: 'power2.out' });
+        gsap.to(drawerPanel, { x: 0, duration: 0.38, ease: 'power3.out' });
+      }
+
+      function closeDrawer() {
+        gsap.to(drawerBackdrop, { opacity: 0, duration: 0.24, ease: 'power2.in' });
+        gsap.to(drawerPanel, {
+          x: '100%',
+          duration: 0.3,
+          ease: 'power3.in',
+          onComplete: () => {
+            drawerRoot?.classList.remove('is-open');
+            drawerRoot?.setAttribute('aria-hidden', 'true');
+          },
+        });
+      }
+
+      document.querySelectorAll<HTMLElement>('[data-open-drawer]').forEach((el) => {
+        el.addEventListener('click', () => openDrawer(el.dataset.openDrawer || 'contact'));
+      });
+      projectCards.forEach((card) => {
+        card.addEventListener('click', () => openDrawer(card.dataset.project || 'yubai'));
+      });
+      document.getElementById('drawerClose')?.addEventListener('click', closeDrawer);
+      drawerBackdrop?.addEventListener('click', closeDrawer);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawerRoot?.classList.contains('is-open')) closeDrawer();
+      });
+
+      // 9. 一键复制邮箱 Toast
+      const toast = document.getElementById('toast');
+      function showToast(msg: string) {
+        if (!toast) return;
+        toast.textContent = msg;
+        gsap.killTweensOf(toast);
+        gsap.fromTo(
+          toast,
+          { opacity: 0, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.25,
+            ease: 'power2.out',
+            onComplete: () => {
+              gsap.to(toast, { opacity: 0, y: 8, duration: 0.3, delay: 1.6, ease: 'power2.in' });
+            },
+          }
+        );
+      }
+
+      const copyEmail = () => {
+        navigator.clipboard?.writeText('yubai@example.com').catch(() => {});
+        showToast('已复制邮箱：yubai@example.com');
+      };
+      document.getElementById('copyEmailQuick')?.addEventListener('click', copyEmail);
+      document.getElementById('drawerCopyBtn')?.addEventListener('click', copyEmail);
+    </script>
+  </body>
+</html>

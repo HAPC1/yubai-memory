@@ -11,9 +11,6 @@ const fine = window.matchMedia('(pointer: fine) and (min-width: 768px)');
 const hero = document.querySelector('[data-hero]');
 const dragBounds = hero?.querySelector('[data-drag-bounds]');
 const nav = document.querySelector('[data-nav]');
-const toggle = document.querySelector('[data-mode-toggle]');
-const overlay = document.querySelector('[data-recruiter]');
-const overlayScroll = overlay?.querySelector('[data-recruiter-scroll]');
 const titleScroll = hero?.querySelector('[data-title-scroll]');
 const title = hero?.querySelector('.hero-title');
 const cta = hero?.querySelector('[data-cta]');
@@ -330,125 +327,10 @@ function setupScrollExit() {
 }
 
 /* ---------------------------------------------------------
-   5. 顶栏滚动隐退（> 80px 只留 STORY | RECRUITER）
+   5. Hero 首屏 CTA 与全局双模式事件联动（导航与双模式由 site-mode.js 统一接管）
    --------------------------------------------------------- */
-function setupNavRecede() {
-  if (!nav) return;
-  let lastY = window.scrollY;
-  let peek = false;
-  const update = () => {
-    const y = window.scrollY;
-    if (y <= 80) {
-      nav.classList.remove('is-receded');
-      peek = false;
-    } else if (y < lastY - 4) {
-      nav.classList.remove('is-receded');
-    } else if (y > lastY + 4 && !peek) {
-      nav.classList.add('is-receded');
-    }
-    lastY = y;
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  document.addEventListener('mousemove', (e) => {
-    if (window.scrollY <= 80) return;
-    if (e.clientY <= 72) {
-      peek = true;
-      nav.classList.remove('is-receded');
-    } else if (peek && e.clientY > 140) {
-      peek = false;
-      nav.classList.add('is-receded');
-    }
-  });
-  update();
-}
-
-/* ---------------------------------------------------------
-   6. STORY | RECRUITER 双模式
-   --------------------------------------------------------- */
-let savedScroll = 0;
-let lastFocus = null;
-
-const focusablesIn = (el) =>
-  [...el.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(
-    (n) => !n.hasAttribute('hidden') && n.offsetParent !== null,
-  );
-
-function openRecruiter(targetId) {
-  if (!overlay || !overlay.hidden) {
-    if (targetId) overlay.querySelector(targetId)?.scrollIntoView({ block: 'start' });
-    return;
-  }
-  savedScroll = window.scrollY;
-  lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : toggle;
-  closeEgg();
-  overlay.hidden = false;
-  root.classList.add('is-recruiter');
-  toggle?.setAttribute('aria-pressed', 'true');
-  overlayScroll.scrollTop = 0;
-  if (targetId && targetId !== '#recruiter-top') {
-    overlay.querySelector(targetId)?.scrollIntoView({ block: 'start' });
-  }
-  if (!reduced) gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out' });
-  overlay.querySelector('[data-recruiter-focus]')?.focus({ preventScroll: true });
-}
-
-function closeRecruiter() {
-  if (!overlay || overlay.hidden) return;
-  const finish = () => {
-    overlay.hidden = true;
-    root.classList.remove('is-recruiter');
-    toggle?.setAttribute('aria-pressed', 'false');
-    window.scrollTo(0, savedScroll);
-    (toggle ?? lastFocus)?.focus({ preventScroll: true });
-  };
-  if (reduced) finish();
-  else gsap.to(overlay, { opacity: 0, duration: 0.25, ease: 'power2.in', onComplete: finish });
-}
-
-function setupModes() {
-  toggle?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    overlay.hidden ? openRecruiter() : closeRecruiter();
-  });
-  overlay?.querySelectorAll('[data-recruiter-close]').forEach((b) => b.addEventListener('click', closeRecruiter));
-  overlayScroll?.addEventListener('click', (e) => {
-    if (e.target === overlayScroll) closeRecruiter();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (overlay && !overlay.hidden) closeRecruiter();
-      else closeEgg();
-      return;
-    }
-    if (e.key === 'Tab' && overlay && !overlay.hidden) {
-      const items = [toggle, ...focusablesIn(overlay)].filter(Boolean);
-      const first = items[0];
-      const last = items[items.length - 1];
-      const inside = items.includes(document.activeElement);
-      if (e.shiftKey && (document.activeElement === first || !inside)) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-  });
-
-  document.querySelectorAll('[data-nav-action]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const href = link.getAttribute('href');
-      if (link.dataset.navAction === 'recruiter') openRecruiter(href);
-      else smoothScrollTo(document.querySelector(href));
-    });
-  });
-
-  document.querySelector('[data-nav-top]')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-  });
+function setupHeroNavigation() {
+  window.addEventListener('yubai:close-eggs', closeEgg);
 
   cta?.addEventListener('click', (e) => {
     e.preventDefault();
@@ -460,5 +342,4 @@ playIntro();
 setupParallax();
 setupStickers();
 setupScrollExit();
-setupNavRecede();
-setupModes();
+setupHeroNavigation();

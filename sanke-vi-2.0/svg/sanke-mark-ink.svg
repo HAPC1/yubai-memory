@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+<g id="sanke-three-ring-mark" fill="#1E241F">
+  <path id="outer-crescent" d="M 129.58 20.01 A 86 86 0 1 0 130.38 179.67 A 40 40 0 0 1 124.35 152.70 A 67 67 0 1 1 129.58 20.01 Z" />
+  <path id="outer-horn" d="M 183.97 97.71 A 86 86 0 0 1 181.17 121.87 A 40 40 0 0 0 175.85 119.80 A 67 67 0 0 0 183.97 97.71 Z" />
+  <path id="middle-crescent" d="M 61.13 82.20 A 55 55 0 1 1 83.29 130.22 A 43 43 0 1 0 61.13 82.20 Z" />
+  <circle id="inner-moon-core" cx="104" cy="92" r="24" />
+</g>
+</svg>

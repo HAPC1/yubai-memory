@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" width="520" height="360" fill="none">
+  <rect width="520" height="360" fill="#161816"/>
+  <g stroke="#2C322D" stroke-width="0.75">
+    <line x1="60" y1="0" x2="60" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="360"/>
+    <line x1="260" y1="0" x2="260" y2="360"/>
+    <line x1="360" y1="0" x2="360" y2="360"/>
+    <line x1="460" y1="0" x2="460" y2="360"/>
+    <line x1="0" y1="80" x2="520" y2="80"/>
+    <line x1="0" y1="180" x2="520" y2="180"/>
+    <line x1="0" y1="280" x2="520" y2="280"/>
+  </g>
+  <g transform="translate(160, 80)">
+    <g fill="#465B4B" fill-opacity="0.32">
+      <path d="M 129.58 20.01 A 86 86 0 1 0 130.38 179.67 A 40 40 0 0 1 124.35 152.70 A 67 67 0 1 1 129.58 20.01 Z" />
+      <path d="M 183.97 97.71 A 86 86 0 0 1 181.17 121.87 A 40 40 0 0 0 175.85 119.80 A 67 67 0 0 0 183.97 97.71 Z" />
+      <path d="M 61.13 82.20 A 55 55 0 1 1 83.29 130.22 A 43 43 0 1 0 61.13 82.20 Z" />
+      <circle cx="104" cy="92" r="24" />
+    </g>
+    <!-- Construction Circles -->
+    <circle cx="98" cy="100" r="86" stroke="#B89B72" stroke-width="1" stroke-dasharray="4 3"/>
+    <circle cx="118" cy="86" r="67" stroke="#B89B72" stroke-width="0.85" stroke-opacity="0.75"/>
+    <circle cx="164" cy="158" r="40" stroke="#7A2E3A" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <circle cx="116" cy="86" r="55" stroke="#EFECE4" stroke-width="0.6" stroke-opacity="0.45"/>
+    <circle cx="103" cy="92" r="43" stroke="#EFECE4" stroke-width="0.6" stroke-opacity="0.45"/>
+    <circle cx="104" cy="92" r="24" stroke="#B89B72" stroke-width="1"/>
+    <!-- Center Crosshairs -->
+    <line x1="94" y1="100" x2="102" y2="100" stroke="#B89B72" stroke-width="1"/>
+    <line x1="98" y1="96" x2="98" y2="104" stroke="#B89B72" stroke-width="1"/>
+    <line x1="164" y1="100" x2="215" y2="100" stroke="#B89B72" stroke-width="0.75"/>
+    <line x1="164" y1="158" x2="215" y2="158" stroke="#7A2E3A" stroke-width="0.75"/>
+  </g>
+  <g fill="#B89B72" font-family="monospace" font-size="10" letter-spacing="1.2">
+    <text x="385" y="183">R1 = 86u (DAY)</text>
+    <text x="385" y="241" fill="#C9707E">R3 = 40u (45° NOTCH)</text>
+    <text x="26" y="42" fill="#8E958E">SANKE · GEOMETRIC CONSTRUCTION GRID</text>
+    <text x="26" y="334" fill="#8E958E">X = R1 / 3  ·  CLEAR SPACE >= 1X</text>
+  </g>
+</svg>

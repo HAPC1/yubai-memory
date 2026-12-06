@@ -1,0 +1,205 @@
+---
+import type { PlaceholderImageSpec } from '../data/creativeNarrative';
+
+interface Props {
+  spec: PlaceholderImageSpec;
+}
+
+const { spec } = Astro.props;
+const clipId = `hb-liq-clip-${spec.id}`;
+const styleVars = `--art-bg: ${spec.artBg}; --art-a1: ${spec.artAccent}; --art-a2: ${spec.artAccent2};`;
+---
+
+<!-- 双层黑白→真实液体波浪彩色恢复舞台（SVG 动态正弦波面 + 液面高光弯月面） -->
+<div class="hb-art-stage" style={styleVars} aria-hidden="true">
+  <!-- 归一化 SVG 液态波浪裁剪路径（0..1 适配任意宽高比） -->
+  <svg class="hb-liq-defs" width="0" height="0" focusable="false">
+    <defs>
+      <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+        <path data-hb-wave-clip d="M 0 1.25 L 1 1.25 L 1 1.35 L 0 1.35 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- 底层：默认高对比黑白态 -->
+  <div class="hb-art-layer is-bw">
+    {
+      spec.src ? (
+        <img src={spec.src} alt="" class="hb-art-photo" loading="lazy" />
+      ) : (
+        <div class="hb-art-poster">
+          <span class="hb-art-orb hb-art-orb--1"></span>
+          <span class="hb-art-orb hb-art-orb--2"></span>
+          <span class="hb-art-ring"></span>
+        </div>
+      )
+    }
+  </div>
+
+  <!-- 顶层：彩色原画，由实时流体波浪 SVG clipPath 缓慢漫涌恢复色彩 -->
+  <div
+    class="hb-art-layer is-color"
+    data-hb-liquid-color
+    style={`clip-path: url(#${clipId}); -webkit-clip-path: url(#${clipId});`}
+  >
+    {
+      spec.src ? (
+        <img src={spec.src} alt="" class="hb-art-photo" loading="lazy" />
+      ) : (
+        <div class="hb-art-poster">
+          <span class="hb-art-orb hb-art-orb--1"></span>
+          <span class="hb-art-orb hb-art-orb--2"></span>
+          <span class="hb-art-ring"></span>
+        </div>
+      )
+    }
+  </div>
+
+  <!-- 液面高光弯月面（跟随波峰起伏，强化真实液体表面张力与折射感） -->
+  <svg class="hb-meniscus-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <path class="hb-meniscus-glow" data-hb-wave-glow d="M 0 120 L 100 120" fill="none" />
+    <path class="hb-meniscus-line" data-hb-wave-crest d="M 0 120 L 100 120" fill="none" />
+  </svg>
+
+  <!-- 底部轻微渐暗护字层，确保彩色恢复后白字图注依然清晰可读 -->
+  <div class="hb-art-scrim"></div>
+</div>
+
+<style>
+  .hb-art-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hb-liq-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .hb-art-layer {
+    position: absolute;
+    inset: 0;
+    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .hb-art-layer.is-bw {
+    filter: grayscale(100%) contrast(1.22) brightness(0.42);
+  }
+
+  .hb-art-layer.is-color {
+    filter: saturate(1.14) contrast(1.04);
+  }
+
+  :global([data-hb-liquid-media].is-color-on) .hb-art-layer {
+    transform: scale(1.045);
+  }
+
+  .hb-meniscus-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .hb-meniscus-glow {
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 3.2;
+    vector-effect: non-scaling-stroke;
+    filter: blur(2.5px);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .hb-meniscus-line {
+    stroke: rgba(255, 255, 255, 0.56);
+    stroke-width: 1.35;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .hb-art-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 抽象瑞士海报色块占位（默认黑白，Hover 液态涌出后显露丰富色彩） */
+  .hb-art-poster {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--art-bg);
+    overflow: hidden;
+  }
+
+  .hb-art-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(22px);
+    opacity: 0.72;
+  }
+  .hb-art-orb--1 {
+    width: 68%;
+    aspect-ratio: 1;
+    top: -16%;
+    right: -14%;
+    background: radial-gradient(circle, var(--art-a1) 0%, transparent 70%);
+  }
+  .hb-art-orb--2 {
+    width: 62%;
+    aspect-ratio: 1;
+    bottom: -18%;
+    left: -12%;
+    background: radial-gradient(circle, var(--art-a2) 0%, transparent 72%);
+  }
+
+  .hb-art-ring {
+    position: absolute;
+    width: 58%;
+    aspect-ratio: 1;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.12);
+  }
+
+  .hb-art-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 11, 14, 0.34) 0%,
+      rgba(10, 11, 14, 0.08) 45%,
+      rgba(10, 11, 14, 0.62) 100%
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hb-art-layer.is-color {
+      clip-path: none !important;
+      -webkit-clip-path: none !important;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    :global([data-hb-liquid-media].is-color-on) .hb-art-layer.is-color {
+      opacity: 1;
+    }
+    :global([data-hb-liquid-media].is-color-on) .hb-art-layer {
+      transform: none;
+    }
+    .hb-meniscus-svg {
+      display: none;
+    }
+  }
+</style>

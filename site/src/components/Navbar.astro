@@ -1,14 +1,43 @@
 ---
 import { nav } from '../data/hero';
+
+interface Props {
+  mode?: 'story' | 'recruiter';
+  storyHref?: string;
+}
+
+const { mode = 'story', storyHref = '/comic-proto/' } = Astro.props;
+const isRecruiterInit = mode === 'recruiter';
 ---
 
-<header class="nav" data-nav data-intro="nav">
-  <a class="nav-brand nav-fade" href="#top" data-nav-top>{nav.brand}</a>
+<header
+  class="nav"
+  data-nav
+  data-intro="nav"
+  data-nav-mode={mode}
+  data-story-href={storyHref}
+>
+  <a class="nav-brand nav-fade" href="#top" data-nav-top aria-label="YUBAI. 回到顶部">
+    <span>{nav.brand}</span>
+    <span class="nav-mode-badge" aria-hidden="true">RECRUITER</span>
+  </a>
 
-  <nav class="nav-links nav-fade" aria-label="主导航">
+  <!-- STORY 模式主导航 -->
+  <nav class="nav-links nav-links--story nav-fade" aria-label="故事模式主导航">
     {
       nav.links.map((link) => (
-        <a href={link.href} data-nav-action={link.action}>
+        <a href={link.href} data-nav-action={link.action} data-nav-target={link.target}>
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <!-- RECRUITER 模式主导航（进入简历浮层或独立 /recruiter 页时无缝切换显示，不再消失） -->
+  <nav class="nav-links nav-links--recruiter nav-fade" aria-label="简历模式主导航">
+    {
+      nav.recruiterLinks.map((link) => (
+        <a href={link.href} data-nav-action={link.action} data-nav-target={link.target}>
           {link.label}
         </a>
       ))
@@ -18,9 +47,9 @@ import { nav } from '../data/hero';
   <button
     class="mode-toggle"
     type="button"
-    aria-pressed="false"
+    aria-pressed={isRecruiterInit ? 'true' : 'false'}
     aria-controls="recruiter"
-    aria-label="切换 RECRUITER 极速简历视图"
+    aria-label={isRecruiterInit ? '返回 STORY 叙事视图' : '切换 RECRUITER 极速简历视图'}
     data-mode-toggle
   >
     <span class="mode-opt mode-story" aria-hidden="true">STORY</span>
@@ -29,6 +58,10 @@ import { nav } from '../data/hero';
     <span class="mode-track" aria-hidden="true"><span class="mode-knob"></span></span>
   </button>
 </header>
+
+<script>
+  import '../scripts/site-mode.js';
+</script>
 
 <style>
   .nav {
@@ -42,6 +75,7 @@ import { nav } from '../data/hero';
     gap: 16px;
     pointer-events: none;
     color: var(--ink-display-light);
+    transition: color 0.28s ease;
   }
 
   .nav > a,
@@ -52,18 +86,21 @@ import { nav } from '../data/hero';
   }
 
   :global(html.is-recruiter) .nav {
-    z-index: calc(var(--z-overlay) + 1);
+    z-index: calc(var(--z-overlay) + 5);
+    color: var(--ink-primary);
   }
 
   .nav-fade {
     transition:
-      opacity 0.35s var(--ease-out),
-      transform 0.35s var(--ease-out);
+      opacity 0.32s var(--ease-out),
+      transform 0.32s var(--ease-out),
+      background 0.28s ease,
+      border-color 0.28s ease;
   }
 
   .nav.is-receded .nav-fade {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-8px);
     pointer-events: none;
   }
 
@@ -75,30 +112,101 @@ import { nav } from '../data/hero';
     letter-spacing: 0.02em;
     text-decoration: none;
     text-shadow: 0 1px 10px rgba(18, 20, 26, 0.35);
-    padding: 10px 4px;
+    padding: 0 10px 0 4px;
     min-height: 44px;
+    border-radius: var(--radius-pill);
     display: inline-flex;
     align-items: center;
+    gap: 8px;
+  }
+
+  .nav-mode-badge {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--spine-yellow);
+    line-height: 1;
   }
 
   .nav-links {
     display: flex;
-    gap: clamp(20px, 3vw, 44px);
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 34px);
     font-family: var(--font-ui);
     font-size: 0.875rem;
     font-weight: 500;
   }
 
+  .nav-links--recruiter {
+    display: none;
+  }
+
   .nav-links a {
     text-decoration: none;
-    opacity: 0.82;
-    padding: 12px 2px;
+    opacity: 0.84;
+    padding: 10px 2px;
     text-shadow: 0 1px 10px rgba(18, 20, 26, 0.35);
-    transition: opacity 0.2s;
+    white-space: nowrap;
+    transition: opacity 0.2s, color 0.2s;
   }
 
   .nav-links a:hover {
     opacity: 1;
+  }
+
+  /* =========================================================
+     RECRUITER 模式下：顶栏保持常驻，无缝切换为浅色磨砂胶囊导航
+     ========================================================= */
+  :global(html.is-recruiter) .nav-brand {
+    padding: 0 14px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(20, 21, 24, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 22px rgba(20, 26, 42, 0.06);
+    text-shadow: none;
+  }
+
+  :global(html.is-recruiter) .nav-mode-badge {
+    display: inline-flex;
+  }
+
+  :global(html.is-recruiter) .nav-links--story {
+    display: none;
+  }
+
+  :global(html.is-recruiter) .nav-links--recruiter {
+    display: flex;
+    gap: clamp(12px, 1.8vw, 24px);
+    height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(20, 21, 24, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 22px rgba(20, 26, 42, 0.06);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  :global(html.is-recruiter) .nav-links--recruiter a {
+    text-shadow: none;
+    color: var(--ink-secondary);
+    opacity: 1;
+    padding: 8px 4px;
+  }
+
+  :global(html.is-recruiter) .nav-links--recruiter a:hover {
+    color: var(--ink-primary);
   }
 
   .mode-toggle {
@@ -118,7 +226,7 @@ import { nav } from '../data/hero';
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
     color: var(--ink-display-light);
-    transition: background 0.25s;
+    transition: background 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.25s;
   }
 
   .mode-toggle:hover {
@@ -149,6 +257,7 @@ import { nav } from '../data/hero';
     border-radius: var(--radius-pill);
     background: rgba(255, 255, 255, 0.16);
     border: 1px solid rgba(255, 255, 255, 0.24);
+    transition: background 0.25s, border-color 0.25s;
   }
 
   .mode-knob {
@@ -159,12 +268,12 @@ import { nav } from '../data/hero';
     height: 16px;
     border-radius: 50%;
     background: var(--bg-surface);
-    transition: transform 0.3s var(--ease-out);
+    transition: transform 0.3s var(--ease-out), background 0.25s;
   }
 
   .mode-toggle[aria-pressed='true'] .mode-knob {
     transform: translateX(16px);
-    background: var(--burst-cobalt-vivid);
+    background: var(--spine-blue);
   }
 
   .mode-toggle[aria-pressed='true'] .mode-story {
@@ -177,33 +286,67 @@ import { nav } from '../data/hero';
     opacity: 1;
   }
 
-  /* 叠在浅灰潮玩 RECRUITER 视图上时，顶栏切换为浅色磨砂胶囊 */
-  :global(html.is-recruiter) .nav {
-    color: var(--ink-primary);
-  }
-
-  :global(html.is-recruiter) .nav-fade {
-    opacity: 0;
-    pointer-events: none;
-  }
-
   :global(html.is-recruiter) .mode-toggle {
     background: rgba(255, 255, 255, 0.88);
-    border-color: var(--line-editorial);
+    border-color: rgba(20, 21, 24, 0.16);
     color: var(--ink-primary);
+    box-shadow: 0 8px 22px rgba(20, 26, 42, 0.08);
+  }
+
+  :global(html.is-recruiter) .mode-toggle:hover {
+    background: #ffffff;
   }
 
   :global(html.is-recruiter) .mode-track {
     background: rgba(20, 21, 24, 0.08);
-    border-color: var(--line-editorial);
+    border-color: rgba(20, 21, 24, 0.16);
   }
 
-  @media (max-width: 767px) {
+  /* =========================================================
+     Stage 03 深墨极性反转（#141518）自动适配深色磨砂顶栏
+     ========================================================= */
+  :global(html.is-recruiter.is-recruiter-dark) .nav {
+    color: #f4f5f7;
+  }
+
+  :global(html.is-recruiter.is-recruiter-dark) .nav-brand,
+  :global(html.is-recruiter.is-recruiter-dark) .nav-links--recruiter,
+  :global(html.is-recruiter.is-recruiter-dark) .mode-toggle {
+    background: rgba(20, 21, 24, 0.78);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f4f5f7;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  }
+
+  :global(html.is-recruiter.is-recruiter-dark) .nav-mode-badge {
+    background: var(--spine-yellow);
+    color: #141518;
+  }
+
+  :global(html.is-recruiter.is-recruiter-dark) .nav-links--recruiter a {
+    color: rgba(244, 245, 247, 0.72);
+  }
+
+  :global(html.is-recruiter.is-recruiter-dark) .nav-links--recruiter a:hover {
+    color: #ffffff;
+  }
+
+  :global(html.is-recruiter.is-recruiter-dark) .mode-track {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  :global(html.is-recruiter.is-recruiter-dark) .mode-toggle[aria-pressed='true'] .mode-knob {
+    background: var(--spine-yellow);
+  }
+
+  @media (max-width: 960px) {
     .nav {
       grid-template-columns: 1fr auto;
     }
 
-    .nav-links {
+    .nav-links,
+    :global(html.is-recruiter) .nav-links--recruiter {
       display: none;
     }
 

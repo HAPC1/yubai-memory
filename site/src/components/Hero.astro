@@ -52,20 +52,24 @@ const midStickers = stickers.filter((s) => s.layer === 'mid');
     </div>
   </div>
 
-  <!-- L3 · z-30 透明前景主角 & 书桌遮挡层（强制 pointer-events: none 穿透拖拽） -->
-  <div class="layer layer-fg" data-layer="fg" aria-hidden="true">
-    <div class="scene">
-      <img
-        class="scene-img"
-        src={hero.fg.src}
-        alt=""
-        width={hero.fg.width}
-        height={hero.fg.height}
-        fetchpriority="high"
-        decoding="async"
-      />
-    </div>
-  </div>
+  <!-- L3 · z-30 透明前景主角 & 书桌遮挡层（仅在提供独立前景抠图时渲染） -->
+  {
+    hero.fg.src && (
+      <div class="layer layer-fg" data-layer="fg" aria-hidden="true">
+        <div class="scene">
+          <img
+            class="scene-img"
+            src={hero.fg.src}
+            alt=""
+            width={hero.fg.width}
+            height={hero.fg.height}
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </div>
+    )
+  }
 
   <p class="sr-only">{hero.srSummary}</p>
 
@@ -99,8 +103,8 @@ const midStickers = stickers.filter((s) => s.layer === 'mid');
     --d: calc(100cqh - var(--sh));
     --st: max(var(--d), calc(var(--d) * 0.4));
     --sl: clamp(calc(100cqw - var(--sw) + 6px), calc(50cqw - var(--sw) * 0.495), -6px);
-    /* 人物头顶在场景中的纵向位置（实测新抱枕姿态头顶发丝位于 35.94%，精确压住巨字下缘 ~22%-26%） */
-    --head: calc(var(--st) + var(--sh) * 0.365);
+    /* 人物头顶在场景中的纵向位置（实测新版 13B 头顶发丝位于 34.11%，精确压住巨字下缘 ~22%-26%） */
+    --head: calc(var(--st) + var(--sh) * 0.345);
 
     /* 满幅海报级巨字：HAPC Vinyl 实测总进位 6.009em -> 14.6cqw 撑满 ~94% 视口宽度，左右保留克制呼吸边距 */
     --fs: clamp(4.25rem, min(14.6cqw, 28cqh), 15.5rem);

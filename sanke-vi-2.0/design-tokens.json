@@ -1,0 +1,56 @@
+{
+  "$schema": "https://brand.sanke.design/tokens/v2.0.json",
+  "brand": {
+    "nameZh": "三刻",
+    "nameEn": "SANKE",
+    "positioning": "中式 · 现代 · 日咖夜酒",
+    "tagline": "一日三刻 · 昼咖夜酒",
+    "poeticCopy": "One figure, two brief moments, three watches of the night, half past.",
+    "version": "2.0.0"
+  },
+  "color": {
+    "primitive": {
+      "dayCanvas": { "value": "#F4F1EA", "name": "宣纸米白" },
+      "sankeSage": { "value": "#465B4B", "name": "松烟竹青" },
+      "sankeSageDeep": { "value": "#2E3D32", "name": "深苔绿" },
+      "latteRoast": { "value": "#8C6A4A", "name": "焙茶拿铁棕" },
+      "nightCanvas": { "value": "#161816", "name": "墨玄深黑" },
+      "nightSurface": { "value": "#1F2320", "name": "暗木灰黑" },
+      "wineLees": { "value": "#7A2E3A", "name": "绛酿梅子红" },
+      "amberBrass": { "value": "#B89B72", "name": "暗铜金" },
+      "dayInk": { "value": "#1E241F", "name": "松烟墨" },
+      "dayMuted": { "value": "#6B746C", "name": "石青灰" },
+      "dayBorder": { "value": "#DCD7CC", "name": "生宣线" },
+      "nightInk": { "value": "#EFECE4", "name": "月白" },
+      "nightMuted": { "value": "#8E958E", "name": "夜雾灰" },
+      "nightBorder": { "value": "#2C322D", "name": "玄铁线" }
+    },
+    "mode": {
+      "day": {
+        "background": "#F4F1EA",
+        "surface": "#ECE7DC",
+        "primary": "#465B4B",
+        "accent": "#8C6A4A",
+        "textPrimary": "#1E241F",
+        "textSecondary": "#6B746C",
+        "border": "#DCD7CC"
+      },
+      "night": {
+        "background": "#161816",
+        "surface": "#1F2320",
+        "primary": "#B89B72",
+        "accent": "#7A2E3A",
+        "sageTint": "#465B4B",
+        "textPrimary": "#EFECE4",
+        "textSecondary": "#8E958E",
+        "border": "#2C322D"
+      }
+    }
+  },
+  "typography": {
+    "fontDisplayZh": "'Noto Serif SC', 'Source Han Serif SC', serif",
+    "fontDisplayEn": "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
+    "fontBody": "'Inter', 'Noto Sans SC', sans-serif",
+    "fontMono": "'JetBrains Mono', monospace"
+  }
+}

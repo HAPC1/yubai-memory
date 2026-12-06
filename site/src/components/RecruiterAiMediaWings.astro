@@ -1,0 +1,701 @@
+---
+import { stage3HubData, aiWingData, mediaWingData } from '../data/aiMediaWings';
+---
+
+<!-- =========================================================
+     STAGE 03 · 深墨双翼剧场（AI 与智能体 ← [3D 魔方] → 新媒体与运营）
+     严格按参考图第 12 / 13 / 14 页交互设计：
+     - 默认中心态（第 12 页）：左右黑灰卡片 + 中间 3D 魔方 + 外缘纯白竖条按钮；不按则直接向下滚动跳过
+     - 点击左侧白色按钮（第 14 页）：向左侧展开 AI 横向滚动展板（竖卡 + 上下叠卡 + 横向延展），魔方移至右缘伴行
+     - 点击右侧白色按钮（第 13 页）：向右侧展开新媒体双排横向滚动带，魔方移至左缘伴行
+     ========================================================= -->
+<div class="s3-theater" data-s3-theater data-s3-wing="center">
+  <!-- 3 屏水平无缝滑动视口：[0: 左侧 AI 翼] [1: 默认中心枢纽] [2: 右侧新媒体翼] -->
+  <div class="s3-slider" data-s3-slider>
+    <!-- =================================================
+         PANEL 0 · 左侧展开：AI 与智能体横向滚动（参考图第 14 页）
+         ================================================= -->
+    <section class="s3-pane s3-pane--ai" aria-label="AI 与智能体横向展板">
+      <div class="s3-wing-head">
+        <div>
+          <span class="s3-mono-gold">{aiWingData.kicker}</span>
+          <h3 class="s3-wing-title">{aiWingData.title}</h3>
+        </div>
+        <div class="s3-wing-actions">
+          <span class="s3-scroll-hint">← 滚轮或拖拽横向浏览 →</span>
+          <button type="button" class="s3-white-back" data-s3-set-wing="center">
+            <span>返回中心魔方</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 横向滚动轨道（右侧留空给移至右缘的 3D 魔方，对应第 14 页） -->
+      <div class="s3-hscroll" data-s3-hscroll="ai">
+        <div class="s3-ai-track">
+          <!-- 第 14 页核心构图：左大竖卡 + 中右上下两叠卡 -->
+          <article class="s3-card s3-ai-tall">
+            <div class="s3-card-top">
+              <span class="s3-idx">{aiWingData.tallFeature.index}</span>
+              <span class="s3-tag">{aiWingData.tallFeature.tag}</span>
+            </div>
+            <h4 class="s3-card-title is-lg">{aiWingData.tallFeature.title}</h4>
+            <strong class="s3-card-metric">{aiWingData.tallFeature.metric}</strong>
+            <p class="s3-card-body">{aiWingData.tallFeature.body}</p>
+            <div class="s3-chips">
+              {aiWingData.tallFeature.chips.map((c) => <span>{c}</span>)}
+            </div>
+          </article>
+
+          <div class="s3-ai-stack">
+            <article class="s3-card s3-ai-top">
+              <div class="s3-card-top">
+                <span class="s3-idx">{aiWingData.topStack.index}</span>
+                <span class="s3-tag">{aiWingData.topStack.tag}</span>
+              </div>
+              <h4 class="s3-card-title">{aiWingData.topStack.title}</h4>
+              <p class="s3-card-body">{aiWingData.topStack.body}</p>
+            </article>
+
+            <article class="s3-card s3-ai-bot">
+              <div class="s3-card-top">
+                <span class="s3-idx">{aiWingData.botStack.index}</span>
+                <span class="s3-tag">{aiWingData.botStack.tag}</span>
+              </div>
+              <h4 class="s3-card-title">{aiWingData.botStack.title}</h4>
+              <p class="s3-card-body">{aiWingData.botStack.body}</p>
+              <div class="s3-chips">
+                {aiWingData.botStack.chips.map((c) => <span>{c}</span>)}
+              </div>
+            </article>
+          </div>
+
+          <!-- 后续横向滚动扩展卡 -->
+          {
+            aiWingData.extraCards.map((card) => (
+              <article class="s3-card s3-ai-extra">
+                <div class="s3-card-top">
+                  <span class="s3-idx">{card.index}</span>
+                  <span class="s3-tag">{card.tag}</span>
+                </div>
+                <h4 class="s3-card-title">{card.title}</h4>
+                <p class="s3-card-body">{card.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         PANEL 1 · 默认中心枢纽（参考图第 12 页）
+         左黑灰 AI 卡（最左纯白竖按钮） + 中间 3D 魔方留白 + 右黑灰新媒体卡（最右纯白竖按钮）
+         ================================================= -->
+    <section class="s3-pane s3-pane--hub" aria-label="AI 与新媒体双翼入口">
+      <div class="s3-hub-grid">
+        <!-- 左侧黑灰 AI 卡 + 最左纯白竖条按钮 -->
+        <div class="s3-hub-card is-left">
+          <button
+            type="button"
+            class="s3-white-trigger is-left"
+            data-s3-set-wing="ai"
+            aria-label="向左展开 AI 与智能体横向展板"
+            title={stage3HubData.aiCard.btnLabel}
+          >
+            <span class="s3-wt-arrow" aria-hidden="true">←</span>
+            <span class="s3-wt-text">展开 AI</span>
+          </button>
+
+          <div class="s3-hub-content">
+            <div class="s3-hub-pill">{stage3HubData.aiCard.code} · {stage3HubData.aiCard.title}</div>
+            <p class="s3-hub-summary">{stage3HubData.aiCard.summary}</p>
+            <div class="s3-hub-tools">
+              {stage3HubData.aiCard.tools.map((t) => <span>{t}</span>)}
+            </div>
+            <button type="button" class="s3-hub-link" data-s3-set-wing="ai">
+              ← {stage3HubData.aiCard.btnLabel}
+            </button>
+          </div>
+        </div>
+
+        <!-- 中央留白：承接统一 WebGL 3D 魔方 -->
+        <div class="s3-hub-center" aria-hidden="true">
+          <span>CENTER CUBE</span>
+        </div>
+
+        <!-- 右侧黑灰新媒体卡 + 最右纯白竖条按钮 -->
+        <div class="s3-hub-card is-right">
+          <div class="s3-hub-content is-right">
+            <div class="s3-hub-pill">{stage3HubData.mediaCard.code} · {stage3HubData.mediaCard.title}</div>
+            <p class="s3-hub-summary">{stage3HubData.mediaCard.summary}</p>
+            <div class="s3-hub-tools">
+              {stage3HubData.mediaCard.tools.map((t) => <span>{t}</span>)}
+            </div>
+            <button type="button" class="s3-hub-link" data-s3-set-wing="media">
+              {stage3HubData.mediaCard.btnLabel} →
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="s3-white-trigger is-right"
+            data-s3-set-wing="media"
+            aria-label="向右展开新媒体与运营横向展板"
+            title={stage3HubData.mediaCard.btnLabel}
+          >
+            <span class="s3-wt-arrow" aria-hidden="true">→</span>
+            <span class="s3-wt-text">展开运营</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="s3-skip-hint">
+        点击左右白色按钮展开对应横向滚动内容 · 不点则继续向下滚动直接跳过进入 04 闭环 ↓
+      </p>
+    </section>
+
+    <!-- =================================================
+         PANEL 2 · 右侧展开：新媒体与运营双排横向滚动（参考图第 13 页）
+         ================================================= -->
+    <section class="s3-pane s3-pane--media" aria-label="新媒体与运营横向展板">
+      <div class="s3-wing-head is-media">
+        <div class="s3-wing-actions">
+          <button type="button" class="s3-white-back" data-s3-set-wing="center">
+            <span aria-hidden="true">←</span>
+            <span>返回中心魔方</span>
+          </button>
+          <span class="s3-scroll-hint">← 滚轮或拖拽横向浏览 →</span>
+        </div>
+        <div class="s3-wing-head-right">
+          <span class="s3-mono-gold">{mediaWingData.kicker}</span>
+          <h3 class="s3-wing-title">{mediaWingData.title}</h3>
+        </div>
+      </div>
+
+      <!-- 第 13 页构图：左侧留空给移至左缘的 3D 魔方，右侧为上下两条横向滚动长带 -->
+      <div class="s3-hscroll is-media" data-s3-hscroll="media">
+        <div class="s3-media-rows">
+          <!-- 上排长带 -->
+          <div class="s3-media-strip">
+            {
+              mediaWingData.topStrip.map((item) => (
+                <article class="s3-card s3-media-card">
+                  <div class="s3-card-top">
+                    <span class="s3-idx">{item.index}</span>
+                    <span class="s3-tag">{item.platform}</span>
+                    <strong class="s3-metric-pill">{item.metric}</strong>
+                  </div>
+                  <h4 class="s3-card-title">{item.title}</h4>
+                  <p class="s3-card-body">{item.desc}</p>
+                </article>
+              ))
+            }
+          </div>
+
+          <!-- 下排长带 -->
+          <div class="s3-media-strip is-offset">
+            {
+              mediaWingData.botStrip.map((item) => (
+                <article class="s3-card s3-media-card">
+                  <div class="s3-card-top">
+                    <span class="s3-idx">{item.index}</span>
+                    <span class="s3-tag">{item.platform}</span>
+                    <strong class="s3-metric-pill">{item.metric}</strong>
+                  </div>
+                  <h4 class="s3-card-title">{item.title}</h4>
+                  <p class="s3-card-body">{item.desc}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  const theater = document.querySelector<HTMLElement>('[data-s3-theater]');
+  if (theater) {
+    const slider = theater.querySelector<HTMLElement>('[data-s3-slider]');
+    const hScrollEls = theater.querySelectorAll<HTMLElement>('[data-s3-hscroll]');
+    let currentWing: 'center' | 'ai' | 'media' = 'center';
+
+    function setWing(next: 'center' | 'ai' | 'media') {
+      if (next === currentWing) return;
+      currentWing = next;
+      theater!.dataset.s3Wing = next;
+
+      // 3 屏滑动轨道：ai = 0%，center = -33.3333%，media = -66.6667%
+      if (slider) {
+        const pct = next === 'ai' ? 0 : next === 'media' ? -66.6667 : -33.3333;
+        slider.style.transform = `translate3d(${pct}%, 0, 0)`;
+      }
+
+      // 通知外层 RecruiterCubeIntro 让 3D 魔方同步滑向对应边缘并拧转对应面
+      window.dispatchEvent(new CustomEvent('yb-stage3-wing', { detail: { wing: next } }));
+    }
+
+    theater.querySelectorAll<HTMLButtonElement>('[data-s3-set-wing]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const target = (btn.dataset.s3SetWing || 'center') as 'center' | 'ai' | 'media';
+        setWing(target);
+      });
+    });
+
+    // 支持外部滚动离开 Stage 03 或按 Esc 时自动复位回中心态
+    window.addEventListener('yb-stage3-reset', () => setWing('center'));
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && currentWing !== 'center') {
+        setWing('center');
+      }
+    });
+
+    // 展开态内支持滚轮横向滚动 + 鼠标按住拖拽滚动（不锁死边界：滚到头时允许正常上下滚动）
+    hScrollEls.forEach((scroller) => {
+      scroller.addEventListener(
+        'wheel',
+        (e: WheelEvent) => {
+          if (currentWing === 'center') return;
+          const maxLeft = scroller.scrollWidth - scroller.clientWidth;
+          if (maxLeft <= 2) return;
+          const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          const atStart = scroller.scrollLeft <= 1 && delta < 0;
+          const atEnd = scroller.scrollLeft >= maxLeft - 1 && delta > 0;
+          if (!atStart && !atEnd) {
+            e.preventDefault();
+            scroller.scrollLeft += delta;
+          }
+        },
+        { passive: false }
+      );
+
+      let dragging = false;
+      let startX = 0;
+      let startLeft = 0;
+      scroller.addEventListener('pointerdown', (e) => {
+        if ((e.target as HTMLElement)?.closest('button')) return;
+        dragging = true;
+        startX = e.clientX;
+        startLeft = scroller.scrollLeft;
+        scroller.classList.add('is-dragging');
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        scroller.scrollLeft = startLeft - (e.clientX - startX);
+      });
+      window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        scroller.classList.remove('is-dragging');
+      });
+    });
+  }
+</script>
+
+<style>
+  .s3-theater {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: auto;
+    z-index: 4;
+  }
+
+  /* 300% 宽三屏轨道，默认停在中屏 (-33.3333%) */
+  .s3-slider {
+    display: flex;
+    width: 300%;
+    transform: translate3d(-33.3333%, 0, 0);
+    transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .s3-pane {
+    width: 33.3333%;
+    flex-shrink: 0;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  /* =========================================================
+     PANEL 1 · 默认中心枢纽（严格还原第 12 页）
+     ========================================================= */
+  .s3-hub-grid {
+    display: grid;
+    grid-template-columns: 1fr minmax(170px, 22%) 1fr;
+    align-items: stretch;
+    gap: 18px;
+    min-height: clamp(320px, 48dvh, 430px);
+  }
+
+  .s3-hub-card {
+    border-radius: 26px;
+    background: #1a1c22;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
+    padding: 18px;
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+  .s3-hub-card:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: #1f222a;
+  }
+
+  /* 白色竖条触发按钮（严格对应参考图左右两侧纯白竖条） */
+  .s3-white-trigger {
+    width: 28px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #141518;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 4px;
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
+    transition: width 0.28s var(--ease-out), background 0.22s ease, transform 0.22s var(--ease-out);
+  }
+  .s3-white-trigger:hover {
+    width: 40px;
+    background: var(--spine-yellow);
+    transform: scaleY(1.02);
+  }
+  .s3-wt-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+  .s3-wt-text {
+    writing-mode: vertical-rl;
+    font-family: var(--font-zh);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: #141518;
+  }
+
+  .s3-hub-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 6px 4px;
+  }
+  .s3-hub-content.is-right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  /* 顶部灰白胶囊（对应第 12 页卡片上方灰色胶囊） */
+  .s3-hub-pill {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(213, 220, 227, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--font-zh);
+    font-size: clamp(0.88rem, 1.1vw, 1.02rem);
+    color: #f7f8fa;
+  }
+
+  .s3-hub-summary {
+    font-family: var(--font-zh);
+    font-size: clamp(0.84rem, 1vw, 0.94rem);
+    line-height: 1.68;
+    color: rgba(247, 248, 250, 0.72);
+    max-width: 30ch;
+  }
+
+  .s3-hub-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .s3-hub-content.is-right .s3-hub-tools {
+    justify-content: flex-end;
+  }
+  .s3-hub-tools span {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(247, 248, 250, 0.84);
+  }
+
+  .s3-hub-link {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--spine-yellow);
+    padding: 4px 0;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .s3-hub-link:hover {
+    opacity: 0.85;
+  }
+
+  .s3-hub-center {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    color: rgba(223, 192, 82, 0.52);
+  }
+
+  .s3-skip-hint {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: rgba(247, 248, 250, 0.44);
+  }
+
+  /* =========================================================
+     展开翼通用顶栏与深灰卡片原语
+     ========================================================= */
+  .s3-wing-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .s3-pane--ai .s3-wing-head {
+    padding-right: clamp(160px, 18vw, 250px);
+  }
+  .s3-pane--media .s3-wing-head {
+    padding-left: clamp(160px, 18vw, 250px);
+  }
+  .s3-wing-head-right {
+    text-align: right;
+  }
+  .s3-mono-gold {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--spine-yellow);
+    margin-bottom: 4px;
+  }
+  .s3-wing-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1.3rem, 2vw, 1.78rem);
+    line-height: 1.2;
+    color: #f7f8fa;
+  }
+  .s3-wing-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .s3-scroll-hint {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: rgba(247, 248, 250, 0.5);
+  }
+  .s3-white-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #141518;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    transition: background 0.2s, transform 0.2s var(--ease-out);
+  }
+  .s3-white-back:hover {
+    background: var(--spine-yellow);
+    transform: translateY(-1px);
+  }
+
+  .s3-hscroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+    padding-bottom: 10px;
+    cursor: grab;
+  }
+  .s3-hscroll.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .s3-card {
+    border-radius: 22px;
+    background: #1f222a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #f7f8fa;
+    transition: border-color 0.22s ease, background 0.22s ease;
+  }
+  .s3-card:hover {
+    border-color: rgba(223, 192, 82, 0.42);
+    background: #252934;
+  }
+  .s3-card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+  }
+  .s3-idx {
+    color: var(--spine-yellow);
+    font-weight: 700;
+  }
+  .s3-tag {
+    color: rgba(247, 248, 250, 0.56);
+    letter-spacing: 0.1em;
+  }
+  .s3-metric-pill {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(91, 136, 194, 0.22);
+    color: #9dc2f5;
+    font-size: 0.6rem;
+  }
+  .s3-card-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1rem, 1.3vw, 1.18rem);
+    line-height: 1.3;
+    color: #ffffff;
+  }
+  .s3-card-title.is-lg {
+    font-size: clamp(1.22rem, 1.65vw, 1.48rem);
+  }
+  .s3-card-metric {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    line-height: 1;
+    color: var(--spine-yellow);
+  }
+  .s3-card-body {
+    font-family: var(--font-zh);
+    font-size: 0.82rem;
+    line-height: 1.64;
+    color: rgba(247, 248, 250, 0.72);
+  }
+  .s3-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .s3-chips span {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(247, 248, 250, 0.84);
+  }
+
+  /* =========================================================
+     PANEL 0 · AI 翼布局（严格对应第 14 页：左大竖卡 + 上下叠卡 + 右缘魔方留空）
+     ========================================================= */
+  .s3-ai-track {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    width: max-content;
+    padding-right: clamp(180px, 21vw, 280px);
+    min-height: clamp(320px, 46dvh, 410px);
+  }
+  .s3-ai-tall {
+    width: clamp(290px, 28vw, 370px);
+    flex-shrink: 0;
+  }
+  .s3-ai-stack {
+    width: clamp(290px, 28vw, 370px);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .s3-ai-top {
+    flex: 0.82;
+  }
+  .s3-ai-bot {
+    flex: 1.18;
+  }
+  .s3-ai-extra {
+    width: clamp(260px, 24vw, 320px);
+    flex-shrink: 0;
+  }
+
+  /* =========================================================
+     PANEL 2 · 新媒体翼布局（严格对应第 13 页：左缘魔方留空 + 上下双排长带）
+     ========================================================= */
+  .s3-media-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: max-content;
+    padding-left: clamp(180px, 21vw, 280px);
+    padding-right: 24px;
+  }
+  .s3-media-strip {
+    display: flex;
+    gap: 16px;
+  }
+  .s3-media-strip.is-offset {
+    padding-left: 44px;
+  }
+  .s3-media-card {
+    width: clamp(275px, 25vw, 340px);
+    min-height: clamp(150px, 21dvh, 188px);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    .s3-hub-grid {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+    .s3-hub-center {
+      display: none;
+    }
+    .s3-pane--ai .s3-wing-head,
+    .s3-pane--media .s3-wing-head {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .s3-ai-track {
+      padding-right: 12px;
+    }
+    .s3-media-rows {
+      padding-left: 0;
+    }
+    .s3-media-strip.is-offset {
+      padding-left: 0;
+    }
+  }
+</style>

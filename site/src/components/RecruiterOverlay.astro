@@ -1,97 +1,272 @@
 ---
-import { recruiter } from '../data/hero';
+import { resumeProfile, stillLifeProps, projectIndexCount } from '../data/resume';
+import RecruiterCubeIntro from './RecruiterCubeIntro.astro';
+import RecruiterExperienceHub from './RecruiterExperienceHub.astro';
+import RecruiterClosingSections from './RecruiterClosingSections.astro';
+
+interface Props {
+  alwaysOpen?: boolean;
+}
+
+const { alwaysOpen = false } = Astro.props;
 ---
 
 <div
-  class="recruiter"
+  class:list={['recruiter', { 'is-standalone': alwaysOpen }]}
   id="recruiter"
   role="dialog"
-  aria-modal="true"
+  aria-modal={!alwaysOpen}
   aria-labelledby="recruiter-title"
-  hidden
+  hidden={!alwaysOpen}
   data-recruiter
 >
+  <div class="rc-paper-bg" aria-hidden="true"></div>
+
   <div class="rc-scroll" data-recruiter-scroll data-recruiter-backdrop>
-    <div class="rc-sheet" id="recruiter-top">
-      <header class="rc-head">
-        <div class="rc-id">
-          <p class="rc-eyebrow">{recruiter.eyebrow}</p>
-          <h2 class="rc-name" id="recruiter-title" tabindex="-1" data-recruiter-focus>{recruiter.name}</h2>
-          <p class="rc-tagline">{recruiter.tagline}</p>
+    <div class="rc-stage" id="recruiter-top">
+      <!-- 紧凑身份与联系条（自我介绍收在此条，不占 6 个漫画目录格） -->
+      <header class="rc-bar">
+        <div class="rc-bar-left">
+          <h2 class="rc-name" id="recruiter-title" tabindex="-1" data-recruiter-focus>
+            {resumeProfile.displayName}
+          </h2>
+          <span class="rc-status-sticker">
+            <span class="rc-status-dot"></span>
+            OPEN TO WORK
+          </span>
+          <span class="rc-hand rc-bar-hand">← pick a panel</span>
         </div>
 
-        <dl class="rc-contacts">
-          {
-            recruiter.contacts.map((c) => (
-              <div class="rc-contact">
-                <dt>{c.label}</dt>
-                <dd class="slot">{c.value}</dd>
-              </div>
-            ))
-          }
-          <div class="rc-contact">
-            <dt>{recruiter.pdf.label}</dt>
-            <dd class="slot">{recruiter.pdf.value}</dd>
-          </div>
-        </dl>
-
-        <button class="rc-back" type="button" data-recruiter-close>
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          {recruiter.backLabel}
-        </button>
+        <div class="rc-bar-actions">
+          <button type="button" class="rc-chip-btn rc-mag" data-strength="0.40" data-rc-drawer="contact">
+            <span class="rc-mag-inner">联系 / 简历 PDF</span>
+          </button>
+          <button class="rc-back rc-mag" type="button" data-strength="0.40" data-recruiter-close>
+            <span class="rc-mag-inner">← 返回 STORY</span>
+          </button>
+        </div>
       </header>
 
-      <section class="rc-block" id="recruiter-projects" aria-labelledby="rc-projects-title">
-        <div class="rc-block-head">
-          <h3 id="rc-projects-title">核心项目</h3>
-          <span class="rc-count">04</span>
-        </div>
-        <ol class="rc-projects">
-          {
-            recruiter.projects.map((p) => (
-              <li class={`rc-card rc-card--${p.tone}`}>
-                <div class="rc-card-top">
-                  <span class="rc-index">{p.index}</span>
-                  <h4>{p.name}</h4>
-                </div>
-                <p class="rc-role">{p.role}</p>
-                <dl class="rc-fields">
-                  {p.fields.map((f) => (
-                    <div>
-                      <dt>{f.k}</dt>
-                      <dd class="slot">{f.v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
+      <!-- =========================================================
+           HERO DIRECTORY · 6 格斜切漫画目录（严格按面积从大到小）
+           01 个人特长 > 02 项目经历 > 03 实习经历 > 04 校园经历 > 05 个人评价 > 06 教育背景
+           保留故事站视觉：暖白网点纸底 + 黄蓝双色斜切脊线 + 模切角标 + 桌面静物
+           ========================================================= -->
+      <div class="rc-comic-board" data-rc-board>
+        <!-- 全 Hero 一体化动态黄蓝贯通脊线（统一 11px 黑底包边 + 3.6px 黄/蓝双轨，零粗细打架） -->
+        <svg class="rc-master-spine" data-rc-master-spine aria-hidden="true">
+          <!-- 上方斜切刃线（与主干线同规格包边） -->
+          <path data-rc-diag-line="ink-bg" fill="none" stroke="#141518" stroke-width="11" stroke-linecap="round" />
+          <path data-rc-diag-line="yellow" fill="none" stroke="#DFC052" stroke-width="3.6" stroke-linecap="round" />
+          <path data-rc-diag-line="blue" fill="none" stroke="#5B88C2" stroke-width="3.6" stroke-linecap="round" />
 
-      <div class="rc-grid">
-        {
-          recruiter.sections.map((s) => (
-            <section class="rc-block rc-block--mini" aria-labelledby={`rc-${s.id}`}>
-              <h3 id={`rc-${s.id}`}>{s.title}</h3>
-              <dl class="rc-fields">
-                {s.rows.map((r) => (
-                  <div>
-                    <dt>{r.k}</dt>
-                    <dd class="slot">{r.v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          ))
-        }
+          <!-- 贯通主干线（从斜切交点分叉：中排竖缝 → 横缝圆角横移 → 底排竖缝 → S 曲线归中直插 3D 管道） -->
+          <path data-rc-trunk-line="ink-bg" fill="none" stroke="#141518" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+          <path data-rc-trunk-line="yellow" fill="none" stroke="#DFC052" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path data-rc-trunk-line="blue" fill="none" stroke="#5B88C2" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- T 字交汇点极简菱形节点（呼应故事站 Y 字交汇点，彻底掩盖接缝） -->
+          <rect data-rc-junction x="-99" y="-99" width="14" height="14" rx="2.5" fill="#DFC052" stroke="#141518" stroke-width="2.6" />
+        </svg>
+
+        <!-- 上半区：01 个人特长（顶全宽最大格）+ 03 实习经历（中左）+ 02 项目经历（中右） -->
+        <div class="diag-arena" data-rc-diag-arena>
+          <!-- #1 最大格（顶全宽斜切）：01 个人特长（点击直接平滑滚入 3D 魔方引入页） -->
+          <button type="button" class="rc-panel rc-p01" data-rc-panel data-rc-scroll-to="recruiter-strengths-intro">
+            <div class="rc-halftone" aria-hidden="true"></div>
+            <div class="p01-left">
+              <div class="p-head">
+                <span class="die-tag tag--ink"><span class="tag-code">01</span><span>STRENGTHS</span></span>
+                <span class="rc-hand">↓ 3D cube intro</span>
+              </div>
+              <h3 class="p01-title">个人特长</h3>
+              <div class="k-chips">
+                <span>视觉设计 · 04</span>
+                <span>数据调研 · 04</span>
+                <span>办公思维 · 05</span>
+                <span>AI 智能体 · 03</span>
+                <span>新媒体 · 04</span>
+              </div>
+            </div>
+
+            <div class="p01-right">
+              <span class="p-arrow">↓</span>
+              <svg class="rc-sig" viewBox="0 0 120 48" fill="none" aria-hidden="true">
+                <path
+                  d="M10 14 C14 26, 20 32, 24 22 C28 12, 32 10, 29 30 C27 42, 20 44, 14 40"
+                  stroke="#5B88C2"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M40 26 C42 34, 50 34, 54 26 C58 18, 60 34, 68 32 C76 30, 80 12, 78 32 C78 36, 90 34, 94 24"
+                  stroke="#141518"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path d="M36 40 C62 36, 86 36, 108 39" stroke="#DFC052" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+          </button>
+
+          <!-- 斜切缝留白占位（实际贯通脊线由外层 .rc-master-spine 统一像素级绘制，确保斜线与竖缝零断层） -->
+
+          <!-- #3 第三大格（中排左 44%）：03 实习经历 -->
+          <button type="button" class="rc-panel rc-p03" data-rc-panel data-rc-scroll-to="recruiter-internship">
+            <div class="rc-halftone" aria-hidden="true"></div>
+            <div class="p-head">
+              <span class="die-tag tag--cobalt"><span class="tag-code">03</span><span>INTERNSHIP</span></span>
+              <span class="p-arrow">↓</span>
+            </div>
+            <div class="p-body">
+              <h3>实习经历</h3>
+              <ul class="k-list">
+                <li><span>岗位</span><strong>[ 待填入 ]</strong></li>
+                <li><span>时间</span><strong>[ 待填入 ]</strong></li>
+                <li><span>产出</span><strong>[ 待填入 ]</strong></li>
+              </ul>
+            </div>
+          </button>
+
+          <!-- #2 第二大格（中排右 56%）：02 项目经历 + 复用 Story 桌面静物 -->
+          <button type="button" class="rc-panel rc-p02" data-rc-panel data-rc-scroll-to="recruiter-projects">
+            <div class="rc-halftone" aria-hidden="true"></div>
+            <div class="p-head">
+              <span class="die-tag tag--lime"><span class="tag-code">02</span><span>PROJECTS · {projectIndexCount}</span></span>
+              <span class="p-arrow">↓</span>
+            </div>
+
+            <div class="p02-split">
+              <div class="p-body">
+                <h3>项目经历</h3>
+                <ul class="proj-list">
+                  <li><span>01</span> 校园智能体竞赛</li>
+                  <li><span>02</span> AIRP OS</li>
+                  <li><span>03</span> WorkBuddy</li>
+                  <li><span>04</span> 自制网站代 PPT</li>
+                </ul>
+              </div>
+
+              <div class="prop-box" data-rc-props>
+                {
+                  stillLifeProps.map((prop, idx) => (
+                    <img
+                      src={prop.src}
+                      alt={prop.name}
+                      class={`prop-img ${idx === 0 ? 'is-active' : ''}`}
+                      loading="lazy"
+                    />
+                  ))
+                }
+                <span class="rc-hand prop-hand" data-rc-prop-note>{stillLifeProps[0].note}</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- 下半区：06 教育背景（底左 20%）+ 04 校园经历（底中 46%）+ 05 个人评价（底右 34%） -->
+        <div class="bottom-row" data-rc-bottom-row>
+          <!-- #6 最小格（底左 20%）：06 教育背景 -->
+          <button type="button" class="rc-panel rc-p06" data-rc-panel data-rc-scroll-to="recruiter-education">
+            <div class="rc-halftone" aria-hidden="true"></div>
+            <div class="p-head">
+              <span class="die-tag tag--ink"><span class="tag-code">06</span><span>EDU</span></span>
+              <span class="p-arrow">↓</span>
+            </div>
+            <div class="p-body">
+              <h3>教育背景</h3>
+              <p class="slot-line">[ 待填入 · 学校 / 专业 ]</p>
+              <span class="mono-mini">[ 待填入 · 年份 ]</span>
+            </div>
+          </button>
+
+          <!-- #4 第四大格（底中 46%）：04 校园经历 -->
+          <button type="button" class="rc-panel rc-p04" data-rc-panel data-rc-scroll-to="recruiter-campus">
+            <div class="rc-halftone" aria-hidden="true"></div>
+            <div class="p-head">
+              <span class="die-tag tag--ink"><span class="tag-code">04</span><span>CAMPUS</span></span>
+              <span class="rc-hand">clubs &amp; awards</span>
+              <span class="p-arrow">↓</span>
+            </div>
+            <div class="p-body">
+              <h3>校园经历</h3>
+              <ul class="k-list">
+                <li><span>社团</span><strong>[ 待填入 ]</strong></li>
+                <li><span>竞赛</span><strong>校园智能体竞赛 · [ 待填入 ]</strong></li>
+              </ul>
+            </div>
+          </button>
+
+          <!-- #5 第五大格（底右 34%）：05 个人评价 -->
+          <button type="button" class="rc-panel rc-p05" data-rc-panel data-rc-scroll-to="recruiter-self-review">
+            <div class="rc-halftone" aria-hidden="true"></div>
+            <div class="p-head">
+              <span class="die-tag tag--cobalt"><span class="tag-code">05</span><span>SELF-REVIEW</span></span>
+              <span class="p-arrow">↓</span>
+            </div>
+            <div class="p-body">
+              <h3>个人评价</h3>
+              <div class="k-chips">
+                <span>执行力</span>
+                <span>自驱落地</span>
+                <span>审美洁癖</span>
+                <span>[ 待填入 ]</span>
+              </div>
+            </div>
+          </button>
+        </div>
       </div>
 
-      <p class="rc-foot">按 Esc 或点击边缘区域可返回 STORY 叙事模式</p>
+      <!-- 首屏底部破框引入区（与 .rc-master-spine 破框 S 曲线无缝叠加，直插下方 3D 管道） -->
+      <div class="rc-exit-bridge" data-rc-exit-bridge>
+        <button type="button" class="rc-bridge-cta rc-mag" data-strength="0.40" data-rc-scroll-to="recruiter-strengths-intro">
+          <span class="rc-mag-inner">
+            <span class="rc-bridge-dots" aria-hidden="true"><i></i><i></i></span>
+            <span>继续向下 · 黄蓝双线破框进入 3D 魔方</span>
+            <span class="rc-bridge-down">↓</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 连续无断层长卷容器（Oryzo 边界即转场：3D 魔方 → 无框画册横卷 → 教育背景 → 个人评价闭环） -->
+      <div class="rc-continuous-shell">
+        <RecruiterCubeIntro />
+        <RecruiterExperienceHub />
+        <RecruiterClosingSections />
+      </div>
     </div>
   </div>
+
+  <!-- 右侧抽屉（点目录格预览 / 联系与 PDF） -->
+  <div class="rc-drawer-root" data-rc-drawer-root aria-hidden="true">
+    <div class="rc-drawer-backdrop" data-rc-drawer-backdrop></div>
+    <aside class="rc-drawer-panel" data-rc-drawer-panel role="dialog" aria-modal="true">
+      <div class="rc-drawer-head">
+        <span class="die-tag tag--ink" data-rc-drawer-kicker>DIRECTORY</span>
+        <button type="button" class="p-arrow rc-mag" data-strength="0.40" data-rc-drawer-close aria-label="关闭抽屉">
+          <span class="rc-mag-inner">✕</span>
+        </button>
+      </div>
+      <div class="rc-drawer-body">
+        <h3 data-rc-drawer-title>联系我</h3>
+        <div class="rc-drawer-meta" data-rc-drawer-meta></div>
+        <div data-rc-drawer-actions>
+          <button type="button" class="rc-liquid-btn rc-mag" data-strength="0.40" data-rc-copy>
+            <span class="rc-liquid-fill" aria-hidden="true"></span>
+            <span class="rc-liquid-label rc-mag-inner">一键复制邮箱 ↗</span>
+          </button>
+        </div>
+      </div>
+      <div class="rc-drawer-foot">
+        <span class="mono-mini">ESC / CLICK BACKDROP</span>
+        <span class="rc-hand">screen 01 · directory</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="rc-toast" data-rc-toast role="status" aria-live="polite"></div>
 </div>
 
 <style>
@@ -99,257 +274,1099 @@ import { recruiter } from '../data/hero';
     position: fixed;
     inset: 0;
     z-index: var(--z-overlay);
-    background-color: var(--bg-canvas);
-    background-image: radial-gradient(rgba(20, 21, 24, 0.04) 1px, transparent 1.2px);
-    background-size: 14px 14px;
     color: var(--ink-primary);
     font-family: var(--font-zh);
   }
-
+  .recruiter.has-drawer-open {
+    z-index: 80;
+  }
+  .recruiter.is-standalone {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
   .recruiter[hidden] {
     display: none;
   }
 
+  /* 复用 comic-proto 暖白网点漫画纸底 */
+  .rc-paper-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(rgba(20, 21, 24, 0.055) 1px, transparent 1.25px);
+    background-size: 14px 14px;
+    pointer-events: none;
+  }
+
   .rc-scroll {
+    position: relative;
+    z-index: 1;
     height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: calc(var(--safe-top) + 76px) var(--safe-x) 64px;
+    padding: calc(var(--safe-top) + 68px) clamp(16px, 3vw, 36px) 28px;
+  }
+  .recruiter.is-standalone .rc-scroll {
+    height: auto;
+    overflow: visible;
+    padding-top: calc(var(--safe-top) + 68px);
   }
 
-  .rc-sheet {
-    max-width: 1120px;
+  .rc-stage {
+    max-width: 1280px;
     margin: 0 auto;
-    display: grid;
-    gap: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  /* 连续不断层主舞台外壳（3D 魔方 + Nothing 骨架履历网格共用一块完整纸面，零割裂缝隙） */
+  .rc-continuous-shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-radius: 28px;
+    background: #eceef2;
+    box-shadow:
+      0 24px 60px rgba(20, 26, 42, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
-  /* -------- 摘要区 -------- */
-  .rc-head {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 24px;
-    align-items: end;
-    padding: 32px;
+  /* 顶部紧凑身份条 */
+  .rc-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 16px;
     background: var(--bg-surface);
-    border: 1px solid var(--line-editorial);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+    border: 2px solid var(--ink-primary);
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 var(--ink-primary);
   }
-
-  .rc-id {
-    grid-column: span 7;
+  .rc-bar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
   }
-
-  .rc-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: var(--ink-secondary);
-    margin-bottom: 12px;
-  }
-
   .rc-name {
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    line-height: 1.22;
+    font-family: var(--font-zh);
     font-weight: 400;
+    font-size: 1.1rem;
     outline: none;
   }
-
-  .rc-tagline {
-    margin-top: 8px;
-    font-size: 1.0625rem;
-    color: var(--ink-secondary);
-    max-width: 68ch;
-  }
-
-  .rc-contacts {
-    grid-column: span 5;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 16px;
-  }
-
-  .rc-contact dt,
-  .rc-fields dt {
-    font-family: var(--font-zh);
-    font-size: 0.8125rem;
-    color: var(--ink-secondary);
-    line-height: 1.5;
-  }
-
-  .rc-contact dd {
-    font-size: 1rem;
-  }
-
-  .slot {
-    color: var(--ink-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .rc-back {
-    grid-column: 1 / -1;
-    justify-self: start;
+  .rc-status-sticker {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 44px;
-    padding: 0 20px 0 14px;
-    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
     background: var(--ink-primary);
-    color: var(--bg-surface);
-    font-family: var(--font-zh);
-    font-size: 1rem;
+    color: var(--spine-yellow);
+  }
+  .rc-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--spine-yellow);
+  }
+  .rc-hand {
+    font-family: 'SmileySans', 'Space Mono', cursive;
+    font-size: 0.92rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: var(--spine-blue);
+  }
+  .rc-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rc-chip-btn {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--pastel-butter);
+    border: 1.5px solid var(--ink-primary);
+    color: var(--ink-primary);
     transition: background 0.2s;
   }
-
+  .rc-chip-btn:hover {
+    background: var(--spine-yellow);
+  }
+  .rc-back {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--ink-primary);
+    color: var(--bg-surface);
+    transition: background 0.2s;
+  }
   .rc-back:hover {
-    background: var(--burst-cobalt);
+    background: var(--spine-blue);
   }
 
-  .rc-back svg {
-    width: 18px;
-    height: 18px;
+  /* 模切贴纸角标（沿用 PanelTag.astro 视觉语言，统一低饱和黄蓝） */
+  .die-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 2px solid var(--bg-surface);
+    outline: 1.8px solid var(--ink-primary);
+    outline-offset: -3.5px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: var(--shadow-sticker);
+    white-space: nowrap;
+  }
+  .tag--ink {
+    background: var(--ink-primary);
+    color: var(--bg-surface);
+  }
+  .tag--lime {
+    background: var(--spine-yellow);
+    color: var(--ink-primary);
+  }
+  .tag--cobalt {
+    background: var(--spine-blue);
+    color: var(--bg-surface);
+  }
+  .tag-code {
+    opacity: 0.78;
   }
 
-  /* -------- 区块 -------- */
-  .rc-block {
-    padding: 28px 32px 32px;
-    background: var(--bg-surface);
-    border: 1px solid var(--line-editorial);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
-  }
-
-  .rc-block-head {
+  /* 6 格漫画目录棋盘（微调横竖缝隙，让 11px 黄蓝脊线四周留足清爽白边） */
+  .rc-comic-board {
+    position: relative;
     display: flex;
-    align-items: baseline;
+    flex-direction: column;
+    gap: 28px;
+  }
+  /* 一体化像素级黄蓝贯通脊线（覆盖整个漫画棋盘并向下破框直通 3D 引入页） */
+  .rc-master-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: calc(100% + 124px);
+    z-index: 8;
+    pointer-events: none;
+    overflow: visible;
+  }
+  /* 沿用 comic-proto 的 gaze 聚焦感：Hover 某格时其余格轻微退让 */
+  .rc-comic-board.has-hover .rc-panel:not(.is-hovered) {
+    filter: brightness(0.95) saturate(0.92);
+  }
+
+  .rc-panel {
+    position: relative;
+    text-align: left;
+    color: var(--ink-primary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    margin-bottom: 20px;
+    overflow: hidden;
+    transition: filter 0.24s var(--ease-snap);
+  }
+  .rc-panel:hover .p-arrow {
+    transform: translate(3px, -3px);
+    background: var(--ink-primary);
+    color: var(--spine-yellow);
+  }
+  .rc-p01:hover .p-arrow {
+    transform: translateY(3px);
   }
 
-  .rc-block h3 {
-    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
-    line-height: 1.3;
-    font-weight: 400;
+  /* 极轻漫画网点纹理 */
+  .rc-halftone {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(20, 21, 24, 0.06) 1px, transparent 1.2px);
+    background-size: 8px 8px;
+    opacity: 0.45;
+    pointer-events: none;
   }
 
-  .rc-count {
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    color: var(--ink-secondary);
-  }
-
-  .rc-projects {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .rc-card {
-    padding: 24px;
-    border: 1px solid var(--line-editorial);
-    border-radius: 14px;
-    background: var(--bg-surface);
-  }
-
-  .rc-card--mist {
-    background: color-mix(in srgb, var(--pastel-mist) 45%, var(--bg-surface));
-  }
-  .rc-card--lilac {
-    background: color-mix(in srgb, var(--pastel-lilac) 45%, var(--bg-surface));
-  }
-  .rc-card--mint {
-    background: color-mix(in srgb, var(--pastel-mint) 45%, var(--bg-surface));
-  }
-  .rc-card--butter {
-    background: color-mix(in srgb, var(--pastel-butter) 45%, var(--bg-surface));
-  }
-
-  .rc-card-top {
+  .p-head {
+    position: relative;
+    z-index: 2;
     display: flex;
-    align-items: baseline;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
   }
-
-  .rc-index {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--ink-secondary);
+  .p-arrow {
+    margin-left: auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.8px solid var(--ink-primary);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    display: grid;
+    place-items: center;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+    transition: transform 0.22s var(--ease-snap), background 0.2s, color 0.2s;
   }
-
-  .rc-card h4 {
-    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-    line-height: 1.3;
+  .p-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .p-body h3 {
+    font-family: var(--font-zh);
     font-weight: 400;
+    font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+    line-height: 1.2;
   }
 
-  .rc-role {
-    margin-top: 8px;
-    font-size: 1rem;
+  .k-chips {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .k-chips span {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid rgba(20, 21, 24, 0.22);
     color: var(--ink-primary);
   }
 
-  .rc-fields {
-    margin-top: 16px;
+  .k-list {
+    list-style: none;
     display: grid;
+    gap: 5px;
+  }
+  .k-list li {
+    display: flex;
+    align-items: baseline;
     gap: 10px;
+    font-size: 0.84rem;
+  }
+  .k-list li span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+    min-width: 44px;
+  }
+  .k-list li strong {
+    font-weight: 400;
+  }
+  .mono-mini {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-secondary);
+  }
+  .slot-line {
+    font-size: 0.82rem;
   }
 
-  .rc-fields > div {
-    display: grid;
-    grid-template-columns: 6.5em minmax(0, 1fr);
+  /* =====================================================
+     上半区：斜切漫画舞台（01 个人特长 + 03 实习经历 + 02 项目经历）
+     ===================================================== */
+  .diag-arena {
+    position: relative;
+    width: 100%;
+    min-height: clamp(410px, 55vh, 520px);
+    background: var(--bg-surface);
+    border: 2.5px solid var(--ink-primary);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 4px 4px 0 var(--ink-primary);
+  }
+
+  /* #1 顶格（最大）：01 个人特长 */
+  .rc-p01 {
+    position: absolute;
+    inset: 0;
+    background: var(--pastel-mist);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 22.8%, 0% 52.8%);
+    padding: 20px 26px;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .p01-left {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 72%;
+  }
+  .p01-title {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 2.9vw, 2.5rem);
+    line-height: 1.12;
+  }
+  .p01-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .rc-sig {
+    width: 96px;
+    height: auto;
+  }
+
+  /* 黄蓝双色斜切漫画脊线 */
+  .diag-spine {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* #3 中左格（44%）：03 实习经历（留 24px 竖缝居中走黄蓝脊线） */
+  .rc-p03 {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: calc(44% - 12px);
+    background: var(--pastel-mint);
+    border-radius: 0 0 14px 14px;
+    clip-path: polygon(0% 59.8%, 100% 46.8%, 100% 100%, 0% 100%);
+    padding: 20px 22px;
+    justify-content: flex-end;
     gap: 12px;
-    padding-top: 10px;
+    z-index: 2;
+  }
+
+  /* #2 中右格（56%）：02 项目经历 */
+  .rc-p02 {
+    position: absolute;
+    left: calc(44% + 12px);
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--pastel-butter);
+    border-radius: 0 0 14px 14px;
+    clip-path: polygon(0% 46.2%, 100% 29.8%, 100% 100%, 0% 100%);
+    padding: 20px 24px;
+    justify-content: flex-end;
+    gap: 12px;
+    z-index: 2;
+  }
+  .p02-split {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: end;
+    gap: 14px;
+  }
+  .proj-list {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  .proj-list li {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .proj-list li span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--spine-blue);
+  }
+  .prop-box {
+    position: relative;
+    height: 158px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .prop-img {
+    position: absolute;
+    max-height: 128px;
+    max-width: 90%;
+    object-fit: contain;
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+    transition: opacity 0.45s ease, transform 0.45s var(--ease-out);
+    filter: drop-shadow(0 12px 16px rgba(20, 21, 24, 0.16));
+    pointer-events: none;
+  }
+  .prop-img.is-active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  .rc-p02:hover .prop-img.is-active {
+    transform: scale(1.06) translateY(-3px);
+  }
+  .prop-hand {
+    position: absolute;
+    bottom: -2px;
+    white-space: nowrap;
+  }
+
+  /* 下半区：06 教育背景（20%）+ 04 校园经历（46%）+ 05 个人评价（34%），26px 宽裕竖缝 */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 20fr 46fr 34fr;
+    gap: 26px;
+    min-height: 186px;
+  }
+  .rc-p06,
+  .rc-p04,
+  .rc-p05 {
+    border-radius: 16px;
+    padding: 18px 20px;
+    border: 2.5px solid var(--ink-primary);
+    box-shadow: 4px 4px 0 var(--ink-primary);
+  }
+  .rc-p06 {
+    background: var(--pastel-blush);
+  }
+  .rc-p04 {
+    background: #e4eaf0;
+  }
+  .rc-p05 {
+    background: var(--pastel-lilac);
+  }
+
+  /* Hero 底部破框引入区（120px 通道：上 62px 优雅归中，下 58px 垂直居中穿过按钮直插 3D 管道） */
+  .rc-exit-bridge {
+    height: 120px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 18px;
+    margin: 0;
+    position: relative;
+    z-index: 10;
+  }
+  .rc-bridge-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--bg-surface);
+    border: 2px solid var(--ink-primary);
+    box-shadow: 3px 3px 0 var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    transition: background 0.2s, transform 0.2s var(--ease-snap);
+  }
+  .rc-bridge-cta:hover {
+    background: var(--pastel-butter);
+  }
+  .rc-bridge-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .rc-bridge-dots i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+  }
+  .rc-bridge-dots i:first-child {
+    background: var(--spine-yellow);
+  }
+  .rc-bridge-dots i:last-child {
+    background: var(--spine-blue);
+  }
+  .rc-bridge-down {
+    color: var(--spine-blue);
+    animation: rcBounceDown 1.6s ease-in-out infinite;
+  }
+  @keyframes rcBounceDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+  }
+
+  /* 磁吸 + 液态按钮 */
+  .rc-mag {
+    will-change: transform;
+  }
+  .rc-mag-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .rc-liquid-btn {
+    position: relative;
+    overflow: hidden;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--ink-primary);
+    color: var(--bg-surface);
+    font-size: 0.85rem;
+    isolation: isolate;
+  }
+  .rc-liquid-fill {
+    position: absolute;
+    left: -30%;
+    top: 108%;
+    width: 160%;
+    height: 240%;
+    border-radius: 44% 56% 52% 48% / 46% 54% 46% 54%;
+    background: var(--spine-yellow);
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform, top;
+  }
+  .rc-liquid-fill::before,
+  .rc-liquid-fill::after {
+    content: '';
+    position: absolute;
+    inset: -6% -8%;
+    border-radius: 41% 59% 54% 46% / 48% 44% 56% 52%;
+    background: inherit;
+    opacity: 0.55;
+    animation: rcLiquidWave 5.4s linear infinite;
+  }
+  .rc-liquid-fill::after {
+    border-radius: 53% 47% 43% 57% / 55% 49% 51% 45%;
+    opacity: 0.35;
+    animation-duration: 7.6s;
+    animation-direction: reverse;
+  }
+  @keyframes rcLiquidWave {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .rc-liquid-label {
+    position: relative;
+    z-index: 1;
+    transition: color 0.62s ease;
+  }
+  .rc-liquid-btn.is-hovered .rc-liquid-label {
+    color: var(--ink-primary);
+  }
+
+  /* 抽屉 */
+  .rc-drawer-root {
+    position: fixed;
+    inset: 0;
+    z-index: 180;
+    pointer-events: none;
+  }
+  .rc-drawer-root.is-open {
+    pointer-events: auto;
+  }
+  .rc-drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 21, 24, 0.42);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+  }
+  .rc-drawer-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(440px, 100vw);
+    height: 100%;
+    background: var(--bg-surface);
+    border-left: 2.5px solid var(--ink-primary);
+    transform: translateX(100%);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 26px;
+  }
+  .rc-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line-editorial);
+  }
+  .rc-drawer-body {
+    padding: 22px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+  .rc-drawer-body h3 {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: 1.4rem;
+  }
+  .rc-drawer-meta {
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--bg-canvas);
+    border: 1.5px solid rgba(20, 21, 24, 0.14);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+  .rc-drawer-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
     border-top: 1px solid var(--line-editorial);
   }
 
-  .rc-fields dd {
-    font-size: 1rem;
-  }
-
-  .rc-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .rc-block--mini h3 {
-    margin-bottom: 4px;
-  }
-
-  .rc-foot {
-    text-align: center;
-    font-size: 0.875rem;
-    color: var(--ink-secondary);
+  .rc-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%, 14px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 240;
+    background: var(--ink-primary);
+    color: var(--spine-yellow);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 9px 18px;
+    border-radius: 999px;
   }
 
   @media (max-width: 900px) {
-    .rc-id,
-    .rc-contacts {
-      grid-column: 1 / -1;
+    .rc-master-spine {
+      display: none;
     }
-  }
-
-  @media (max-width: 767px) {
-    .rc-head,
-    .rc-block {
-      padding: 22px 20px;
+    .diag-arena {
+      min-height: auto;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: visible;
     }
-
-    .rc-projects,
-    .rc-grid {
+    .diag-spine {
+      display: none;
+    }
+    .rc-p01,
+    .rc-p02,
+    .rc-p03 {
+      position: relative;
+      inset: auto;
+      left: auto;
+      right: auto;
+      width: 100%;
+      clip-path: none;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink-primary);
+      box-shadow: 4px 4px 0 var(--ink-primary);
+      padding: 18px 20px;
+    }
+    .p01-left {
+      max-width: 100%;
+    }
+    .rc-sig {
+      display: none;
+    }
+    .p02-split,
+    .bottom-row {
       grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .rc-card {
-      padding: 20px;
-    }
-
-    .rc-contacts {
-      grid-template-columns: 1fr 1fr;
     }
   }
 </style>
+
+<script define:vars={{ stillLifeProps, emailValue: resumeProfile.email }}>
+  window.__RC_OVERLAY_DATA__ = { stillLifeProps, emailValue };
+</script>
+
+<script>
+  import gsap from 'gsap';
+
+  const root = document.getElementById('recruiter');
+  if (root) {
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const { stillLifeProps, emailValue } = (window as any).__RC_OVERLAY_DATA__ || { stillLifeProps: [], emailValue: '[ 待填入 ]' };
+
+    // 1. Hero 一体化像素级黄蓝贯通脊线（精确测距对齐斜缝 + 中竖缝 + 横缝 + 底竖缝 + 破框直插 3D 管道）
+    const masterSvg = root.querySelector<SVGSVGElement>('[data-rc-master-spine]');
+    const diagArena = root.querySelector<HTMLElement>('[data-rc-diag-arena]');
+    const bottomRow = root.querySelector<HTMLElement>('[data-rc-bottom-row]');
+    const p03El = root.querySelector<HTMLElement>('.rc-p03');
+    const p02El = root.querySelector<HTMLElement>('.rc-p02');
+    const p04El = root.querySelector<HTMLElement>('.rc-p04');
+    const p05El = root.querySelector<HTMLElement>('.rc-p05');
+    const exitBridge = root.querySelector<HTMLElement>('[data-rc-exit-bridge]');
+
+    const diagInkBg = root.querySelector<SVGPathElement>('[data-rc-diag-line="ink-bg"]');
+    const diagYellow = root.querySelector<SVGPathElement>('[data-rc-diag-line="yellow"]');
+    const diagBlue = root.querySelector<SVGPathElement>('[data-rc-diag-line="blue"]');
+    const junctionNode = root.querySelector<SVGRectElement>('[data-rc-junction]');
+
+    const trunkInkBg = root.querySelector<SVGPathElement>('[data-rc-trunk-line="ink-bg"]');
+    const trunkYellow = root.querySelector<SVGPathElement>('[data-rc-trunk-line="yellow"]');
+    const trunkBlue = root.querySelector<SVGPathElement>('[data-rc-trunk-line="blue"]');
+
+    const board = root.querySelector<HTMLElement>('[data-rc-board]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-rc-panel]');
+    const overlayScroller = root.querySelector<HTMLElement>('[data-recruiter-scroll]');
+    const isStandalone = root.classList.contains('is-standalone');
+
+    let trunkLengths = { bg: 0, y: 0, b: 0 };
+    let heroBaseProgress = 0.34; // 首屏默认先画到中排竖缝，提示线在往下走
+
+    function layoutMasterSpine() {
+      if (!masterSvg || !board || !diagArena || !bottomRow || !p03El || !p02El || !p04El || !p05El) return;
+      if (window.innerWidth <= 900) return;
+
+      const bRect = board.getBoundingClientRect();
+      if (!bRect.width || !bRect.height) return;
+
+      const aRect = diagArena.getBoundingClientRect();
+      const rowRect = bottomRow.getBoundingClientRect();
+      const p03R = p03El.getBoundingClientRect();
+      const p02R = p02El.getBoundingClientRect();
+      const p04R = p04El.getBoundingClientRect();
+      const p05R = p05El.getBoundingClientRect();
+      const bridgeH = exitBridge ? exitBridge.getBoundingClientRect().height : 120;
+
+      const W = bRect.width;
+      const shellEl = root.querySelector<HTMLElement>('.rc-continuous-shell');
+      const exactDropH = shellEl ? Math.ceil(shellEl.getBoundingClientRect().top - bRect.top) + 12 : bRect.height + bridgeH + 28;
+      const totalH = Math.max(bRect.height + bridgeH + 24, exactDropH);
+      masterSvg.setAttribute('viewBox', `0 0 ${W} ${totalH}`);
+      masterSvg.style.height = `${totalH}px`;
+
+      // 斜切中轴：严格对齐 .diag-arena 内部白缝（上 52.8%..22.8%，下 59.8%..29.8%，中轴 56.3%..26.3%）
+      const aTop = aRect.top - bRect.top;
+      const aH = aRect.height;
+      const yLeft = aTop + aH * 0.563;
+      const yRight = aTop + aH * 0.263;
+
+      diagInkBg?.setAttribute('d', `M 4 ${yLeft} L ${W - 4} ${yRight}`);
+      diagYellow?.setAttribute('d', `M 4 ${yLeft - 2.3} L ${W - 4} ${yRight - 2.3}`);
+      diagBlue?.setAttribute('d', `M 4 ${yLeft + 2.3} L ${W - 4} ${yRight + 2.3}`);
+
+      // 中排竖缝 X（03 与 02 正中）、上下横缝 Y（避开 .diag-arena 4px 阴影取视觉正中）、底排竖缝 X（04 与 05 正中）
+      const midX = (p03R.right + p02R.left) / 2 - bRect.left;
+      const diagYAtMid = yLeft + (yRight - yLeft) * (midX / W);
+      const gapY = (aRect.bottom + 4 + rowRect.top) / 2 - bRect.top;
+      const botX = (p04R.right + p05R.left) / 2 - bRect.left;
+      const boardBottomY = bRect.height + 4;
+      const centerX = W / 2;
+      const mergeY = boardBottomY + 62; // 上半段 62px 平滑归中，下半段垂直正中穿过按钮！
+      const endY = totalH;
+      const r = 13;
+
+      // 定位 T 字交汇点极简菱形节点
+      if (junctionNode) {
+        junctionNode.setAttribute('x', `${midX - 7}`);
+        junctionNode.setAttribute('y', `${diagYAtMid - 7}`);
+        junctionNode.setAttribute('transform', `rotate(45 ${midX} ${diagYAtMid})`);
+      }
+
+      // 横段用 dy 偏移、竖段用 dx 偏移，保证拐弯处黄蓝双轨始终等距并行不交叉！
+      const buildTrunk = (offsetPx: number) =>
+        `M ${midX + offsetPx} ${diagYAtMid} ` +
+        `L ${midX + offsetPx} ${gapY - offsetPx - r} ` +
+        `Q ${midX + offsetPx} ${gapY - offsetPx} ${midX + offsetPx + r} ${gapY - offsetPx} ` +
+        `L ${botX + offsetPx - r} ${gapY - offsetPx} ` +
+        `Q ${botX + offsetPx} ${gapY - offsetPx} ${botX + offsetPx} ${gapY - offsetPx + r} ` +
+        `L ${botX + offsetPx} ${boardBottomY} ` +
+        `C ${botX + offsetPx} ${boardBottomY + 34}, ${centerX + offsetPx} ${boardBottomY + 26}, ${centerX + offsetPx} ${mergeY} ` +
+        `L ${centerX + offsetPx} ${endY}`;
+
+      trunkInkBg?.setAttribute('d', buildTrunk(0));
+      trunkYellow?.setAttribute('d', buildTrunk(-2.3));
+      trunkBlue?.setAttribute('d', buildTrunk(2.3));
+
+      trunkLengths = {
+        bg: trunkInkBg?.getTotalLength() || 0,
+        y: trunkYellow?.getTotalLength() || 0,
+        b: trunkBlue?.getTotalLength() || 0,
+      };
+      if (trunkInkBg) trunkInkBg.style.strokeDasharray = `${trunkLengths.bg}`;
+      if (trunkYellow) trunkYellow.style.strokeDasharray = `${trunkLengths.y}`;
+      if (trunkBlue) trunkBlue.style.strokeDasharray = `${trunkLengths.b}`;
+      updateTrunkByScroll();
+    }
+
+    function updateTrunkByScroll() {
+      if (!trunkLengths.bg || !board) return;
+      const scrollY = !isStandalone && overlayScroller ? overlayScroller.scrollTop : window.scrollY;
+      // 滚出 0 -> 260px 时，贯通主干线从 34% 顺滑延展到 100%，刚好在 3D 管道出现前完成交棒！
+      const scrollRatio = Math.min(1, Math.max(0, scrollY / 260));
+      const p = heroBaseProgress + (1 - heroBaseProgress) * scrollRatio;
+      if (trunkInkBg) trunkInkBg.style.strokeDashoffset = `${trunkLengths.bg * (1 - p)}`;
+      if (trunkYellow) trunkYellow.style.strokeDashoffset = `${trunkLengths.y * (1 - p)}`;
+      if (trunkBlue) trunkBlue.style.strokeDashoffset = `${trunkLengths.b * (1 - Math.max(0, p - 0.02))}`;
+    }
+
+    function playHeroIntro() {
+      layoutMasterSpine();
+      if (reduced) {
+        heroBaseProgress = 1;
+        updateTrunkByScroll();
+        return;
+      }
+
+      // 1. 斜切黄蓝刃线划屏入场（统一规格）
+      [diagInkBg, diagYellow, diagBlue].forEach((line, idx) => {
+        if (!line) return;
+        const len = line.getTotalLength();
+        gsap.killTweensOf(line);
+        gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
+        gsap.to(line, {
+          strokeDashoffset: 0,
+          duration: 0.58,
+          delay: 0.06 + idx * 0.05,
+          ease: 'power3.out',
+        });
+      });
+      if (junctionNode) {
+        gsap.fromTo(junctionNode, { opacity: 0 }, { opacity: 1, duration: 0.3, delay: 0.34, ease: 'power2.out' });
+      }
+
+      // 2. 贯通主干线先优雅抽出前 34%（沿 03/02 竖缝流下），随后由滚轮实时接管
+      const proxy = { p: 0 };
+      gsap.to(proxy, {
+        p: 0.34,
+        duration: 0.65,
+        delay: 0.36,
+        ease: 'power2.out',
+        onUpdate: () => {
+          heroBaseProgress = proxy.p;
+          updateTrunkByScroll();
+        },
+      });
+
+      // 3. 6 格漫画目录错落显影
+      gsap.fromTo(
+        panels,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.42, stagger: 0.045, ease: 'power2.out', clearProps: 'transform,opacity', overwrite: 'auto' }
+      );
+    }
+
+    const scrollHost: EventTarget = !isStandalone && overlayScroller ? overlayScroller : window;
+    scrollHost.addEventListener('scroll', updateTrunkByScroll, { passive: true });
+    window.addEventListener('resize', layoutMasterSpine);
+    if (board) {
+      new ResizeObserver(layoutMasterSpine).observe(board);
+    }
+
+    if (!root.hidden) {
+      requestAnimationFrame(playHeroIntro);
+    }
+    const openObserver = new MutationObserver(() => {
+      if (!root.hidden) {
+        requestAnimationFrame(playHeroIntro);
+      }
+    });
+    openObserver.observe(root, { attributes: true, attributeFilter: ['hidden'] });
+
+    // 1B. Gaze Hover 聚焦（沿用 comic-proto）
+    panels.forEach((p) => {
+      p.addEventListener('mouseenter', () => {
+        board?.classList.add('has-hover');
+        p.classList.add('is-hovered');
+      });
+      p.addEventListener('mouseleave', () => {
+        board?.classList.remove('has-hover');
+        p.classList.remove('is-hovered');
+      });
+    });
+
+    // 2. 磁吸按钮（0.40 定稿强度）
+    if (!isTouch && !reduced) {
+      root.querySelectorAll<HTMLElement>('.rc-mag').forEach((el) => {
+        const inner = el.querySelector<HTMLElement>('.rc-mag-inner');
+        const strength = parseFloat(el.dataset.strength || '0.40');
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * strength;
+          const dy = (e.clientY - (r.top + r.height / 2)) * strength;
+          gsap.to(el, { x: dx, y: dy, duration: 0.3, ease: 'power3.out', overwrite: 'auto' });
+          if (inner) gsap.to(inner, { x: dx * 0.45, y: dy * 0.45, duration: 0.3, ease: 'power3.out', overwrite: 'auto' });
+        });
+        el.addEventListener('mouseleave', () => {
+          gsap.to(el, { x: 0, y: 0, duration: 0.65, ease: 'elastic.out(1, 0.35)', overwrite: 'auto' });
+          if (inner) gsap.to(inner, { x: 0, y: 0, duration: 0.65, ease: 'elastic.out(1, 0.35)', overwrite: 'auto' });
+        });
+      });
+    }
+
+    // 3. 慢速液态波动填充 CTA（真实液体阻尼 + 入水偏斜 + 旋转水波边缘）
+    root.querySelectorAll<HTMLElement>('.rc-liquid-btn').forEach((btn) => {
+      const fill = btn.querySelector<HTMLElement>('.rc-liquid-fill');
+      if (!fill || reduced) return;
+      btn.addEventListener('mouseenter', (e: MouseEvent) => {
+        btn.classList.add('is-hovered');
+        const r = btn.getBoundingClientRect();
+        const bias = r.width > 0 ? ((e.clientX - r.left) / r.width - 0.5) * 18 : 0;
+        gsap.killTweensOf(fill);
+        gsap.fromTo(
+          fill,
+          { top: '108%', x: bias, rotation: bias * 0.45, scaleX: 0.94 },
+          { top: '-58%', x: 0, rotation: 0, scaleX: 1.04, duration: 0.98, ease: 'power2.inOut' }
+        );
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.classList.remove('is-hovered');
+        gsap.killTweensOf(fill);
+        gsap.to(fill, { top: '-245%', rotation: -8, scaleX: 0.96, duration: 0.82, ease: 'power2.inOut' });
+      });
+    });
+
+    // 4. Story 桌面静物轻柔轮换
+    const propImgs = root.querySelectorAll<HTMLImageElement>('[data-rc-props] .prop-img');
+    const propNote = root.querySelector<HTMLElement>('[data-rc-prop-note]');
+    let propIdx = 0;
+    if (propImgs.length > 1) {
+      window.setInterval(() => {
+        propIdx = (propIdx + 1) % propImgs.length;
+        propImgs.forEach((img, i) => img.classList.toggle('is-active', i === propIdx));
+        if (propNote && stillLifeProps[propIdx]) propNote.textContent = stillLifeProps[propIdx].note;
+      }, 3400);
+    }
+
+    // 5. 右侧抽屉预览
+    const drawerRoot = root.querySelector<HTMLElement>('[data-rc-drawer-root]');
+    const drawerBackdrop = root.querySelector<HTMLElement>('[data-rc-drawer-backdrop]');
+    const drawerPanel = root.querySelector<HTMLElement>('[data-rc-drawer-panel]');
+    const dKicker = root.querySelector<HTMLElement>('[data-rc-drawer-kicker]');
+    const dTitle = root.querySelector<HTMLElement>('[data-rc-drawer-title]');
+    const dMeta = root.querySelector<HTMLElement>('[data-rc-drawer-meta]');
+    const dActions = root.querySelector<HTMLElement>('[data-rc-drawer-actions]');
+
+    const drawerData: Record<string, { kicker: string; title: string; meta: string[]; showCopy?: boolean }> = {
+      strengths: { kicker: '01 · STRENGTHS', title: '个人特长', meta: ['Astro / React / GSAP / 设计系统 / AI 智能体', '下一屏：展开完整技能联动矩阵'] },
+      projects: { kicker: '02 · PROJECTS', title: '项目经历（04）', meta: ['01 校园智能体竞赛', '02 AIRP OS', '03 WorkBuddy', '04 自制网站代 PPT'] },
+      internship: { kicker: '03 · INTERNSHIP', title: '实习经历', meta: ['岗位：[ 待填入 ]', '时间：[ 待填入 ]', '产出：[ 待填入 ]'] },
+      campus: { kicker: '04 · CAMPUS', title: '校园经历', meta: ['社团：[ 待填入 ]', '竞赛：校园智能体竞赛 · [ 待填入 ]'] },
+      summary: { kicker: '05 · SELF-REVIEW', title: '个人评价', meta: ['执行力 / 自驱落地 / 审美洁癖 / [ 待填入 ]'] },
+      education: { kicker: '06 · EDUCATION', title: '教育背景', meta: ['学校 / 专业：[ 待填入 ]', '年份：[ 待填入 ]'] },
+      contact: { kicker: 'CONTACT & PDF', title: '联系我 / 简历 PDF', meta: [`EMAIL：${emailValue}`, 'PHONE：[ 待填入 ]', 'PDF：[ 待填入 ]'], showCopy: true },
+    };
+
+    function openDrawer(key: string) {
+      const info = drawerData[key] || drawerData.contact;
+      if (dKicker) dKicker.textContent = info.kicker;
+      if (dTitle) dTitle.textContent = info.title;
+      if (dMeta) dMeta.innerHTML = info.meta.map((l) => `<div>${l}</div>`).join('');
+      if (dActions) dActions.style.display = info.showCopy ? 'block' : 'none';
+      root?.classList.add('has-drawer-open');
+      document.documentElement.classList.add('is-rc-drawer-open');
+      drawerRoot?.classList.add('is-open');
+      drawerRoot?.setAttribute('aria-hidden', 'false');
+      gsap.to(drawerBackdrop, { opacity: 1, duration: 0.24, ease: 'power2.out' });
+      gsap.to(drawerPanel, { x: 0, duration: 0.32, ease: 'power3.out' });
+    }
+    function closeDrawer() {
+      if (!drawerRoot?.classList.contains('is-open')) return;
+      gsap.to(drawerBackdrop, { opacity: 0, duration: 0.2, ease: 'power2.in' });
+      gsap.to(drawerPanel, {
+        x: '100%',
+        duration: 0.26,
+        ease: 'power3.in',
+        onComplete: () => {
+          drawerRoot?.classList.remove('is-open');
+          drawerRoot?.setAttribute('aria-hidden', 'true');
+          root?.classList.remove('has-drawer-open');
+          document.documentElement.classList.remove('is-rc-drawer-open');
+        },
+      });
+    }
+
+    // 5A. 响应全局顶栏 / Story 跨模式抽屉跳转事件（yubai:recruiter-drawer）
+    window.addEventListener('yubai:recruiter-drawer', ((e: CustomEvent<{ key?: string; close?: boolean }>) => {
+      if (e.detail?.close) {
+        closeDrawer();
+      } else if (e.detail?.key) {
+        openDrawer(e.detail.key);
+      }
+    }) as EventListener);
+
+    // 5B. 点击「01 个人特长」或「返回目录顶部」平滑滚入目标锚点（双滚动容器兼容，保留顶栏安全区）
+    root.querySelectorAll<HTMLElement>('[data-rc-scroll-to]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const targetId = btn.dataset.rcScrollTo;
+        if (targetId === 'recruiter-top') {
+          if (!isStandalone && overlayScroller) {
+            overlayScroller.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+          }
+          return;
+        }
+        const target = targetId ? document.getElementById(targetId) : null;
+        if (!target) return;
+        if (!isStandalone && overlayScroller) {
+          const top = target.getBoundingClientRect().top - overlayScroller.getBoundingClientRect().top + overlayScroller.scrollTop - 16;
+          overlayScroller.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
+        } else {
+          target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    root.querySelectorAll<HTMLElement>('[data-rc-drawer]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDrawer(el.dataset.rcDrawer || 'contact');
+      });
+    });
+    root.querySelector('[data-rc-drawer-close]')?.addEventListener('click', closeDrawer);
+    drawerBackdrop?.addEventListener('click', closeDrawer);
+
+    // 6. 复制邮箱 Toast
+    const toast = root.querySelector<HTMLElement>('[data-rc-toast]');
+    root.querySelector('[data-rc-copy]')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(emailValue).catch(() => {});
+      if (!toast) return;
+      toast.textContent = `已复制：${emailValue}`;
+      gsap.killTweensOf(toast);
+      gsap.fromTo(
+        toast,
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.22,
+          onComplete: () => {
+            gsap.to(toast, { opacity: 0, y: 8, duration: 0.25, delay: 1.5 });
+          },
+        }
+      );
+    });
+  }
+</script>

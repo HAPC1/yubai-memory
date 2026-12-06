@@ -83,6 +83,11 @@
   --burst-yellow: #D2F400;
   --burst-mint: #24C49A;
 
+  /* 全站统一黄蓝双线 SSOT（漫画脊线 ↔ 3D 立体管道同源） */
+  --spine-yellow: #DFC052;
+  --spine-blue: #5B88C2;
+  --spine-ink: #141518;
+
   /* 板块 2 · 字体 */
   --font-display: 'HAPC Vinyl', 'Space Grotesk', sans-serif;
   --font-ui: 'Space Grotesk', 'ChillRoundF', sans-serif;

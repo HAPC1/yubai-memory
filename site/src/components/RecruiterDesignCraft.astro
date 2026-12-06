@@ -1,0 +1,652 @@
+---
+import { skillStickers } from '../data/skillStickers';
+
+// 取前 4 枚视觉设计贴纸（Ps / Ai / Figma / Canva），复刻 Rauno Craft 的轻量可玩标本感
+const designStickers = skillStickers.filter((s) => s.group === 'design');
+
+const craftItems = [
+  {
+    id: 'Figma',
+    index: '01',
+    title: 'Design System & Token',
+    zh: '组件规范与设计系统',
+    year: 'UI / SYS',
+    desc: '把字体标尺、圆角与间距收进可复用 Token，让创意在工程落地时不走样。',
+  },
+  {
+    id: 'Ps',
+    index: '02',
+    title: 'Visual Keyframe & Matte',
+    zh: '主视觉合成与光影修图',
+    year: 'KV / ART',
+    desc: '通过高反差明暗、半调颗粒与材质叠加，在首屏 3 秒内定住整站情绪。',
+  },
+  {
+    id: 'Ai',
+    index: '03',
+    title: 'Vector Marks & Stickers',
+    zh: '矢量标志与模切贴纸',
+    year: 'VI / SVG',
+    desc: '自绘极简几何图形、手绘角标与全站 20 枚 SVG 模切贴纸，零像素锯齿。',
+  },
+  {
+    id: 'Canva',
+    index: '04',
+    title: 'Rapid Editorial Layout',
+    zh: '轻量画册与社媒矩阵',
+    year: 'DECK / KIT',
+    desc: '快速验证多比例版式节奏与视觉提案，缩短从想法到可演示原型的周期。',
+  },
+];
+---
+
+<!-- =========================================================
+     STAGE 01 · 01 视觉与设计 · 参考 rauno.me/craft 极简可玩标本排版
+     - 顶部瑞士裸排大字 + 手写斜体情绪点缀
+     - 中段 Rauno 式磁吸放大 Dock（Ps / Ai / Figma / Canva）
+     - 下方非对称双区：左侧实时可调迷你工艺标本 + 右侧 1px 细线 Craft 目录
+     ========================================================= -->
+<div class="rcraft" data-design-craft>
+  <header class="rcraft-head">
+    <h3 class="rcraft-title">
+      把视觉做成有 <em class="rcraft-italic">tactile</em> 手感的作品。
+    </h3>
+    <p class="rcraft-lead">
+      克制底色留给信息，把张力藏进圆角、字阶、微动效与一触即发的细节里。
+    </p>
+  </header>
+
+  <!-- Rauno Craft 标志性近距磁吸放大 Dock -->
+  <div class="rcraft-dock-wrap">
+    <span class="rcraft-mono-label">CRAFT DOCK · HOVER OR PICK A TOOL</span>
+    <div class="rcraft-dock" data-rcraft-dock role="tablist" aria-label="视觉设计工具标本">
+      {
+        designStickers.map((st, idx) => (
+          <button
+            type="button"
+            class:list={['rcraft-dock-item', { 'is-active': st.name === 'Figma' }]}
+            role="tab"
+            aria-selected={st.name === 'Figma' ? 'true' : 'false'}
+            data-rcraft-tool={st.name}
+            data-rcraft-idx={idx}
+          >
+            <span class="rcraft-dock-icon" set:html={st.svg} />
+            <span class="rcraft-dock-name">{st.name}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Rauno 式非对称双区：左迷你可玩标本（实时调参） + 右极细线 Craft 索引表 -->
+  <div class="rcraft-grid">
+    <!-- 左：实时交互微标本 -->
+    <div class="rcraft-lab">
+      <div class="rcraft-lab-top">
+        <span class="rcraft-mono-label" data-rcraft-specimen-tag>LIVE SPECIMEN · FIGMA TOKEN</span>
+        <span class="rcraft-lab-val" data-rcraft-val>R 14px</span>
+      </div>
+
+      <div class="rcraft-stage" data-rcraft-stage>
+        <!-- 模式 1：Figma 圆角与间距实时标本 -->
+        <div class="rcraft-demo is-active" data-rcraft-demo="Figma">
+          <div class="rcraft-token-card" data-rcraft-token-card>
+            <span class="rcraft-tc-dot"></span>
+            <span class="rcraft-tc-line"></span>
+            <span class="rcraft-tc-pill">TOKEN</span>
+          </div>
+        </div>
+
+        <!-- 模式 2：Ps 颗粒与明暗滤镜标本 -->
+        <div class="rcraft-demo" data-rcraft-demo="Ps" hidden>
+          <div class="rcraft-ps-frame" data-rcraft-ps-frame>
+            <span class="rcraft-ps-orb"></span>
+            <span class="rcraft-ps-grid"></span>
+            <span class="rcraft-ps-tag">DUOTONE</span>
+          </div>
+        </div>
+
+        <!-- 模式 3：Ai 矢量贝塞尔曲率标本 -->
+        <div class="rcraft-demo" data-rcraft-demo="Ai" hidden>
+          <svg class="rcraft-ai-svg" viewBox="0 0 180 86" aria-hidden="true">
+            <line x1="20" y1="68" x2="62" y2="18" class="rcraft-ai-handle" data-rcraft-ai-h1 />
+            <line x1="160" y1="68" x2="118" y2="18" class="rcraft-ai-handle" data-rcraft-ai-h2 />
+            <path d="M 20 68 C 62 18, 118 18, 160 68" class="rcraft-ai-curve" data-rcraft-ai-path fill="none" />
+            <circle cx="20" cy="68" r="3.5" class="rcraft-ai-pt" />
+            <circle cx="160" cy="68" r="3.5" class="rcraft-ai-pt" />
+            <circle cx="62" cy="18" r="3" class="rcraft-ai-ctrl" data-rcraft-ai-c1 />
+            <circle cx="118" cy="18" r="3" class="rcraft-ai-ctrl" data-rcraft-ai-c2 />
+          </svg>
+        </div>
+
+        <!-- 模式 4：Canva 版式画幅比例切换标本 -->
+        <div class="rcraft-demo" data-rcraft-demo="Canva" hidden>
+          <div class="rcraft-ratio-box" data-rcraft-ratio-box>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+
+      <label class="rcraft-slider-row">
+        <span class="rcraft-mono-mini" data-rcraft-slider-label>RADIUS</span>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value="52"
+          class="rcraft-slider"
+          data-rcraft-slider
+          aria-label="调节实时工艺标本参数"
+        />
+      </label>
+    </div>
+
+    <!-- 右：Rauno 风格极细线 Craft 索引列表（零重阴影卡片） -->
+    <ul class="rcraft-list">
+      {
+        craftItems.map((item) => (
+          <li class:list={['rcraft-row', { 'is-active': item.id === 'Figma' }]} data-rcraft-row={item.id}>
+            <button type="button" class="rcraft-row-btn" data-rcraft-tool={item.id}>
+              <span class="rcraft-row-idx">{item.index}</span>
+              <span class="rcraft-row-main">
+                <strong>{item.zh}</strong>
+                <small>{item.title}</small>
+              </span>
+              <span class="rcraft-row-year">{item.year}</span>
+              <span class="rcraft-row-arrow" aria-hidden="true">→</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <p class="rcraft-foot-desc" data-rcraft-desc>
+    {craftItems[0].desc}
+  </p>
+</div>
+
+<script define:vars={{ craftItems }}>
+  window.__RC_DESIGN_CRAFT__ = craftItems;
+</script>
+
+<script>
+  const craftRoot = document.querySelector<HTMLElement>('[data-design-craft]');
+  if (craftRoot) {
+    const items: any[] = (window as any).__RC_DESIGN_CRAFT__ || [];
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+    const dock = craftRoot.querySelector<HTMLElement>('[data-rcraft-dock]');
+    const dockItems = craftRoot.querySelectorAll<HTMLButtonElement>('.rcraft-dock-item');
+    const rowItems = craftRoot.querySelectorAll<HTMLElement>('[data-rcraft-row]');
+    const demos = craftRoot.querySelectorAll<HTMLElement>('[data-rcraft-demo]');
+    const tagEl = craftRoot.querySelector<HTMLElement>('[data-rcraft-specimen-tag]');
+    const valEl = craftRoot.querySelector<HTMLElement>('[data-rcraft-val]');
+    const sliderLabel = craftRoot.querySelector<HTMLElement>('[data-rcraft-slider-label]');
+    const slider = craftRoot.querySelector<HTMLInputElement>('[data-rcraft-slider]');
+    const descEl = craftRoot.querySelector<HTMLElement>('[data-rcraft-desc]');
+
+    const tokenCard = craftRoot.querySelector<HTMLElement>('[data-rcraft-token-card]');
+    const psFrame = craftRoot.querySelector<HTMLElement>('[data-rcraft-ps-frame]');
+    const aiPath = craftRoot.querySelector<SVGPathElement>('[data-rcraft-ai-path]');
+    const aiH1 = craftRoot.querySelector<SVGLineElement>('[data-rcraft-ai-h1]');
+    const aiH2 = craftRoot.querySelector<SVGLineElement>('[data-rcraft-ai-h2]');
+    const aiC1 = craftRoot.querySelector<SVGCircleElement>('[data-rcraft-ai-c1]');
+    const aiC2 = craftRoot.querySelector<SVGCircleElement>('[data-rcraft-ai-c2]');
+    const ratioBox = craftRoot.querySelector<HTMLElement>('[data-rcraft-ratio-box]');
+
+    let activeTool = 'Figma';
+
+    const toolMeta: Record<string, { tag: string; label: string }> = {
+      Figma: { tag: 'LIVE SPECIMEN · FIGMA TOKEN', label: 'RADIUS' },
+      Ps: { tag: 'LIVE SPECIMEN · PS CONTRAST', label: 'TONE' },
+      Ai: { tag: 'LIVE SPECIMEN · AI BEZIER', label: 'CURVE' },
+      Canva: { tag: 'LIVE SPECIMEN · CANVA RATIO', label: 'RATIO' },
+    };
+
+    function applySlider(v: number) {
+      if (activeTool === 'Figma' && tokenCard) {
+        const r = Math.round((v / 100) * 24);
+        const gap = Math.round(6 + (v / 100) * 10);
+        tokenCard.style.borderRadius = `${r}px`;
+        tokenCard.style.gap = `${gap}px`;
+        if (valEl) valEl.textContent = `R ${r}px`;
+      } else if (activeTool === 'Ps' && psFrame) {
+        const sat = (0.4 + (v / 100) * 1.4).toFixed(2);
+        const hue = Math.round((v - 50) * 1.4);
+        psFrame.style.filter = `saturate(${sat}) hue-rotate(${hue}deg)`;
+        if (valEl) valEl.textContent = `${Math.round(v)}%`;
+      } else if (activeTool === 'Ai' && aiPath) {
+        const cy = Math.round(62 - (v / 100) * 52);
+        aiPath.setAttribute('d', `M 20 68 C 62 ${cy}, 118 ${cy}, 160 68`);
+        aiH1?.setAttribute('y2', String(cy));
+        aiH2?.setAttribute('y2', String(cy));
+        aiC1?.setAttribute('cy', String(cy));
+        aiC2?.setAttribute('cy', String(cy));
+        if (valEl) valEl.textContent = `Y ${cy}`;
+      } else if (activeTool === 'Canva' && ratioBox) {
+        const w = Math.round(52 + (v / 100) * 84);
+        const h = Math.round(68 - (v / 100) * 20);
+        ratioBox.style.width = `${w}px`;
+        ratioBox.style.height = `${h}px`;
+        if (valEl) valEl.textContent = v < 35 ? '4 : 5' : v < 70 ? '1 : 1' : '16 : 9';
+      }
+    }
+
+    function selectTool(tool: string) {
+      activeTool = tool;
+      dockItems.forEach((b) => {
+        const on = b.dataset.rcraftTool === tool;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      rowItems.forEach((r) => r.classList.toggle('is-active', r.dataset.rcraftRow === tool));
+      demos.forEach((d) => {
+        const on = d.dataset.rcraftDemo === tool;
+        d.hidden = !on;
+        d.classList.toggle('is-active', on);
+      });
+      const meta = toolMeta[tool] || toolMeta.Figma;
+      if (tagEl) tagEl.textContent = meta.tag;
+      if (sliderLabel) sliderLabel.textContent = meta.label;
+      const item = items.find((it) => it.id === tool);
+      if (descEl && item) descEl.textContent = item.desc;
+      applySlider(parseFloat(slider?.value || '52'));
+      window.dispatchEvent(new CustomEvent('yb-data-tool-pulse', { detail: { dir: 1 } }));
+    }
+
+    craftRoot.querySelectorAll<HTMLButtonElement>('[data-rcraft-tool]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const t = btn.dataset.rcraftTool;
+        if (t) selectTool(t);
+      });
+    });
+
+    slider?.addEventListener('input', () => {
+      applySlider(parseFloat(slider.value || '52'));
+    });
+
+    // Rauno 风格 Dock 近距弹性放大（桌面端）
+    if (dock && !isTouch && !reduced) {
+      dock.addEventListener('mousemove', (e) => {
+        dockItems.forEach((btn) => {
+          const r = btn.getBoundingClientRect();
+          const dist = Math.abs(e.clientX - (r.left + r.width / 2));
+          const factor = Math.max(0, 1 - dist / 120);
+          const scale = 1 + factor * 0.22;
+          const lift = -factor * 7;
+          btn.style.transform = `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        });
+      });
+      dock.addEventListener('mouseleave', () => {
+        dockItems.forEach((btn) => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    applySlider(52);
+  }
+</script>
+
+<style>
+  .rcraft {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    pointer-events: auto;
+  }
+
+  .rcraft-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rcraft-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1.72rem, 2.7vw, 2.42rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #141518;
+    text-wrap: balance;
+  }
+  .rcraft-italic {
+    font-family: 'Reenie Beanie', Georgia, serif;
+    font-style: normal;
+    font-size: 1.24em;
+    color: var(--spine-blue);
+    font-weight: 400;
+    padding: 0 2px;
+  }
+  .rcraft-lead {
+    font-family: var(--font-zh);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #525965;
+    max-width: 44ch;
+  }
+
+  .rcraft-mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #5e6673;
+  }
+  .rcraft-mono-mini {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: #5e6673;
+  }
+
+  /* Rauno 式悬浮磁吸 Dock */
+  .rcraft-dock-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rcraft-dock {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 10px;
+    width: fit-content;
+    padding: 8px 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(20, 21, 24, 0.1);
+    box-shadow: 0 10px 26px rgba(20, 26, 42, 0.06);
+  }
+  .rcraft-dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px;
+    border-radius: 12px;
+    transition: transform 0.22s var(--ease-out), background 0.2s ease;
+    transform-origin: center bottom;
+  }
+  .rcraft-dock-item.is-active {
+    background: rgba(91, 136, 194, 0.14);
+  }
+  .rcraft-dock-icon {
+    width: 42px;
+    height: 42px;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(20, 24, 36, 0.12));
+  }
+  .rcraft-dock-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .rcraft-dock-name {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #141518;
+  }
+
+  /* 非对称双区：左可玩标本 + 右极细线 Craft 列表 */
+  .rcraft-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.15fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .rcraft-lab {
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(20, 21, 24, 0.1);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .rcraft-lab-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .rcraft-lab-val {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--spine-blue);
+    font-variant-numeric: tabular-nums;
+  }
+  .rcraft-stage {
+    height: 98px;
+    border-radius: 12px;
+    background:
+      radial-gradient(rgba(20, 21, 24, 0.08) 1px, transparent 1px),
+      #f6f7f9;
+    background-size: 12px 12px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .rcraft-demo {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+  }
+  .rcraft-demo[hidden] {
+    display: none;
+  }
+
+  .rcraft-token-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: #141518;
+    color: #ffffff;
+    box-shadow: 0 10px 20px rgba(20, 21, 24, 0.18);
+  }
+  .rcraft-tc-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--spine-yellow);
+  }
+  .rcraft-tc-line {
+    width: 42px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .rcraft-tc-pill {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--spine-blue);
+    color: #ffffff;
+  }
+
+  .rcraft-ps-frame {
+    position: relative;
+    width: 128px;
+    height: 68px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1b365d 0%, #5b88c2 55%, #dfc052 100%);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .rcraft-ps-orb {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.65), transparent 70%);
+    top: -12px;
+    right: -10px;
+  }
+  .rcraft-ps-tag {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #ffffff;
+  }
+
+  .rcraft-ai-svg {
+    width: 164px;
+    height: 78px;
+  }
+  .rcraft-ai-handle {
+    stroke: rgba(91, 136, 194, 0.55);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 3;
+  }
+  .rcraft-ai-curve {
+    stroke: #141518;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+  .rcraft-ai-pt {
+    fill: #141518;
+  }
+  .rcraft-ai-ctrl {
+    fill: var(--spine-yellow);
+    stroke: #141518;
+    stroke-width: 1.4;
+  }
+
+  .rcraft-ratio-box {
+    width: 96px;
+    height: 58px;
+    border-radius: 10px;
+    background: #141518;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 6px;
+    transition: width 0.14s ease, height 0.14s ease;
+  }
+  .rcraft-ratio-box span:first-child {
+    border-radius: 5px;
+    background: var(--spine-blue);
+  }
+  .rcraft-ratio-box span:last-child {
+    border-radius: 5px;
+    background: var(--spine-yellow);
+  }
+
+  .rcraft-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .rcraft-slider {
+    flex: 1;
+    accent-color: #141518;
+    cursor: pointer;
+  }
+
+  /* 右：Rauno 标志性极细线目录（无厚重边框） */
+  .rcraft-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .rcraft-row {
+    border-top: 1px solid rgba(20, 21, 24, 0.12);
+  }
+  .rcraft-row:last-child {
+    border-bottom: 1px solid rgba(20, 21, 24, 0.12);
+  }
+  .rcraft-row-btn {
+    width: 100%;
+    padding: 11px 6px;
+    display: grid;
+    grid-template-columns: 24px 1fr auto 14px;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    transition: background 0.18s ease, padding-left 0.2s var(--ease-out);
+  }
+  .rcraft-row-btn:hover {
+    background: rgba(255, 255, 255, 0.55);
+    padding-left: 10px;
+  }
+  .rcraft-row.is-active .rcraft-row-btn {
+    background: rgba(255, 255, 255, 0.78);
+    padding-left: 10px;
+  }
+  .rcraft-row-idx {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: #5e6673;
+  }
+  .rcraft-row.is-active .rcraft-row-idx {
+    color: var(--spine-blue);
+    font-weight: 700;
+  }
+  .rcraft-row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .rcraft-row-main strong {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: 0.88rem;
+    color: #141518;
+  }
+  .rcraft-row-main small {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: #6b7280;
+  }
+  .rcraft-row-year {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: #6b7280;
+  }
+  .rcraft-row-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #141518;
+    opacity: 0.35;
+    transition: transform 0.2s var(--ease-out), opacity 0.2s;
+  }
+  .rcraft-row.is-active .rcraft-row-arrow,
+  .rcraft-row-btn:hover .rcraft-row-arrow {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+
+  .rcraft-foot-desc {
+    font-family: var(--font-zh);
+    font-size: 0.82rem;
+    line-height: 1.62;
+    color: #373e49;
+    padding-top: 10px;
+    border-top: 1px solid rgba(20, 21, 24, 0.1);
+  }
+
+  @media (max-width: 900px) {
+    .rcraft-grid {
+      grid-template-columns: 1fr;
+    }
+    .rcraft-dock {
+      width: 100%;
+      justify-content: space-around;
+    }
+  }
+</style>

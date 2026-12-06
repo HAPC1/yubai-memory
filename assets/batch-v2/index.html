@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YUBAI. · 一个下午的出门</title>
+<style>
+  :root{--paper:#f2ede3;--ink:#1b1815;--ink-soft:#6d6459;--wine:#5c2e35;--line:rgba(27,24,21,.14)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:auto}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  header.top{padding:96px 0 56px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--wine);text-transform:uppercase}
+  h1{font-size:clamp(38px,6vw,76px);line-height:1.02;margin:18px 0 20px;font-weight:800;letter-spacing:-.02em}
+  .sub{max-width:46ch;color:var(--ink-soft);font-size:15px;line-height:1.9}
+  .meta{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+  .meta b{color:var(--ink);font-weight:600}
+
+  .act{padding:72px 0 28px}
+  .act-head{display:flex;align-items:baseline;gap:16px;padding-top:18px;margin-bottom:26px;
+    border-top:1px solid var(--line)}
+  .act-no{font-size:12px;letter-spacing:.2em;color:var(--wine);font-weight:700}
+  .act-name{font-size:20px;font-weight:700;letter-spacing:.02em}
+  .act-note{margin-left:auto;font-size:12px;color:var(--ink-soft);letter-spacing:.06em}
+
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:26px 22px}
+  figure{margin:0}
+  .frame{position:relative;overflow:hidden;background:#ded7ca;filter:drop-shadow(0 9px 22px rgba(27,24,21,.15))}
+  .frame img{width:100%;height:auto}
+  .square img{height:100%;object-fit:cover}
+  .hero img{height:100%;object-fit:cover}
+
+  figcaption{margin-top:9px;font-size:11px;letter-spacing:.1em;color:var(--ink-soft);
+    display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  figcaption b{color:var(--wine);font-weight:700;letter-spacing:.14em}
+  figcaption span{opacity:.85}
+
+  .c6{grid-column:span 6}
+  .c7{grid-column:span 6}
+  .full{grid-column:1/-1}
+
+  /* 画格造型 */
+  .hero{clip-path:polygon(6% 0,94% 0,82% 100%,18% 100%);aspect-ratio:16/9}
+  .vtop{clip-path:polygon(0 0,50% 7%,100% 0,100% 100%,0 100%)}
+  .curve-l{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-radius:220px 14px 14px 14px}
+  .curve-r{border-radius:14px 14px 220px 14px}
+  .bolt-l{clip-path:polygon(0 0,90% 0,76% 42%,100% 50%,64% 100%,0 100%)}
+  .bolt-r{clip-path:polygon(10% 0,100% 0,100% 100%,36% 100%,0 50%,24% 42%)}
+  .slash-l{clip-path:polygon(0 0,100% 4.5%,100% 100%,0 95.5%)}
+  .slash-r{clip-path:polygon(0 4.5%,100% 0,100% 95.5%,0 100%)}
+  .arc{border-radius:0 0 40% 40% / 0 0 14% 14%}
+  .s-l{border-radius:0 180px 0 180px}
+  .s-r{border-radius:180px 0 180px 0}
+  .square{aspect-ratio:1/1}
+
+  .inset{grid-column:1/-1;display:flex;justify-content:center;margin-top:6px}
+  .inset figure{width:min(540px,100%)}
+  .inset .frame{box-shadow:0 10px 34px rgba(27,24,21,.14)}
+
+  .polaroid{background:#fbf8f2;padding:13px 13px 50px;box-shadow:0 3px 20px rgba(27,24,21,.14)}
+  .polaroid img{filter:saturate(.97)}
+
+  .dark{background:#0e0d0c}
+  .dark img{opacity:.98}
+  .act:has(.dark) .act-head{border-top-color:rgba(27,24,21,.08)}
+
+  footer{margin-top:100px;padding:44px 0 90px;border-top:1px solid var(--line);
+    color:var(--ink-soft);font-size:12px;letter-spacing:.08em;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  body.textless figcaption{display:none}
+  .toggle{position:fixed;right:20px;bottom:20px;z-index:9;border:1px solid var(--line);
+    background:rgba(242,237,227,.92);backdrop-filter:blur(6px);color:var(--ink);
+    font-size:12px;letter-spacing:.1em;padding:10px 16px;border-radius:99px;cursor:pointer;font-family:inherit}
+  .toggle:hover{border-color:var(--wine);color:var(--wine)}
+
+  @media (max-width:860px){
+    .wrap{padding:0 18px}
+    .grid{gap:18px 14px}
+    .c6,.c7{grid-column:1/-1}
+    header.top{padding:64px 0 40px}
+    .act{padding:48px 0 16px}
+    .curve-l,.curve-r{border-radius:110px 12px 12px 12px}
+    .s-l,.s-r{border-radius:0 90px 0 90px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Comic / Portfolio Site</div>
+    <h1>一个下午的出门</h1>
+    <p class="sub">醒来、看表、抓包、摔倒、捡纸、出门。29 格，一个下午。全部无字版，字留给页面自己说。</p>
+    <div class="meta">
+      <span><b>29</b> 画格</span>
+      <span><b>ACT 0 — 5B</b></span>
+      <span><b>3D PBR</b> ＋ <b>2D 赛璐璐</b></span>
+      <span><b>YUBAI.</b></span>
+    </div>
+  </div>
+</header>
+
+<section class="act">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 0</span>
+      <span class="act-name">首屏</span>
+      <span class="act-note">13-B / 13-A / 13-C / 13-D</span>
+    </div>
+    <div class="grid">
+      <figure class="full">
+        <div class="frame hero">
+          <img src="web/13B.jpg" alt="13-B">
+        </div>
+        <figcaption><b>13-B</b><span>主格 · 中央倒梯形 · Hero 自然入框</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame curve-l">
+          <img src="web/13A.jpg" alt="13-A">
+        </div>
+        <figcaption><b>13-A</b><span>左侧曲线框 · 6fps 抽帧震动</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame curve-r">
+          <img src="web/13C.jpg" alt="13-C">
+        </div>
+        <figcaption><b>13-C</b><span>右侧曲线框 · 2.5D 指针深景</span></figcaption>
+      </figure>
+      <div class="inset">
+        <figure>
+          <div class="frame">
+            <img src="web/13D.jpg" alt="13-D">
+          </div>
+          <figcaption><b>13-D</b><span>画中画翻面小格 · 4:3 · 2D 赛璐璐</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 1</span>
+      <span class="act-name">慢半拍</span>
+      <span class="act-note">14-A / 14-B / 14-C / 14-D</span>
+    </div>
+    <div class="grid">
+      <figure class="full">
+        <div class="frame vtop">
+          <img src="web/14A.jpg" alt="14-A">
+        </div>
+        <figcaption><b>14-A</b><span>顶部 V 型框 · 房间角落特写</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame bolt-l">
+          <img src="web/14B.jpg" alt="14-B">
+        </div>
+        <figcaption><b>14-B</b><span>Y 字左闪电框 · 瞬间卡壳</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame bolt-r">
+          <img src="web/14C.jpg" alt="14-C">
+        </div>
+        <figcaption><b>14-C</b><span>Y 字右闪电框 · 猛然抬头</span></figcaption>
+      </figure>
+      <div class="inset">
+        <figure>
+          <div class="frame">
+            <img src="web/14D.jpg" alt="14-D">
+          </div>
+          <figcaption><b>14-D</b><span>画中画翻面小格 · 4:3 · 2D 赛璐璐</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 1.5</span>
+      <span class="act-name">起身</span>
+      <span class="act-note">PRE-01 / PRE-02 / PRE-03</span>
+    </div>
+    <div class="grid">
+      <figure class="c7">
+        <div class="frame slash-l">
+          <img src="web/PRE01.jpg" alt="PRE-01">
+        </div>
+        <figcaption><b>PRE-01</b><span>左上斜切小格 · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+      <figure class="c7">
+        <div class="frame slash-r">
+          <img src="web/PRE02.jpg" alt="PRE-02">
+        </div>
+        <figcaption><b>PRE-02</b><span>右上斜切小格 · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+      <figure class="full">
+        <div class="frame arc">
+          <img src="web/PRE03.jpg" alt="PRE-03">
+        </div>
+        <figcaption><b>PRE-03</b><span>底部超大弧切格 · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 2</span>
+      <span class="act-name">影画节点</span>
+      <span class="act-note">MINDSCAPE · 全屏交互主格</span>
+    </div>
+    <div class="grid">
+      <figure class="full">
+        <div class="frame dark">
+          <img src="web/MINDSCAPE.jpg" alt="MINDSCAPE">
+        </div>
+        <figcaption><b>MINDSCAPE</b><span>全屏影画 · 16:9 · 2D 影画（黑白线稿 ＋ 网点）</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 2.5</span>
+      <span class="act-name">清醒</span>
+      <span class="act-note">BEAT 01 / 02 / 03 / BEAT-04</span>
+    </div>
+    <div class="grid">
+      <figure class="full">
+        <div class="frame">
+          <img src="web/BEAT01.jpg" alt="BEAT 01">
+        </div>
+        <figcaption><b>BEAT 01</b><span>顶部横切大格 · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame curve-l">
+          <img src="web/BEAT02.jpg" alt="BEAT 02">
+        </div>
+        <figcaption><b>BEAT 02</b><span>左下曲线分格 · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame curve-r">
+          <img src="web/BEAT03.jpg" alt="BEAT 03">
+        </div>
+        <figcaption><b>BEAT 03</b><span>右下曲线分格 · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame polaroid">
+          <img src="web/BEAT04.jpg" alt="BEAT-04">
+        </div>
+        <figcaption><b>BEAT-04</b><span>拍立得画中画 · 1:1 · 2D 赛璐璐</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 3</span>
+      <span class="act-name">第一人称书桌</span>
+      <span class="act-note">DESK · 交互主格</span>
+    </div>
+    <div class="grid">
+      <figure class="full">
+        <div class="frame">
+          <img src="web/DESK.jpg" alt="DESK">
+        </div>
+        <figcaption><b>DESK</b><span>交互主格 · 正俯视 90° · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 4</span>
+      <span class="act-name">冲刺摔倒</span>
+      <span class="act-note">RUSH 01 — RUSH-04</span>
+    </div>
+    <div class="grid">
+      <figure class="full">
+        <div class="frame">
+          <img src="web/RUSH01.jpg" alt="RUSH 01">
+        </div>
+        <figcaption><b>RUSH 01</b><span>顶部横切大格 · 16:9</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame bolt-l">
+          <img src="web/RUSH02.jpg" alt="RUSH 02">
+        </div>
+        <figcaption><b>RUSH 02</b><span>左下闪电分格 · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame square">
+          <img src="web/RUSH03.jpg" alt="RUSH 03">
+        </div>
+        <figcaption><b>RUSH 03</b><span>右下闪电分格 · 1:1</span></figcaption>
+      </figure>
+      <div class="inset">
+        <figure>
+          <div class="frame">
+            <img src="web/RUSH04.jpg" alt="RUSH-04">
+          </div>
+          <figcaption><b>RUSH-04</b><span>画中画翻面小格 · 4:3 · 2D 赛璐璐</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 4B</span>
+      <span class="act-name">P15 双分镜页</span>
+      <span class="act-note">15-A / 15-B / 15-C</span>
+    </div>
+    <div class="grid">
+      <figure class="c7">
+        <div class="frame slash-l">
+          <img src="web/15A.jpg" alt="15-A">
+        </div>
+        <figcaption><b>15-A</b><span>左斜切漫画框 · 2D 收拾东西</span></figcaption>
+      </figure>
+      <figure class="c7">
+        <div class="frame slash-r">
+          <img src="web/15B.jpg" alt="15-B">
+        </div>
+        <figcaption><b>15-B</b><span>右斜切动作框 · 3D 视频分镜槽</span></figcaption>
+      </figure>
+      <div class="inset">
+        <figure>
+          <div class="frame">
+            <img src="web/15C.jpg" alt="15-C">
+          </div>
+          <figcaption><b>15-C</b><span>画中画翻面小格 · 4:3 · 2D 赛璐璐</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 5</span>
+      <span class="act-name">拾取文件</span>
+      <span class="act-note">PICKUP · 交互主格</span>
+    </div>
+    <div class="grid">
+      <figure class="full">
+        <div class="frame">
+          <img src="web/PICKUP.jpg" alt="PICKUP">
+        </div>
+        <figcaption><b>PICKUP</b><span>交互主格 · 地板俯视 · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="act">
+  <div class="wrap">
+    <div class="act-head">
+      <span class="act-no">ACT 5B</span>
+      <span class="act-name">出门收尾</span>
+      <span class="act-note">FINAL 01 / FINAL 02 / END-A / END-B</span>
+    </div>
+    <div class="grid">
+      <figure class="c7">
+        <div class="frame s-l">
+          <img src="web/FINAL01.jpg" alt="FINAL 01">
+        </div>
+        <figcaption><b>FINAL 01</b><span>左 S 曲线框 · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+      <figure class="c7">
+        <div class="frame s-r">
+          <img src="web/FINAL02.jpg" alt="FINAL 02">
+        </div>
+        <figcaption><b>FINAL 02</b><span>右 S 曲线框 · 16:9 · 3D PBR</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame polaroid">
+          <img src="web/ENDA.jpg" alt="END-A">
+        </div>
+        <figcaption><b>END-A</b><span>拍立得画中画 · 4:3 · 3D PBR</span></figcaption>
+      </figure>
+      <figure class="c6">
+        <div class="frame polaroid">
+          <img src="web/ENDB.jpg" alt="END-B">
+        </div>
+        <figcaption><b>END-B</b><span>拍立得画中画 · 16:9 · 与首屏同机位</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>YUBAI. · Comic Series</span>
+  <span>29 格 / 无字版 / 3D PBR ＋ 2D 赛璐璐</span>
+</footer>
+
+<button class="toggle" id="tg">只看图</button>
+<script>
+  var b=document.body,t=document.getElementById('tg');
+  t.addEventListener('click',function(){
+    b.classList.toggle('textless');
+    t.textContent=b.classList.contains('textless')?'显示格注':'只看图';
+  });
+</script>
+</body>
+</html>

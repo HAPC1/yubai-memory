@@ -1,0 +1,842 @@
+---
+import { educationItems, selfReviewData } from '../data/resume';
+import { skillStickers, cubeFaces } from '../data/skillStickers';
+---
+
+<!-- =========================================================
+     收尾两板块：06 教育背景 + 05 个人评价 & 全页深墨收尾栏
+     - 左栏常驻真·Three.js 滚动驱动 3D 魔方（复用 buildUnifiedCubeRig）：
+       滚入 06 教育背景时 27 块从拆散态重新拼合，滑向 05 个人评价时双层机械拧转归位 YB 闭环
+     - 右栏保持 Aristide Benoist × Kenta Toshikura 无框瑞士排版 + 1px 十字参考线
+     ========================================================= -->
+<div class="rc-closing-wrap" data-rc-closing>
+  <!-- 顶部黄蓝双轨接轨焊点 -->
+  <div class="cl-rail-seam" aria-hidden="true">
+    <span class="seam-stem"><i class="ry"></i><i class="rb"></i></span>
+    <span class="seam-node"></span>
+  </div>
+
+  <!-- 双栏共舞主区：左 34% Sticky 真 3D 魔方舞台 + 右 66% 无框杂志正文流 -->
+  <div class="cl-body-grid">
+    <!-- 左侧 Sticky 真 Three.js 滚动驱动魔方 -->
+    <aside class="cl-cube-rail" aria-label="滚动驱动 3D 魔方闭环舞台">
+      <div class="cl-cube-sticky" data-cl-cube-viewport>
+        <canvas class="cl-cube-canvas" data-cl-cube-canvas></canvas>
+        <div class="cl-cube-hud">
+          <span class="cl-mono" data-cl-cube-status>06 REASSEMBLE · 00%</span>
+          <span class="cl-mono cl-muted">SCROLL DRIVEN 3D</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧无框杂志正文流：06 教育背景 → 05 个人评价 -->
+    <div class="cl-content-col">
+      <!-- 板块二：06 教育背景 -->
+      <section class="cl-section cl-section--edu" id="recruiter-education" data-closing-reveal aria-label="教育背景">
+        <header class="cl-sec-header">
+          <span class="cl-mold-tile is-accent-ink" data-closing-tile data-rendered="false" aria-hidden="true">
+            <canvas class="cl-clay-canvas" data-clay-relief="🎓" data-clay-num="6"></canvas>
+            <span class="cl-tile-color">🎓</span>
+          </span>
+          <div class="cl-head-meta">
+            <span class="cl-mono">06 // EDUCATION</span>
+            <div class="cl-title-line">
+              <h2 class="cl-section-title">教育背景</h2>
+              <span class="cl-kaomoji">( •̀ ω •́ )✧</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="cl-edu-main">
+          {
+            educationItems.map((edu) => (
+              <article class="cl-edu-entry">
+                <div class="cl-edu-top">
+                  <span class="cl-mono cl-muted">{edu.code}</span>
+                  <span class="cl-mono">{edu.period}</span>
+                </div>
+
+                <h3 class="cl-school">{edu.school}</h3>
+
+                <div class="cl-edu-facts">
+                  <span>{edu.major}</span>
+                  <i aria-hidden="true">/</i>
+                  <span>{edu.degree}</span>
+                  <i aria-hidden="true">/</i>
+                  <span>{edu.gpaOrRank}</span>
+                </div>
+
+                <div class="cl-edu-specs">
+                  <div class="cl-spec-col">
+                    <span class="cl-spec-label">CORE COURSES · 主修课程</span>
+                    <div class="cl-course-list">
+                      {edu.courses.map((c) => <span>{c}</span>)}
+                    </div>
+                  </div>
+                  <div class="cl-spec-col">
+                    <span class="cl-spec-label">HONORS &amp; CERTS · 荣誉与证书</span>
+                    <ul class="cl-dash-list">
+                      {edu.honors.map((h) => <li>{h}</li>)}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 板块三：05 个人评价 -->
+      <section class="cl-section cl-section--review" id="recruiter-self-review" data-closing-reveal aria-label="个人评价">
+        <header class="cl-sec-header">
+          <span class="cl-mold-tile is-accent-yellow" data-closing-tile data-rendered="false" aria-hidden="true">
+            <canvas class="cl-clay-canvas" data-clay-relief="✨" data-clay-num="5"></canvas>
+            <span class="cl-tile-color">✨</span>
+          </span>
+          <div class="cl-head-meta">
+            <span class="cl-mono">05 // SELF-REVIEW</span>
+            <div class="cl-title-line">
+              <h2 class="cl-section-title">个人评价</h2>
+              <span class="cl-kaomoji">ヾ(◍°∇°◍)ﾉﾞ</span>
+            </div>
+          </div>
+        </header>
+
+        <blockquote class="cl-quote">
+          <p>{selfReviewData.quote}</p>
+        </blockquote>
+
+        <!-- 纯 1px 十字参考线切分的 2×2 极简特质阵（零卡片框、零阴影） -->
+        <div class="cl-pillars-grid">
+          {
+            selfReviewData.pillars.map((p) => (
+              <article class={`cl-pillar is-accent-${p.accent}`}>
+                <div class="cl-pillar-top">
+                  <span class="cl-mono">{p.code}</span>
+                  <span class="cl-mono cl-muted">{p.en}</span>
+                </div>
+                <h3 class="cl-pillar-title">{p.title}</h3>
+                <p class="cl-pillar-desc">{p.desc}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 全页最终转化收尾栏（深墨极性闭环） -->
+  <footer class="cl-finale-bar">
+    <div class="cl-finale-seam" aria-hidden="true">
+      <span class="fs-y"></span>
+      <span class="fs-b"></span>
+    </div>
+
+    <div class="cl-finale-inner">
+      <div class="cl-finale-copy">
+        <span class="cl-finale-kicker">END OF ARCHIVE · OPEN TO 2026 OPPORTUNITIES</span>
+        <p class="cl-finale-title">感谢完整阅读，期待与你进一步沟通。</p>
+      </div>
+
+      <div class="cl-finale-actions">
+        <button type="button" class="cl-btn cl-btn--primary" data-rc-drawer="contact">
+          联系我 / 简历 PDF ↗
+        </button>
+        <button type="button" class="cl-btn" data-rc-scroll-to="recruiter-top">
+          返回目录顶部 ↑
+        </button>
+        <button type="button" class="cl-btn" data-recruiter-close>
+          ← 返回 STORY 模式
+        </button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<style>
+  .rc-closing-wrap {
+    position: relative;
+    width: 100%;
+    background: #eceef2;
+    border-radius: 0 0 28px 28px;
+    color: #141518;
+    overflow: clip;
+  }
+
+  .cl-mono {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .cl-muted {
+    color: var(--ink-secondary);
+  }
+  .cl-kaomoji {
+    font-family: var(--font-display), 'SmileySans', var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--spine-blue);
+  }
+
+  /* 顶部黄蓝接轨焊点 */
+  .cl-rail-seam {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid rgba(20, 21, 24, 0.14);
+  }
+  .seam-stem {
+    display: flex;
+    gap: 3px;
+    height: 30px;
+    padding: 0 2.5px;
+    background: #141518;
+  }
+  .seam-stem .ry {
+    width: 4px;
+    background: var(--spine-yellow);
+  }
+  .seam-stem .rb {
+    width: 4px;
+    background: var(--spine-blue);
+  }
+  .seam-node {
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    background: var(--spine-yellow);
+    border: 2px solid #141518;
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+
+  /* 双栏共舞主区：左 Sticky 真 3D 魔方 + 右无框正文 */
+  .cl-body-grid {
+    display: grid;
+    grid-template-columns: minmax(290px, 0.42fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 44px);
+    padding: 0 clamp(24px, 4vw, 56px);
+    align-items: stretch;
+  }
+
+  /* 左侧 Sticky 真 Three.js 魔方容器 */
+  .cl-cube-rail {
+    position: relative;
+    border-right: 1px solid rgba(20, 21, 24, 0.12);
+    padding-right: clamp(16px, 2.4vw, 32px);
+  }
+  .cl-cube-sticky {
+    position: sticky;
+    top: 72px;
+    height: min(76dvh, 560px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .cl-cube-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+  .cl-cube-hud {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(20, 21, 24, 0.12);
+    pointer-events: none;
+  }
+
+  /* 右侧正文列 */
+  .cl-content-col {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: clamp(44px, 6vw, 80px);
+  }
+
+  .cl-section {
+    padding: clamp(36px, 5vw, 68px) 0;
+    scroll-margin-top: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .cl-section + .cl-section {
+    border-top: 1px solid rgba(20, 21, 24, 0.16);
+  }
+
+  /* 板块头：白膜方砖 + 标题 + 颜文字 */
+  .cl-sec-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .cl-head-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cl-title-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cl-section-title {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    line-height: 1.15;
+  }
+
+  .cl-mold-tile {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid #141518;
+    border-radius: 10px;
+    background: #e9ebee;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(20, 26, 42, 0.08);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+  }
+  .cl-clay-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 1;
+    transition: opacity 0.42s ease, transform 0.42s ease;
+  }
+  .cl-tile-color {
+    position: relative;
+    z-index: 2;
+    font-size: 1.55rem;
+    line-height: 1;
+    opacity: 0;
+    transform: scale(0.72);
+    transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cl-mold-tile[data-rendered='true'] {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+  .cl-mold-tile[data-rendered='true'].is-accent-yellow {
+    background: var(--spine-yellow);
+  }
+  .cl-mold-tile[data-rendered='true'].is-accent-ink {
+    background: #141518;
+  }
+  .cl-mold-tile[data-rendered='true'] .cl-clay-canvas {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  .cl-mold-tile[data-rendered='true'] .cl-tile-color {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  /* 06 教育背景 */
+  .cl-edu-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .cl-edu-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1.5px solid #141518;
+  }
+  .cl-edu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cl-school {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 2.7vw, 2.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .cl-edu-facts {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+  }
+  .cl-edu-facts i {
+    font-style: normal;
+    color: rgba(20, 21, 24, 0.28);
+  }
+
+  .cl-edu-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 6px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(20, 21, 24, 0.14);
+  }
+  .cl-spec-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cl-spec-label {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+  }
+  .cl-course-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 0.84rem;
+    color: var(--ink-primary);
+  }
+  .cl-course-list span::before {
+    content: '#';
+    color: var(--spine-blue);
+    margin-right: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+  .cl-dash-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+  .cl-dash-list li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .cl-dash-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(20, 21, 24, 0.35);
+  }
+
+  /* 05 个人评价 */
+  .cl-quote {
+    margin: 0;
+    padding-left: 20px;
+    border-left: 3px solid var(--spine-yellow);
+    box-shadow: -3px 0 0 var(--spine-blue);
+  }
+  .cl-quote p {
+    font-family: var(--font-zh);
+    font-size: clamp(1.16rem, 1.85vw, 1.52rem);
+    line-height: 1.6;
+    color: #141518;
+    max-width: 38ch;
+  }
+
+  .cl-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid rgba(20, 21, 24, 0.16);
+    border-bottom: 1px solid rgba(20, 21, 24, 0.16);
+  }
+  .cl-pillar {
+    padding: clamp(20px, 2.8vw, 30px) clamp(16px, 2.4vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid rgba(20, 21, 24, 0.14);
+  }
+  .cl-pillar:nth-child(1),
+  .cl-pillar:nth-child(2) {
+    border-top: 0;
+  }
+  .cl-pillar:nth-child(odd) {
+    border-right: 1px solid rgba(20, 21, 24, 0.14);
+    padding-left: 0;
+  }
+  .cl-pillar:nth-child(even) {
+    padding-right: 0;
+  }
+  .cl-pillar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cl-pillar-title {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: clamp(1.18rem, 1.6vw, 1.44rem);
+    color: #141518;
+  }
+  .cl-pillar.is-accent-yellow .cl-pillar-top .cl-mono:first-child {
+    color: #9b7d14;
+  }
+  .cl-pillar.is-accent-blue .cl-pillar-top .cl-mono:first-child {
+    color: var(--spine-blue);
+  }
+  .cl-pillar-desc {
+    font-size: 0.85rem;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+  }
+
+  /* 全页最终转化收尾栏 */
+  .cl-finale-bar {
+    position: relative;
+    background: #141518;
+    color: #f7f8fa;
+  }
+  .cl-finale-seam {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 4px;
+  }
+  .cl-finale-seam .fs-y {
+    background: var(--spine-yellow);
+  }
+  .cl-finale-seam .fs-b {
+    background: var(--spine-blue);
+  }
+  .cl-finale-inner {
+    padding: clamp(28px, 3.6vw, 44px) clamp(24px, 4.5vw, 60px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .cl-finale-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--spine-yellow);
+  }
+  .cl-finale-title {
+    margin-top: 6px;
+    font-family: var(--font-zh);
+    font-size: clamp(1.1rem, 1.6vw, 1.42rem);
+    color: #f7f8fa;
+  }
+  .cl-finale-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cl-btn {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    background: transparent;
+    color: #f7f8fa;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .cl-btn:hover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+  }
+  .cl-btn--primary {
+    background: var(--spine-yellow);
+    border-color: var(--spine-yellow);
+    color: #141518;
+  }
+  .cl-btn--primary:hover {
+    background: #ebd066;
+    border-color: #ebd066;
+    color: #141518;
+  }
+
+  @media (max-width: 920px) {
+    .cl-body-grid {
+      grid-template-columns: 1fr;
+    }
+    .cl-cube-rail {
+      border-right: 0;
+      border-bottom: 1px solid rgba(20, 21, 24, 0.12);
+      padding-right: 0;
+      padding-bottom: 12px;
+    }
+    .cl-cube-sticky {
+      position: relative;
+      top: auto;
+      height: 300px;
+    }
+    .cl-edu-specs,
+    .cl-pillars-grid {
+      grid-template-columns: 1fr;
+    }
+    .cl-pillar:nth-child(odd) {
+      border-right: 0;
+      padding-left: 0;
+    }
+    .cl-pillar:nth-child(even) {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .cl-pillar:nth-child(2) {
+      border-top: 1px solid rgba(20, 21, 24, 0.14);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cl-mold-tile,
+    .cl-clay-canvas,
+    .cl-tile-color {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script define:vars={{ skillStickersData: skillStickers, cubeFacesData: cubeFaces }}>
+  window.__YUBAI_CLOSING_CUBE_DATA__ = {
+    skillStickers: skillStickersData,
+    cubeFaces: cubeFacesData,
+  };
+</script>
+
+<script>
+  import * as THREE from 'three';
+  import { buildUnifiedCubeRig, type TwistableCubeRig } from '../scripts/cubeFactory';
+  import { paintClayReliefCanvas } from '../scripts/clayRelief';
+
+  const closing = document.querySelector<HTMLElement>('[data-rc-closing]');
+  if (closing) {
+    // 1. 绘制白膜浮雕方砖 + 滚入显影
+    closing.querySelectorAll<HTMLCanvasElement>('[data-clay-relief]').forEach((canvas) => {
+      paintClayReliefCanvas(canvas, canvas.dataset.clayRelief || '✨', {
+        size: 144,
+        indexLabel: canvas.dataset.clayNum || '',
+        glyphScale: 0.62,
+      });
+    });
+
+    const recruiterScroll = closing.closest<HTMLElement>('[data-recruiter-scroll]');
+    const isStandalone = Boolean(closing.closest('.recruiter.is-standalone'));
+    const scroller: HTMLElement | Window = !isStandalone && recruiterScroll ? recruiterScroll : window;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const tileIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target
+            .querySelectorAll<HTMLElement>('[data-closing-tile]')
+            .forEach((tile) => tile.setAttribute('data-rendered', entry.isIntersecting ? 'true' : 'false'));
+        });
+      },
+      { root: !isStandalone && recruiterScroll ? recruiterScroll : null, threshold: 0.22 }
+    );
+    closing.querySelectorAll<HTMLElement>('[data-closing-reveal]').forEach((sec) => tileIo.observe(sec));
+
+    // 2. 真·Three.js 滚动驱动 3D 魔方（复用 buildUnifiedCubeRig，离屏自动休眠零额外 GPU 占用）
+    const viewportEl = closing.querySelector<HTMLElement>('[data-cl-cube-viewport]');
+    const canvasEl = closing.querySelector<HTMLCanvasElement>('[data-cl-cube-canvas]');
+    const statusEl = closing.querySelector<HTMLElement>('[data-cl-cube-status]');
+    const dataPack = (window as any).__YUBAI_CLOSING_CUBE_DATA__;
+
+    if (viewportEl && canvasEl && dataPack) {
+      let renderer: THREE.WebGLRenderer | null = null;
+      let scene: THREE.Scene | null = null;
+      let camera: THREE.PerspectiveCamera | null = null;
+      let rig: TwistableCubeRig | null = null;
+      let shadowPlane: THREE.Mesh | null = null;
+
+      let inView = false;
+      let rafId = 0;
+      let targetP = 0;
+      let currentP = 0;
+      let mouseX = 0;
+      let mouseY = 0;
+
+      const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+      const smoothstep = (e0: number, e1: number, x: number) => {
+        const t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      };
+      const easeOutBack = (t: number) => {
+        const c1 = 1.45;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      };
+
+      function initThree() {
+        if (renderer) return;
+        renderer = new THREE.WebGLRenderer({ canvas: canvasEl!, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);
+        camera.position.set(0, 0.25, 8.2);
+        camera.lookAt(0, 0, 0);
+
+        const hemi = new THREE.HemisphereLight('#ffffff', '#c8d1e0', 1.38);
+        const key = new THREE.DirectionalLight('#fff8eb', 1.55);
+        key.position.set(4.5, 6.5, 6.2);
+        const rim = new THREE.DirectionalLight('#6b95d6', 1.0);
+        rim.position.set(-5.2, 2.2, -4.5);
+        scene.add(hemi, key, rim);
+
+        rig = buildUnifiedCubeRig(renderer, dataPack.skillStickers, dataPack.cubeFaces);
+        scene.add(rig.cubeRoot);
+
+        // 柔和接触影
+        const sc = document.createElement('canvas');
+        sc.width = 192;
+        sc.height = 192;
+        const sctx = sc.getContext('2d')!;
+        const sg = sctx.createRadialGradient(96, 96, 10, 96, 96, 88);
+        sg.addColorStop(0, 'rgba(20, 26, 42, 0.22)');
+        sg.addColorStop(0.55, 'rgba(20, 26, 42, 0.07)');
+        sg.addColorStop(1, 'rgba(20, 26, 42, 0)');
+        sctx.fillStyle = sg;
+        sctx.fillRect(0, 0, 192, 192);
+        const shadowMat = new THREE.MeshBasicMaterial({
+          map: new THREE.CanvasTexture(sc),
+          transparent: true,
+          depthWrite: false,
+          opacity: 0.85,
+        });
+        shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.35), shadowMat);
+        shadowPlane.position.set(0, -2.05, -0.4);
+        scene.add(shadowPlane);
+
+        resize();
+      }
+
+      function resize() {
+        if (!renderer || !camera || !viewportEl) return;
+        const w = Math.max(1, viewportEl.clientWidth);
+        const h = Math.max(1, viewportEl.clientHeight);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+
+      function readProgress() {
+        const bodyEl = closing!.querySelector<HTMLElement>('.cl-body-grid');
+        if (!bodyEl) return;
+        const rect = bodyEl.getBoundingClientRect();
+        const vpH = !isStandalone && recruiterScroll ? recruiterScroll.clientHeight : window.innerHeight;
+        const vpTop = !isStandalone && recruiterScroll ? recruiterScroll.getBoundingClientRect().top : 0;
+        const start = vpTop + vpH * 0.72;
+        const total = Math.max(1, rect.height + vpH * 0.35);
+        targetP = clamp01((start - rect.top) / total);
+      }
+
+      function renderLoop() {
+        if (!inView || !renderer || !scene || !camera || !rig) {
+          rafId = 0;
+          return;
+        }
+        rafId = requestAnimationFrame(renderLoop);
+        readProgress();
+
+        currentP = reduced ? targetP : currentP + (targetP - currentP) * 0.1;
+        const t = performance.now() * 0.001;
+
+        // 1. 滚入 06 教育背景（0 → 0.38）：27 块魔方重新聚合归位
+        const reassembleP = reduced ? 1 : smoothstep(0.0, 0.38, currentP);
+        rig.cubieRecords.forEach((rec) => {
+          const local = clamp01((reassembleP - rec.staggerStart * 0.65) / Math.max(0.15, 1 - rec.staggerStart * 0.65));
+          const eased = local >= 1 ? 1 : easeOutBack(local);
+          // 从微散裂的悬浮阵重新归位成完整魔方
+          const sx = rec.targetLocalPos.x * 2.15;
+          const sy = rec.targetLocalPos.y + rec.gy * 1.15 - 1.4;
+          const sz = rec.targetLocalPos.z * 2.15;
+          rec.group.position.set(
+            sx + (rec.targetLocalPos.x - sx) * eased,
+            sy + (rec.targetLocalPos.y - sy) * eased,
+            sz + (rec.targetLocalPos.z - sz) * eased
+          );
+          const inv = 1 - local;
+          rec.group.rotation.set(rec.startRot.x * 0.35 * inv, rec.startRot.y * 0.35 * inv, rec.startRot.z * 0.25 * inv);
+          rec.group.scale.setScalar(0.75 + 0.25 * local);
+        });
+
+        // 2. 06 教育 → 05 个人评价（0.38 → 1.0）：随滚轮机械双层拧转并优雅旋至 YB 闭环正面
+        const reviewP = smoothstep(0.36, 0.88, currentP);
+        const twist = Math.sin(reviewP * Math.PI) * (Math.PI * 0.5);
+        rig.layerTop.rotation.y = twist;
+        rig.layerMid.rotation.y = twist * 0.16;
+        rig.layerBot.rotation.y = -twist;
+
+        const baseRotY = -0.65 + currentP * (Math.PI * 1.35);
+        const baseRotX = 0.24 - Math.sin(reviewP * Math.PI) * 0.14;
+        const bob = reduced ? 0 : Math.sin(t * 1.4) * 0.06;
+
+        rig.cubeRoot.position.set(0, bob, 0);
+        rig.cubeRoot.rotation.set(baseRotX + mouseY * 0.35, baseRotY + mouseX * 0.5, 0);
+        rig.cubeRoot.scale.setScalar(window.innerWidth <= 920 ? 0.84 : 0.92);
+
+        if (statusEl) {
+          if (currentP < 0.42) {
+            statusEl.textContent = `06 EDU · REASSEMBLE ${String(Math.round(reassembleP * 100)).padStart(2, '0')}%`;
+          } else {
+            statusEl.textContent = `05 REVIEW · CUBE CLOSED ${String(Math.round(reviewP * 100)).padStart(2, '0')}%`;
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      viewportEl.addEventListener('pointermove', (e) => {
+        const r = viewportEl.getBoundingClientRect();
+        mouseX = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 1.2;
+        mouseY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 0.9;
+      });
+      viewportEl.addEventListener('pointerleave', () => {
+        mouseX = 0;
+        mouseY = 0;
+      });
+
+      const cubeIo = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((entry) => entry.isIntersecting);
+          if (inView) {
+            initThree();
+            resize();
+            readProgress();
+            if (!rafId) rafId = requestAnimationFrame(renderLoop);
+          } else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        },
+        { root: !isStandalone && recruiterScroll ? recruiterScroll : null, rootMargin: '140px 0px' }
+      );
+      cubeIo.observe(closing);
+
+      scroller.addEventListener('scroll', readProgress, { passive: true });
+      window.addEventListener('resize', resize, { passive: true });
+    }
+  }
+</script>

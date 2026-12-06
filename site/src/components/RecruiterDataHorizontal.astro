@@ -1,0 +1,1708 @@
+---
+import {
+  surveyData,
+  sqlData,
+  spssData,
+  pbiData,
+  chaosBridgeData,
+} from '../data/dataShowcase';
+
+const initialSlice = pbiData.slices[0];
+
+const dataChapters = [
+  { num: '01', label: '序幕 · 假设与样本', ratio: 0 },
+  { num: '02', label: '清洗 · 问卷 × SQL', ratio: 0.38 },
+  { num: '03', label: '验证 · SPSS × BI', ratio: 0.78 },
+  { num: '04', label: '秩序 · 混沌过滤', ratio: 0.98 },
+];
+
+// The Pudding 风格 40 枚比例点阵（36 枚有效薄荷绿 + 4 枚剔除噪点）
+const sampleDots = Array.from({ length: 40 }, (_, i) => ({
+  idx: i,
+  valid: i < 36,
+}));
+---
+
+<!-- =========================================================
+     STAGE 02.5 · 数据魔方 → 深墨 AI 横向滚动数据叙事页
+     参考：pudding.cool 数据新闻视觉散文（暖报纸白底 + 点阵比例 + 手绘批注箭头 + 交互切片）
+     与 Stage 01.5 创意横向画廊形成「感性画册 vs 理性实验室」双镜面
+     ========================================================= -->
+<div
+  class="cj-stage cj-stage--dhscroll"
+  data-cj-stage="4"
+  id="cj-stage-dhscroll"
+  aria-label="数据魔方与 AI 章节之间的横向滚动数据叙事"
+>
+  <div class="dh-sticky" data-dh-sticky>
+    <!-- 顶部报刊式眉标 -->
+    <div class="dh-top-meta" aria-hidden="true">
+      <span>02.5 · VISUAL DATA ESSAY / THE PUDDING PARADIGM</span>
+      <span>VERTICAL SCROLL → DATA PIPELINE →</span>
+    </div>
+
+    <div class="dh-viewport" data-dh-viewport>
+      <div class="dh-track" data-dh-track data-data-lab>
+        <!-- 贯通数据横卷的黄蓝双轨数据脊线（走纯白走廊，绝不压文字） -->
+        <svg class="dh-spine-svg" data-dh-spine-svg aria-hidden="true">
+          <path class="dh-spine-ghost" data-dh-spine="ghost" fill="none" />
+          <path class="dh-spine-yellow" data-dh-spine="yellow" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="dh-spine-blue" data-dh-spine="blue" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <g data-dh-spine-nodes></g>
+          <circle class="dh-spine-tip is-yellow" data-dh-spine-tip="yellow" r="4.5" cx="-20" cy="-20" />
+          <circle class="dh-spine-tip is-blue" data-dh-spine-tip="blue" r="4.5" cx="-20" cy="-20" />
+        </svg>
+
+        <!-- =================================================
+             DATA SPREAD 01 · The Pudding 视觉散文开场 + 薄荷数据魔方槽
+             ================================================= -->
+        <article class="dh-spread dh-spread--1" data-dh-spread="0">
+          <!-- 左侧：承接统一 WebGL 3D 数据魔方（FACE 03 · DAT） -->
+          <div class="dh-cube-slot" data-dh-cube-slot>
+            <div class="dh-cube-top">
+              <span class="dh-badge is-mint">02 / DATA CUBE</span>
+              <span class="dh-mono-mint">FACE 03 · DAT → ESSAY</span>
+            </div>
+            <div class="dh-cube-mid" aria-hidden="true">
+              <span class="dh-crosshair"></span>
+            </div>
+            <div class="dh-cube-foot">
+              <p class="dh-cube-title">数据魔方展开</p>
+              <span class="dh-cube-hint">继续向下滚动 · 横向拆解四步分析闭环 →</span>
+            </div>
+          </div>
+
+          <!-- 右侧：The Pudding 式裸排视觉散文导语 + 3 枚大号等宽数字 -->
+          <div class="dh-s1-essay">
+            <div class="dh-eyebrow">
+              <span class="dh-rule"></span>
+              <span>VISUAL ESSAY · PLACEHOLDER CASE 02</span>
+            </div>
+            <h3 class="dh-hero-headline">
+              <em>864</em> 份有效样本，如何把一条视觉直觉变成可验证的 <strong>+24.1%</strong> 转化增长？
+            </h3>
+            <p class="dh-essay-lead">
+              在 The Pudding 式的数据叙事里，结论从不凭空抛出。下面这卷横向实验台，按「问卷星采集 → SQL 清洗 → SPSS 检验 → Power BI 切片」四步，把杂乱原始日志逐步蒸馏为可执行策略。
+            </p>
+
+            <div class="dh-hero-stats">
+              <div class="dh-hstat">
+                <span class="dh-hstat-k">VALID SAMPLE</span>
+                <strong>864</strong>
+                <small>有效回收率 91.3%</small>
+              </div>
+              <div class="dh-hstat">
+                <span class="dh-hstat-k">CRONBACH'S α</span>
+                <strong>0.892</strong>
+                <small>信度校验显著通过</small>
+              </div>
+              <div class="dh-hstat">
+                <span class="dh-hstat-k">TOP CHANNEL LIFT</span>
+                <strong class="is-mint">+24.1%</strong>
+                <small>小红书首屏改版后</small>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================
+             DATA SPREAD 02 · STEP 01 问卷星（点阵比例漏斗） × STEP 02 SQL（可运行清洗）
+             ================================================= -->
+        <article class="dh-spread dh-spread--2" data-dh-spread="1">
+          <!-- 左：The Pudding 风格 40 点比例阵 + 3 级清洗漏斗 -->
+          <div class="dh-s2-survey" data-dh-anim-survey>
+            <div class="dh-eyebrow">
+              <span class="dh-rule is-mint"></span>
+              <span>STEP 01 · 问卷星 / 样本清洗与效度</span>
+            </div>
+            <h4 class="dh-spread-title">先剔除 8.7% 噪声，统计底座才成立</h4>
+
+            <!-- 40 枚比例点阵（每点 ≈ 24 份样本，随滚动波浪亮起并剔除红点） -->
+            <div class="dh-dot-block">
+              <div class="dh-dot-grid" aria-label="36 枚有效样本点与 4 枚剔除噪声点">
+                {
+                  sampleDots.map((d) => (
+                    <span
+                      class:list={['dh-dot', d.valid ? 'is-valid' : 'is-noise']}
+                      data-dh-dot={d.idx}
+                      data-dh-dot-valid={d.valid ? '1' : '0'}
+                    />
+                  ))
+                }
+              </div>
+              <div class="dh-dot-legend">
+                <span><i class="is-valid"></i>有效样本 864 份（91.3%）</span>
+                <span><i class="is-noise"></i>剔除异常 / &lt;45s 作答 82 份（8.7%）</span>
+              </div>
+            </div>
+
+            <div class="dh-funnel">
+              {
+                surveyData.funnel.map((step, i) => (
+                  <div class="dh-funnel-row">
+                    <div class="dh-funnel-meta">
+                      <span>{step.label}</span>
+                      <strong>
+                        <span data-dh-funnel-count={step.count}>{step.count.toLocaleString()}</span>{' '}
+                        <em>({step.pct}%)</em>
+                      </strong>
+                    </div>
+                    <div class="dh-bar-track">
+                      <div
+                        class:list={['dh-bar-fill', { 'is-mint': i === 2 }]}
+                        style={`width: ${step.pct}%`}
+                        data-dh-funnel-bar={i}
+                      />
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+
+            <div class="dh-mini-metrics" data-dh-survey-metrics>
+              {
+                surveyData.metrics.map((m) => (
+                  <div>
+                    <span class="dh-mm-k">{m.label}</span>
+                    <strong class="dh-mm-v">{m.value}</strong>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- 右：舒展可交互 SQL 终端（慢速液态 RUN QUERY ▶） -->
+          <div class="dh-s2-sql">
+            <div class="dh-eyebrow">
+              <span class="dh-rule"></span>
+              <span>STEP 02 · SQL / 窗口去重与渠道聚合</span>
+            </div>
+            <h4 class="dh-spread-title">一行窗口函数，把脏日志折叠为决策表</h4>
+
+            <div class="dh-sql-terminal">
+              <div class="dh-sql-bar">
+                <span class="dh-sql-file">clean_retention_cohort.sql</span>
+                <button type="button" class="dh-run-btn" data-dl-sql-run>
+                  <span class="dh-run-fill" aria-hidden="true"></span>
+                  <span class="dh-run-label" data-dl-sql-label>RUN QUERY ▶</span>
+                </button>
+              </div>
+              <pre class="dh-code"><code>{sqlData.queryLines.join('\n')}</code></pre>
+            </div>
+
+            <div class="dh-sql-result">
+              <div class="dh-res-head">
+                <span data-dl-sql-status>RAW INPUT · 原始采集日志（含异常时长与重复提交）</span>
+                <span class="dh-res-meta" data-dl-sql-meta>点击上方 RUN QUERY 执行清洗</span>
+              </div>
+
+              <div class="dh-raw-list" data-dl-sql-raw>
+                {
+                  sqlData.rawRows.map((row) => (
+                    <div class:list={['dh-raw-row', { 'is-drop': row.status === 'drop' }]}>
+                      <span class="dh-mono">{row.id}</span>
+                      <span>{row.channel}</span>
+                      <span class="dh-mono">{row.dur}</span>
+                      <span class="dh-flag">{row.flag}</span>
+                    </div>
+                  ))
+                }
+              </div>
+
+              <div class="dh-clean-list" data-dl-sql-clean hidden>
+                <div class="dh-clean-row is-head">
+                  <span>渠道分组</span>
+                  <span>有效样本</span>
+                  <span>平均停留</span>
+                  <span>转化率</span>
+                  <span>均值差</span>
+                </div>
+                {
+                  sqlData.cleanRows.map((row) => (
+                    <div class="dh-clean-row">
+                      <strong>{row.channel}</strong>
+                      <span class="dh-mono">{row.nValid}</span>
+                      <span class="dh-mono">{row.avgStay}</span>
+                      <strong class="dh-mono is-mint">{row.cvr}</strong>
+                      <span class:list={['dh-mono', row.lift.startsWith('+') ? 'is-pos' : 'is-neg']}>
+                        {row.lift}
+                      </span>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================
+             DATA SPREAD 03 · STEP 03 SPSS（相关矩阵） × STEP 04 Power BI（带手绘批注 SVG 图）
+             ================================================= -->
+        <article class="dh-spread dh-spread--3" data-dh-spread="2">
+          <!-- 左：Accurat + The Pudding 风格裸排 4×4 皮尔逊相关矩阵 -->
+          <div class="dh-s3-spss">
+            <div class="dh-eyebrow">
+              <span class="dh-rule is-mint"></span>
+              <span>STEP 03 · SPSS / 相关性与显著性检验</span>
+            </div>
+            <h4 class="dh-spread-title">哪个因子真正驱动了最终转化？</h4>
+
+            <div class="dh-matrix" role="grid" aria-label="皮尔逊相关系数矩阵">
+              <div class="dh-m-corner">r 值</div>
+              {spssData.vars.map((v) => <div class="dh-m-col">{v}</div>)}
+
+              {
+                spssData.matrix.map((row, ri) => (
+                  <>
+                    <div class="dh-m-row">{spssData.vars[ri]}</div>
+                    {row.map((val, ci) => {
+                      const isDiag = ri === ci;
+                      const key = ri < ci ? `${ri}-${ci}` : `${ci}-${ri}`;
+                      const alpha = isDiag ? 0.06 : Math.min(0.84, Math.max(0.14, (val - 0.25) * 1.15));
+                      return (
+                        <button
+                          type="button"
+                          class:list={['dh-m-cell', { 'is-diag': isDiag, 'is-selected': ri === 2 && ci === 3 }]}
+                          style={isDiag ? undefined : `background: rgba(36, 196, 154, ${alpha.toFixed(2)});`}
+                          disabled={isDiag}
+                          data-dl-spss-cell={key}
+                          aria-label={`${spssData.vars[ri]} 与 ${spssData.vars[ci]} 相关系数 ${val.toFixed(2)}`}
+                        >
+                          {val.toFixed(2)}
+                        </button>
+                      );
+                    })}
+                  </>
+                ))
+              }
+            </div>
+
+            <div class="dh-spss-callout">
+              <span class="dh-callout-k">LIVE SIGNIFICANCE READOUT</span>
+              <p class="dh-callout-body" data-dl-spss-text>{spssData.insights['2-3']}</p>
+            </div>
+          </div>
+
+          <!-- 右：The Pudding 风格手绘批注 SVG 柱线图 + Power BI 渠道切片器 -->
+          <div class="dh-s3-pbi" data-dh-anim-pbi>
+            <div class="dh-pbi-header">
+              <div>
+                <div class="dh-eyebrow">
+                  <span class="dh-rule"></span>
+                  <span>STEP 04 · POWER BI / 渠道切片与拐点复盘</span>
+                </div>
+                <h4 class="dh-spread-title">第 3 周上线分镜首屏后的转化跃升</h4>
+              </div>
+
+              <div class="dh-slicers" role="group" aria-label="Power BI 渠道切片器">
+                {
+                  pbiData.slices.map((s, idx) => (
+                    <button
+                      type="button"
+                      class:list={['dh-slicer', { 'is-active': idx === 0 }]}
+                      data-dl-slice={s.id}
+                    >
+                      {s.label}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="dh-pbi-kpi-row" data-dh-pbi-kpi>
+              <strong class="dh-kpi-num" data-dl-pbi-metric>{initialSlice.headlineMetric}</strong>
+              <span class="dh-kpi-delta" data-dl-pbi-delta>{initialSlice.delta}</span>
+              <span class="dh-kpi-sub" data-dl-pbi-sub>{initialSlice.subMetric}</span>
+            </div>
+
+            <div class="dh-chart-stage">
+              <svg class="dh-svg" viewBox="0 0 420 156" aria-label="6 周转化率与留存趋势图">
+                <line x1="18" y1="30" x2="402" y2="30" class="dh-gridline" />
+                <line x1="18" y1="76" x2="402" y2="76" class="dh-gridline" />
+                <line x1="18" y1="122" x2="402" y2="122" class="dh-gridline" />
+
+                <!-- The Pudding 风格手绘弯箭头批注：避开文字，指向 W3 拐点 -->
+                <g class="dh-anno" data-dh-pbi-anno aria-hidden="true">
+                  <text x="18" y="18" class="dh-anno-txt">W3 上线分镜首屏 · 拐点出现</text>
+                  <path d="M 164 16 Q 190 16, 200 46" fill="none" stroke="#141518" stroke-width="1.3" stroke-dasharray="3 3" />
+                  <path d="M 195 43 L 200.5 48 L 203 41" fill="none" stroke="#141518" stroke-width="1.3" stroke-linecap="round" />
+                </g>
+
+                {
+                  pbiData.weeks.map((wk, idx) => {
+                    const x = 36 + idx * 62;
+                    const val = initialSlice.bars[idx];
+                    const h = (val / 100) * 90;
+                    const y = 122 - h;
+                    return (
+                      <g>
+                        <rect
+                          x={x}
+                          y={y}
+                          width="28"
+                          height={h}
+                          rx="4"
+                          class:list={['dh-chart-bar', { 'is-highlight': idx >= 3 }]}
+                          data-dl-bar={idx}
+                        />
+                        <text x={x + 14} y="142" text-anchor="middle" class="dh-axis-txt">{wk}</text>
+                      </g>
+                    );
+                  })
+                }
+
+                <path
+                  class="dh-trend-line"
+                  data-dl-trend-line
+                  fill="none"
+                  d={initialSlice.trend
+                    .map((v, i) => `${i === 0 ? 'M' : 'L'} ${50 + i * 62} ${(122 - (v / 100) * 90).toFixed(1)}`)
+                    .join(' ')}
+                />
+                {
+                  initialSlice.trend.map((v, idx) => (
+                    <circle
+                      cx={50 + idx * 62}
+                      cy={122 - (v / 100) * 90}
+                      r="4"
+                      class="dh-trend-dot"
+                      data-dl-dot={idx}
+                    />
+                  ))
+                }
+              </svg>
+            </div>
+
+            <p class="dh-pbi-conclusion" data-dl-pbi-conclusion>{initialSlice.conclusion}</p>
+          </div>
+        </article>
+
+        <!-- =================================================
+             DATA SPREAD 04 · 全宽「混沌 → 秩序」黄蓝双线滑杆 + 收束导入深墨 AI
+             ================================================= -->
+        <article class="dh-spread dh-spread--4" data-dh-spread="3">
+          <div class="dh-s4-lab">
+            <div class="dh-s4-lab-head">
+              <div class="dh-eyebrow">
+                <span class="dh-rule is-mint"></span>
+                <span>FINAL DEMO · {chaosBridgeData.kicker}</span>
+              </div>
+              <span class="dh-chaos-pct" data-dl-chaos-pct>ORDER · 48%</span>
+            </div>
+
+            <div class="dh-chaos-stage" data-dl-chaos-stage>
+              <!-- 底层（右侧露出）：秩序洞察 -->
+              <div class="dh-order-layer">
+                <span class="dh-layer-badge is-order">ORDER · 收敛后的可执行归因 TOP 3</span>
+                <div class="dh-order-list">
+                  {
+                    chaosBridgeData.orderedInsights.map((item) => (
+                      <div class="dh-order-row">
+                        <span class="dh-mono">{item.rank}</span>
+                        <span class="dh-order-label">{item.label}</span>
+                        <div class="dh-order-track">
+                          <i style={`width: ${item.pct}%`} />
+                        </div>
+                        <strong class="dh-order-impact">{item.impact}</strong>
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <!-- 顶层（左侧露出，随黄蓝双线裁切）：混沌未清洗数据 -->
+              <div class="dh-raw-layer" data-dl-chaos-mask style="clip-path: inset(0 48% 0 0);">
+                <span class="dh-layer-badge is-raw">CHAOS · 原始未清洗评论与埋点碎片</span>
+                {
+                  chaosBridgeData.rawFragments.map((frag) => (
+                    <span
+                      class="dh-frag"
+                      style={`left: ${frag.x}%; top: ${frag.y}%; transform: rotate(${frag.rot}deg);`}
+                    >
+                      {frag.text}
+                    </span>
+                  ))
+                }
+              </div>
+
+              <!-- 黄蓝双线拖拽分隔线 -->
+              <div class="dh-divider" data-dl-chaos-divider style="left: 52%;" aria-hidden="true">
+                <span class="dh-div-line is-y"></span>
+                <span class="dh-div-line is-b"></span>
+                <span class="dh-div-knob">⇆</span>
+              </div>
+
+              <input
+                type="range"
+                min="8"
+                max="92"
+                value="52"
+                class="dh-chaos-range"
+                data-dl-chaos-range
+                aria-label="拖动黄蓝双线滑杆对比原始混沌数据与清洗后洞察"
+              />
+            </div>
+          </div>
+
+          <div class="dh-s4-closing">
+            <div class="dh-eyebrow">
+              <span class="dh-rule"></span>
+              <span>NEXT CHAPTER · 03</span>
+            </div>
+            <h4 class="dh-closing-title">当数据校准了方向，下一步交给 AI 放大产能 →</h4>
+            <p class="dh-essay-lead">
+              继续向下滚动，黄蓝双线将潜入深墨极性空间，翻开魔方的 AI 与新媒体双翼。
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 底部横向章节进度条 -->
+    <footer class="dh-rail">
+      <div class="dh-rail-chapters" role="navigation" aria-label="数据叙事章节">
+        {
+          dataChapters.map((ch, idx) => (
+            <button
+              type="button"
+              class:list={['dh-ch-btn', { 'is-active': idx === 0 }]}
+              data-dh-jump={ch.ratio}
+              data-dh-ch={idx}
+            >
+              <span class="dh-ch-num">{ch.num}</span>
+              <span class="dh-ch-label">{ch.label}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="dh-rail-track" aria-hidden="true">
+        <div class="dh-rail-fill" data-dh-bar></div>
+      </div>
+      <span class="dh-rail-pct" data-dh-pct>00%</span>
+    </footer>
+  </div>
+</div>
+
+<script define:vars={{ spssInsights: spssData.insights, pbiSlices: pbiData.slices, sqlMeta: sqlData.meta }}>
+  window.__RC_DATA_LAB__ = { spssInsights, pbiSlices, sqlMeta };
+</script>
+
+<script>
+  import gsap from 'gsap';
+
+  const labRoot = document.querySelector<HTMLElement>('[data-data-lab]');
+  if (labRoot) {
+    const cfg = (window as any).__RC_DATA_LAB__ || {};
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pulseCube = (dir = 1) => {
+      window.dispatchEvent(new CustomEvent('yb-data-tool-pulse', { detail: { dir } }));
+    };
+
+    // 1. SQL 慢速液态 RUN QUERY ▶ 交互
+    const sqlBtn = labRoot.querySelector<HTMLButtonElement>('[data-dl-sql-run]');
+    const sqlFill = sqlBtn?.querySelector<HTMLElement>('.dh-run-fill');
+    const sqlLabel = labRoot.querySelector<HTMLElement>('[data-dl-sql-label]');
+    const sqlRaw = labRoot.querySelector<HTMLElement>('[data-dl-sql-raw]');
+    const sqlClean = labRoot.querySelector<HTMLElement>('[data-dl-sql-clean]');
+    const sqlStatus = labRoot.querySelector<HTMLElement>('[data-dl-sql-status]');
+    const sqlMetaEl = labRoot.querySelector<HTMLElement>('[data-dl-sql-meta]');
+    let sqlExecuted = false;
+
+    if (sqlBtn && sqlFill && !reduced) {
+      sqlBtn.addEventListener('mouseenter', (e: MouseEvent) => {
+        sqlBtn.classList.add('is-hovered');
+        const r = sqlBtn.getBoundingClientRect();
+        const bias = r.width > 0 ? ((e.clientX - r.left) / r.width - 0.5) * 14 : 0;
+        gsap.killTweensOf(sqlFill);
+        gsap.fromTo(
+          sqlFill,
+          { top: '108%', x: bias, rotation: bias * 0.4 },
+          { top: '-58%', x: 0, rotation: 0, duration: 0.96, ease: 'power2.inOut' }
+        );
+      });
+      sqlBtn.addEventListener('mouseleave', () => {
+        sqlBtn.classList.remove('is-hovered');
+        gsap.killTweensOf(sqlFill);
+        gsap.to(sqlFill, { top: '-245%', rotation: -8, duration: 0.8, ease: 'power2.inOut' });
+      });
+    }
+
+    sqlBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sqlExecuted = !sqlExecuted;
+      if (sqlRaw) sqlRaw.hidden = sqlExecuted;
+      if (sqlClean) {
+        sqlClean.hidden = !sqlExecuted;
+        if (sqlExecuted && !reduced) {
+          gsap.fromTo(
+            sqlClean.querySelectorAll('.dh-clean-row'),
+            { opacity: 0, y: 6 },
+            { opacity: 1, y: 0, stagger: 0.06, duration: 0.34, ease: 'power2.out' }
+          );
+        }
+      }
+      if (sqlLabel) sqlLabel.textContent = sqlExecuted ? 'RESET RAW ↺' : 'RUN QUERY ▶';
+      if (sqlStatus) {
+        sqlStatus.textContent = sqlExecuted
+          ? 'CLEAN RESULT · 去重并过滤异常样本后的渠道转化聚合'
+          : 'RAW INPUT · 原始采集日志（含异常时长与重复提交）';
+      }
+      if (sqlMetaEl) sqlMetaEl.textContent = sqlExecuted ? cfg.sqlMeta || '14ms · 864 rows' : '点击上方 RUN QUERY 执行清洗';
+      pulseCube(1);
+    });
+
+    // 2. SPSS 相关系数矩阵交互
+    const spssCells = labRoot.querySelectorAll<HTMLButtonElement>('[data-dl-spss-cell]');
+    const spssText = labRoot.querySelector<HTMLElement>('[data-dl-spss-text]');
+    const selectSpss = (cell: HTMLButtonElement) => {
+      const key = cell.dataset.dlSpssCell || '';
+      spssCells.forEach((c) => c.classList.toggle('is-selected', c.dataset.dlSpssCell === key));
+      if (spssText && cfg.spssInsights?.[key]) {
+        spssText.textContent = cfg.spssInsights[key];
+      }
+    };
+    spssCells.forEach((cell) => {
+      cell.addEventListener('mouseenter', () => selectSpss(cell));
+      cell.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectSpss(cell);
+        pulseCube(-1);
+      });
+    });
+
+    // 3. Power BI 切片器联动 SVG 柱线图平滑变形
+    const slicerBtns = labRoot.querySelectorAll<HTMLButtonElement>('[data-dl-slice]');
+    const pbiMetric = labRoot.querySelector<HTMLElement>('[data-dl-pbi-metric]');
+    const pbiDelta = labRoot.querySelector<HTMLElement>('[data-dl-pbi-delta]');
+    const pbiSub = labRoot.querySelector<HTMLElement>('[data-dl-pbi-sub]');
+    const pbiConc = labRoot.querySelector<HTMLElement>('[data-dl-pbi-conclusion]');
+    const barRects = labRoot.querySelectorAll<SVGRectElement>('[data-dl-bar]');
+    const trendPath = labRoot.querySelector<SVGPathElement>('[data-dl-trend-line]');
+    const trendDots = labRoot.querySelectorAll<SVGCircleElement>('[data-dl-dot]');
+    const slices: any[] = cfg.pbiSlices || [];
+    let currentTrend = slices[0]?.trend ? [...slices[0].trend] : [38, 44, 52, 58, 69, 78];
+
+    slicerBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const slice = slices.find((s) => s.id === btn.dataset.dlSlice);
+        if (!slice) return;
+
+        slicerBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        if (pbiMetric) pbiMetric.textContent = slice.headlineMetric;
+        if (pbiDelta) pbiDelta.textContent = slice.delta;
+        if (pbiSub) pbiSub.textContent = slice.subMetric;
+        if (pbiConc) pbiConc.textContent = slice.conclusion;
+
+        barRects.forEach((rect, i) => {
+          const val = slice.bars[i] ?? 40;
+          const h = (val / 100) * 90;
+          const y = 122 - h;
+          if (reduced) {
+            rect.setAttribute('y', y.toFixed(1));
+            rect.setAttribute('height', h.toFixed(1));
+          } else {
+            gsap.to(rect, { attr: { y, height: h }, duration: 0.62, ease: 'power3.out' });
+          }
+        });
+
+        const proxy = { t: 0 };
+        const fromTrend = [...currentTrend];
+        const toTrend = slice.trend as number[];
+        const drawTrend = (p: number) => {
+          const pts = toTrend.map((v, i) => {
+            const interp = fromTrend[i] + (v - fromTrend[i]) * p;
+            currentTrend[i] = interp;
+            const cy = 122 - (interp / 100) * 90;
+            trendDots[i]?.setAttribute('cy', cy.toFixed(1));
+            return `${i === 0 ? 'M' : 'L'} ${50 + i * 62} ${cy.toFixed(1)}`;
+          });
+          trendPath?.setAttribute('d', pts.join(' '));
+        };
+
+        if (reduced) {
+          drawTrend(1);
+        } else {
+          gsap.to(proxy, {
+            t: 1,
+            duration: 0.62,
+            ease: 'power3.out',
+            onUpdate: () => drawTrend(proxy.t),
+          });
+        }
+        pulseCube(1);
+      });
+    });
+
+    // 4. 混沌 → 秩序 黄蓝双线滑杆
+    const chaosRange = labRoot.querySelector<HTMLInputElement>('[data-dl-chaos-range]');
+    const chaosMask = labRoot.querySelector<HTMLElement>('[data-dl-chaos-mask]');
+    const chaosDiv = labRoot.querySelector<HTMLElement>('[data-dl-chaos-divider]');
+    const chaosPct = labRoot.querySelector<HTMLElement>('[data-dl-chaos-pct]');
+
+    const updateChaos = (val: number) => {
+      const rightClip = (100 - val).toFixed(1);
+      if (chaosMask) chaosMask.style.clipPath = `inset(0 ${rightClip}% 0 0)`;
+      if (chaosDiv) chaosDiv.style.left = `${val}%`;
+      if (chaosPct) chaosPct.textContent = `ORDER · ${Math.round(100 - val)}%`;
+    };
+
+    chaosRange?.addEventListener('input', () => updateChaos(parseFloat(chaosRange.value || '52')));
+    updateChaos(52);
+  }
+</script>
+
+<style>
+  /* =========================================================
+     The Pudding 视觉数据散文横向滚动舞台（暖纸白 #FAF9F5 + 极简报刊留白）
+     ========================================================= */
+  .cj-stage--dhscroll {
+    --dh-paper: #faf9f5;
+    --dh-ink: #141518;
+    --dh-body: #373e49;
+    --dh-muted: #5e6673;
+    --dh-mint: #169c79;
+    --dh-mint-bright: #24c49a;
+    --dh-hairline: rgba(20, 21, 24, 0.13);
+
+    position: relative;
+    height: 780dvh;
+    width: 100%;
+    z-index: 4;
+  }
+
+  .dh-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background:
+      radial-gradient(rgba(20, 21, 24, 0.045) 1px, transparent 1px),
+      var(--dh-paper);
+    background-size: 20px 20px;
+    color: var(--dh-ink);
+    border-top: 1px solid rgba(20, 21, 24, 0.09);
+    border-bottom: 1px solid rgba(20, 21, 24, 0.09);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .dh-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 66px clamp(52px, 5.5vw, 92px) 6px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    color: var(--dh-muted);
+    flex-shrink: 0;
+  }
+
+  .dh-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .dh-track {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: clamp(120px, 14vw, 220px);
+    height: 100%;
+    padding: clamp(20px, 3.4vh, 40px) clamp(84px, 9vw, 150px) clamp(22px, 3.6vh, 44px);
+    width: max-content;
+    will-change: transform;
+  }
+
+  .dh-spread {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  /* 贯通数据横卷的黄蓝双轨脊线 */
+  .dh-spine-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .dh-spine-ghost {
+    stroke: rgba(20, 21, 24, 0.05);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 9;
+  }
+  .dh-spine-yellow {
+    stroke: var(--spine-yellow);
+    stroke-width: 2.6;
+  }
+  .dh-spine-blue {
+    stroke: var(--spine-blue);
+    stroke-width: 2.6;
+  }
+  .dh-spine-tip {
+    stroke: #141518;
+    stroke-width: 1.6;
+  }
+  .dh-spine-tip.is-yellow {
+    fill: var(--spine-yellow);
+  }
+  .dh-spine-tip.is-blue {
+    fill: var(--spine-blue);
+  }
+  :global(.dh-spine-node) {
+    fill: var(--dh-paper);
+    stroke: #141518;
+    stroke-width: 1.8;
+    opacity: 0.25;
+    transition: opacity 0.35s ease, fill 0.35s ease;
+  }
+  :global(.dh-spine-node.is-lit) {
+    opacity: 1;
+    fill: var(--dh-mint-bright);
+  }
+
+  /* 通用 The Pudding 报刊排印 */
+  .dh-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    color: var(--dh-muted);
+  }
+  .dh-rule {
+    width: 22px;
+    height: 1.5px;
+    background: var(--dh-ink);
+  }
+  .dh-rule.is-mint {
+    background: var(--dh-mint-bright);
+  }
+  .dh-spread-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1.22rem, 1.75vw, 1.6rem);
+    line-height: 1.26;
+    color: var(--dh-ink);
+    text-wrap: balance;
+  }
+  .dh-essay-lead {
+    font-family: var(--font-zh);
+    font-size: clamp(0.88rem, 1vw, 0.98rem);
+    line-height: 1.72;
+    color: var(--dh-body);
+    max-width: 46ch;
+  }
+  .dh-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .dh-mono.is-mint {
+    color: var(--dh-mint);
+  }
+  .dh-mono.is-pos {
+    color: var(--dh-mint);
+  }
+  .dh-mono.is-neg {
+    color: #b45309;
+  }
+
+  /* =========================================================
+     DATA SPREAD 01 · 薄荷数据魔方槽 + 散文大标题
+     ========================================================= */
+  .dh-spread--1 {
+    width: clamp(940px, 96vw, 1420px);
+    display: grid;
+    grid-template-columns: minmax(300px, 37%) 1fr;
+    gap: clamp(68px, 8vw, 140px);
+    align-items: center;
+  }
+  .dh-cube-slot {
+    height: 82%;
+    border-radius: 24px;
+    background: linear-gradient(155deg, rgba(36, 196, 154, 0.11), rgba(36, 196, 154, 0.03));
+    border: 1px solid rgba(22, 156, 121, 0.3);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dh-cube-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dh-badge.is-mint {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #169c79;
+    color: #ffffff;
+  }
+  .dh-mono-mint {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: #169c79;
+  }
+  .dh-cube-mid {
+    flex: 1;
+    display: grid;
+    place-items: center;
+  }
+  .dh-crosshair {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px dashed rgba(22, 156, 121, 0.38);
+  }
+  .dh-cube-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .dh-cube-title {
+    font-family: var(--font-zh);
+    font-size: 1rem;
+    color: #0f4c3c;
+  }
+  .dh-cube-hint {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: #216e59;
+  }
+
+  .dh-s1-essay {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .dh-hero-headline {
+    font-family: var(--font-zh);
+    font-size: clamp(1.75rem, 2.8vw, 2.65rem);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: var(--dh-ink);
+    text-wrap: balance;
+  }
+  .dh-hero-headline em {
+    font-family: var(--font-display);
+    font-style: normal;
+    color: var(--spine-blue);
+    font-variant-numeric: tabular-nums;
+  }
+  .dh-hero-headline strong {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--dh-mint);
+    font-variant-numeric: tabular-nums;
+  }
+  .dh-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--dh-hairline);
+  }
+  .dh-hstat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-left: 14px;
+    border-left: 1px solid var(--dh-hairline);
+  }
+  .dh-hstat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .dh-hstat-k {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: var(--dh-muted);
+  }
+  .dh-hstat strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 2.5vw, 2.35rem);
+    line-height: 1.05;
+    color: var(--dh-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .dh-hstat strong.is-mint {
+    color: var(--dh-mint);
+  }
+  .dh-hstat small {
+    font-size: 0.74rem;
+    color: var(--dh-muted);
+  }
+
+  /* =========================================================
+     DATA SPREAD 02 · 问卷星比例点阵 × SQL 可运行终端
+     ========================================================= */
+  .dh-spread--2 {
+    width: clamp(1060px, 112vw, 1580px);
+    display: grid;
+    grid-template-columns: 0.92fr 1.12fr;
+    gap: clamp(64px, 7.2vw, 120px);
+    align-items: center;
+  }
+  .dh-s2-survey,
+  .dh-s2-sql {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .dh-dot-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 0;
+    border-top: 1px solid var(--dh-hairline);
+    border-bottom: 1px solid var(--dh-hairline);
+  }
+  .dh-dot-grid {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 7px;
+  }
+  .dh-dot {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    will-change: transform, opacity;
+  }
+  .dh-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--dh-ink);
+    transform-origin: left center;
+    will-change: transform;
+  }
+  .dh-dot.is-valid {
+    background: var(--dh-mint-bright);
+  }
+  .dh-dot.is-noise {
+    background: rgba(232, 77, 61, 0.25);
+    border: 1.5px solid #e84d3d;
+  }
+  .dh-dot-legend {
+    display: flex;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--dh-muted);
+  }
+  .dh-dot-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dh-dot-legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .dh-dot-legend i.is-valid {
+    background: var(--dh-mint-bright);
+  }
+  .dh-dot-legend i.is-noise {
+    border: 1.5px solid #e84d3d;
+  }
+
+  .dh-funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dh-funnel-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .dh-funnel-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+  .dh-funnel-meta strong {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .dh-funnel-meta em {
+    font-style: normal;
+    color: var(--dh-muted);
+    font-weight: 400;
+  }
+  .dh-bar-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(20, 21, 24, 0.08);
+    overflow: hidden;
+  }
+  .dh-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--dh-ink);
+  }
+  .dh-bar-fill.is-mint {
+    background: var(--dh-mint-bright);
+  }
+  .dh-mini-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .dh-mm-k {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: var(--dh-muted);
+  }
+  .dh-mm-v {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--dh-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* SQL 终端 */
+  .dh-sql-terminal {
+    border-radius: 16px;
+    background: #141518;
+    color: #e6ebf2;
+    overflow: hidden;
+    box-shadow: 0 16px 38px rgba(20, 21, 24, 0.12);
+  }
+  .dh-sql-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .dh-sql-file {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: rgba(230, 235, 242, 0.62);
+  }
+  .dh-run-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(36, 196, 154, 0.6);
+    color: #24c49a;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+  }
+  .dh-run-fill {
+    position: absolute;
+    left: -30%;
+    top: 108%;
+    width: 160%;
+    height: 240%;
+    border-radius: 44% 56% 52% 48% / 46% 54% 46% 54%;
+    background: #24c49a;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .dh-run-label {
+    position: relative;
+    z-index: 1;
+    transition: color 0.6s ease;
+  }
+  .dh-run-btn.is-hovered .dh-run-label {
+    color: #141518;
+  }
+  .dh-code {
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    line-height: 1.62;
+    overflow-x: auto;
+    color: #cfd8e3;
+  }
+
+  .dh-sql-result {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dh-res-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--dh-muted);
+  }
+  .dh-res-meta {
+    color: var(--dh-mint);
+    font-weight: 700;
+  }
+  .dh-raw-list,
+  .dh-clean-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dh-raw-list[hidden],
+  .dh-clean-list[hidden] {
+    display: none;
+  }
+  .dh-raw-row {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr 0.7fr 1.2fr;
+    gap: 8px;
+    padding: 6px 10px;
+    border-bottom: 1px solid rgba(20, 21, 24, 0.08);
+    font-size: 0.74rem;
+    align-items: center;
+  }
+  .dh-raw-row.is-drop {
+    background: rgba(232, 77, 61, 0.08);
+    color: #8c2d23;
+    text-decoration: line-through;
+    border-radius: 6px;
+  }
+  .dh-flag {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+  }
+  .dh-clean-row {
+    display: grid;
+    grid-template-columns: 1.35fr 0.75fr 0.8fr 0.85fr 0.85fr;
+    gap: 6px;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(20, 21, 24, 0.1);
+    font-size: 0.76rem;
+    align-items: center;
+  }
+  .dh-clean-row.is-head {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--dh-muted);
+    padding: 4px 10px;
+  }
+
+  /* =========================================================
+     DATA SPREAD 03 · SPSS 相关矩阵 × Power BI 批注趋势图
+     ========================================================= */
+  .dh-spread--3 {
+    width: clamp(1140px, 120vw, 1700px);
+    display: grid;
+    grid-template-columns: 0.88fr 1.15fr;
+    gap: clamp(72px, 8vw, 136px);
+    align-items: center;
+  }
+  .dh-s3-spss,
+  .dh-s3-pbi {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .dh-matrix {
+    display: grid;
+    grid-template-columns: 64px repeat(4, 1fr);
+    gap: 6px;
+    align-items: center;
+  }
+  .dh-m-corner,
+  .dh-m-col,
+  .dh-m-row {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--dh-muted);
+    text-align: center;
+  }
+  .dh-m-row {
+    text-align: right;
+    padding-right: 6px;
+  }
+  .dh-m-cell {
+    height: 46px;
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--dh-ink);
+    font-variant-numeric: tabular-nums;
+    border: 1.5px solid transparent;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .dh-m-cell.is-diag {
+    background: rgba(20, 21, 24, 0.06);
+    color: #8a929e;
+    cursor: default;
+  }
+  .dh-m-cell:not(.is-diag):hover,
+  .dh-m-cell.is-selected {
+    border-color: var(--dh-ink);
+    transform: scale(1.04);
+  }
+  .dh-spss-callout {
+    padding-left: 16px;
+    border-left: 2px solid var(--dh-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dh-callout-k {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--dh-mint);
+  }
+  .dh-callout-body {
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: var(--dh-ink);
+  }
+
+  .dh-pbi-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .dh-slicers {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .dh-slicer {
+    font-family: var(--font-zh);
+    font-size: 0.76rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(20, 21, 24, 0.16);
+    background: #ffffff;
+    color: #4b5563;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .dh-slicer.is-active {
+    background: var(--dh-ink);
+    border-color: var(--dh-ink);
+    color: #ffffff;
+  }
+  .dh-pbi-kpi-row {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .dh-kpi-num {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .dh-kpi-delta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--dh-mint);
+    background: rgba(36, 196, 154, 0.15);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .dh-kpi-sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--dh-muted);
+  }
+
+  .dh-chart-stage {
+    padding: 8px 0 4px;
+  }
+  .dh-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .dh-gridline {
+    stroke: rgba(20, 21, 24, 0.09);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+  }
+  .dh-anno-txt {
+    font-family: var(--font-zh);
+    font-size: 10px;
+    fill: #141518;
+  }
+  .dh-chart-bar {
+    fill: rgba(20, 21, 24, 0.15);
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+  }
+  .dh-chart-bar.is-highlight {
+    fill: var(--dh-mint-bright);
+  }
+  .dh-trend-line {
+    stroke: var(--spine-blue);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    will-change: stroke-dashoffset;
+  }
+  .dh-trend-dot {
+    fill: var(--dh-paper);
+    stroke: var(--dh-ink);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .dh-anno {
+    will-change: transform, opacity;
+  }
+  .dh-axis-txt {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--dh-muted);
+  }
+  .dh-pbi-conclusion {
+    padding-top: 12px;
+    border-top: 1px solid var(--dh-hairline);
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: var(--dh-body);
+  }
+
+  /* =========================================================
+     DATA SPREAD 04 · 大尺度「混沌 → 秩序」滑杆 + 收束过渡
+     ========================================================= */
+  .dh-spread--4 {
+    width: clamp(1020px, 108vw, 1540px);
+    display: grid;
+    grid-template-columns: 1.55fr 0.85fr;
+    gap: clamp(64px, 7.2vw, 120px);
+    align-items: center;
+  }
+  .dh-s4-lab {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dh-s4-lab-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dh-chaos-pct {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--dh-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .dh-chaos-stage {
+    position: relative;
+    height: clamp(230px, 42dvh, 330px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(20, 21, 24, 0.14);
+    background: #ffffff;
+    user-select: none;
+    box-shadow: 0 18px 42px rgba(20, 21, 24, 0.06);
+  }
+  .dh-layer-badge {
+    position: absolute;
+    top: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .dh-layer-badge.is-raw {
+    left: 14px;
+    background: rgba(20, 21, 24, 0.1);
+    color: #374151;
+  }
+  .dh-layer-badge.is-order {
+    right: 14px;
+    background: rgba(36, 196, 154, 0.16);
+    color: var(--dh-mint);
+  }
+
+  .dh-order-layer {
+    position: absolute;
+    inset: 0;
+    padding: 54px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .dh-order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .dh-order-row {
+    display: grid;
+    grid-template-columns: 24px 1.25fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+    font-size: 0.84rem;
+  }
+  .dh-order-label {
+    color: var(--dh-ink);
+  }
+  .dh-order-track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(20, 21, 24, 0.08);
+    overflow: hidden;
+  }
+  .dh-order-track i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--spine-blue), var(--dh-mint-bright));
+  }
+  .dh-order-impact {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--dh-mint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dh-raw-layer {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(rgba(20, 21, 24, 0.09) 1px, transparent 1px),
+      #eceef2;
+    background-size: 12px 12px;
+  }
+  .dh-frag {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #4b5563;
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px dashed rgba(20, 21, 24, 0.24);
+    padding: 5px 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .dh-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    gap: 2.5px;
+  }
+  .dh-div-line {
+    width: 2.8px;
+    height: 100%;
+  }
+  .dh-div-line.is-y {
+    background: var(--spine-yellow);
+  }
+  .dh-div-line.is-b {
+    background: var(--spine-blue);
+  }
+  .dh-div-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #141518;
+    color: var(--spine-yellow);
+    font-size: 0.78rem;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 16px rgba(20, 21, 24, 0.28);
+  }
+  .dh-chaos-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    margin: 0;
+  }
+
+  .dh-s4-closing {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 2px solid var(--dh-ink);
+  }
+  .dh-closing-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1.3rem, 1.85vw, 1.72rem);
+    line-height: 1.28;
+    color: var(--dh-ink);
+    text-wrap: balance;
+  }
+
+  /* 底部横向进度条 */
+  .dh-rail {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px clamp(52px, 5.5vw, 92px) 18px;
+    border-top: 1px solid rgba(20, 21, 24, 0.08);
+    background: rgba(250, 249, 245, 0.94);
+    backdrop-filter: blur(10px);
+  }
+  .dh-rail-chapters {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dh-ch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--dh-muted);
+    transition: background 0.2s, color 0.2s;
+  }
+  .dh-ch-btn:hover {
+    color: var(--dh-ink);
+    background: rgba(20, 21, 24, 0.05);
+  }
+  .dh-ch-btn.is-active {
+    background: var(--dh-ink);
+    color: #ffffff;
+  }
+  .dh-ch-btn.is-active .dh-ch-num {
+    color: var(--dh-mint-bright);
+  }
+  .dh-ch-label {
+    font-family: var(--font-zh);
+    font-size: 0.74rem;
+  }
+  .dh-rail-track {
+    flex: 1;
+    height: 2.5px;
+    background: rgba(20, 21, 24, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .dh-rail-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--dh-mint-bright) 0%, var(--spine-blue) 55%, var(--spine-yellow) 100%);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+  .dh-rail-pct {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--dh-ink);
+    font-variant-numeric: tabular-nums;
+    min-width: 34px;
+    text-align: right;
+  }
+
+  /* 移动端降级 */
+  @media (max-width: 900px) {
+    .cj-stage--dhscroll {
+      height: auto;
+    }
+    .dh-sticky {
+      position: relative;
+      height: auto;
+      overflow: visible;
+    }
+    .dh-top-meta {
+      padding: 24px 20px 8px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .dh-viewport {
+      overflow: visible;
+      display: block;
+    }
+    .dh-track {
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      padding: 16px 20px 40px;
+      gap: 44px;
+      transform: none !important;
+    }
+    .dh-spine-svg,
+    .dh-rail {
+      display: none;
+    }
+    .dh-spread,
+    .dh-spread--1,
+    .dh-spread--2,
+    .dh-spread--3,
+    .dh-spread--4 {
+      width: 100%;
+      height: auto;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .dh-cube-slot {
+      height: auto;
+      min-height: 200px;
+    }
+    .dh-hero-stats {
+      grid-template-columns: 1fr;
+    }
+    .dh-hstat {
+      padding-left: 0;
+      border-left: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--dh-hairline);
+    }
+    .dh-dot-grid {
+      grid-template-columns: repeat(10, 1fr);
+    }
+    .dh-chaos-stage {
+      height: 240px;
+    }
+  }
+</style>

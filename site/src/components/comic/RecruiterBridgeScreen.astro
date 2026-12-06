@@ -1,0 +1,487 @@
+---
+import { recruiterBridgeData } from '../../data/comicProto';
+
+const data = recruiterBridgeData;
+---
+
+<!-- =================================================================
+     BRIDGE · 空屏留白引导页（承接 #sheet-exit 底部 x=806 黄蓝双线 → 归中 x=720）
+     - 大面积呼吸留白，从 13:14 紧凑漫画态柔和过渡至冷静编辑感
+     - 居中引导读者一键切入 RECRUITER 简历模式，同时黄蓝双线继续向下接入发展页
+     ================================================================= -->
+<section
+  class="recruiter-bridge"
+  id="story-recruiter-bridge"
+  data-recruiter-bridge
+  data-gaze-stage="bridge"
+  data-stage-section={data.stageLabel}
+  aria-labelledby="bridge-heading"
+>
+  <div class="bridge-paper-bg" aria-hidden="true"></div>
+  <div class="bridge-sunlight" aria-hidden="true"></div>
+
+  <!-- 无缝承接 #sheet-exit 底部 (806, 0) 的黄蓝双线 → 切线连续 S 弧归中 (720, 360) → 底部开放虚线待续 -->
+  <svg
+    class="bridge-spine-svg"
+    viewBox="0 0 1440 1000"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="bridge-tail-fade" x1="0" y1="0.82" x2="0" y2="1">
+        <stop offset="0%" stop-color="white" stop-opacity="1" />
+        <stop offset="100%" stop-color="white" stop-opacity="0" />
+      </linearGradient>
+      <mask id="bridge-spine-mask">
+        <rect x="0" y="0" width="1440" height="820" fill="white" />
+        <rect x="0" y="820" width="1440" height="180" fill="url(#bridge-tail-fade)" />
+      </mask>
+    </defs>
+    <g mask="url(#bridge-spine-mask)">
+      <g fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="butt">
+        <path data-bridge-spine-core d="M 806 0 C 782 145 720 215 720 360 L 720 980" />
+      </g>
+      <g fill="none" stroke-width="4.5" stroke-linecap="butt">
+        <path data-bridge-spine stroke="#DFC052" d="M 803 0 C 779 145 717 215 717 360 L 717 980" />
+        <path data-bridge-spine stroke="#5B88C2" d="M 809 0 C 785 145 723 215 723 360 L 723 980" />
+      </g>
+    </g>
+  </svg>
+
+  <!-- 移动端居中细黄蓝双轨（桌面端隐藏，由全幅 SVG 承担） -->
+  <div class="bridge-mobile-rail" aria-hidden="true">
+    <span class="bmr-yellow"></span>
+    <span class="bmr-blue"></span>
+  </div>
+
+  <!-- 顶部微小时间节点（自然衔接推门而出，不抢占空屏呼吸感） -->
+  <div class="bridge-top-mark" data-bridge-reveal>
+    <span class="bridge-diamond" aria-hidden="true"></span>
+    <span class="bridge-time">{data.timeStamp}</span>
+  </div>
+
+  <!-- 居中极简编辑感引导区（保留四周大面积空屏留白） -->
+  <div class="bridge-center" data-bridge-reveal>
+    <div class="bridge-kicker-row">
+      <span class="bridge-dots" aria-hidden="true">
+        <i class="dot-y"></i>
+        <i class="dot-b"></i>
+      </span>
+      <span class="bridge-kicker">{data.kicker}</span>
+    </div>
+
+    <h2 class="bridge-heading" id="bridge-heading">
+      <span class="bridge-heading-sub">{data.title}</span>
+      <span class="bridge-heading-main">{data.titleAccent}</span>
+    </h2>
+
+    <p class="bridge-lead">{data.lead}</p>
+
+    <div class="bridge-actions">
+      <button
+        type="button"
+        class="bridge-cta-primary"
+        data-open-recruiter={data.primaryCta.target}
+      >
+        <span class="bridge-cta-fill" aria-hidden="true"></span>
+        <span class="bridge-cta-inner">
+          <span class="bridge-cta-dots" aria-hidden="true">
+            <i></i>
+            <i></i>
+          </span>
+          <span>{data.primaryCta.label}</span>
+          <svg class="bridge-cta-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </button>
+
+      <div class="bridge-secondary-row">
+        {
+          data.quickLinks.map((item) =>
+            item.kind === 'recruiter' ? (
+              <button type="button" class="bridge-ghost-btn" data-open-recruiter={item.target}>
+                <span>{item.label}</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            ) : (
+              <a class="bridge-ghost-btn" href={item.href}>
+                <span>{item.label}</span>
+                <span aria-hidden="true">{item.kind === 'anchor' ? '↑' : '↗'}</span>
+              </a>
+            ),
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部轻量待续尾标（为底部悬浮黑胶胶囊预留充足安全距，永不重叠） -->
+  <div class="bridge-open-note" data-bridge-reveal>
+    <span class="cue-dots" aria-hidden="true">
+      <i class="dot-y"></i>
+      <i class="dot-b"></i>
+    </span>
+    <span>{data.continueCue}</span>
+  </div>
+</section>
+
+<style>
+  .recruiter-bridge {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    justify-items: center;
+    padding: clamp(32px, 5vh, 56px) var(--safe-x) clamp(88px, 11vh, 118px);
+    background-color: var(--bg-canvas);
+    overflow: hidden;
+    z-index: 14;
+  }
+
+  .bridge-paper-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--bg-canvas);
+    background-image: radial-gradient(rgba(20, 21, 24, 0.048) 1px, transparent 1.25px);
+    background-size: 16px 16px;
+    pointer-events: none;
+  }
+
+  /* 呼应推门迎向正午日光的克制顶部光晕，保持空屏通透 */
+  .bridge-sunlight {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse 56% 40% at 54% 0%, rgba(223, 192, 82, 0.14), transparent 70%),
+      radial-gradient(ellipse 46% 36% at 50% 100%, rgba(91, 136, 194, 0.09), transparent 72%);
+    pointer-events: none;
+  }
+
+  .bridge-spine-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .bridge-mobile-rail {
+    display: none;
+  }
+
+  /* 顶部微小衔接节点 */
+  .bridge-top-mark {
+    position: relative;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+    border: 1.5px solid rgba(20, 21, 24, 0.16);
+    box-shadow: 0 4px 16px rgba(20, 21, 24, 0.05);
+  }
+
+  .bridge-diamond {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--spine-yellow);
+    border: 2px solid var(--ink-primary);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .bridge-time {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 居中引导舞台：无厚重外框，用柔和纸面柔光托起排版，保留真正的空屏呼吸感 */
+  .bridge-center {
+    position: relative;
+    z-index: 5;
+    width: min(100%, 640px);
+    padding: clamp(28px, 4.5vw, 48px) clamp(20px, 4vw, 44px);
+    border-radius: 28px;
+    background: color-mix(in srgb, var(--bg-canvas) 88%, var(--bg-surface));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(20, 21, 24, 0.1);
+    box-shadow:
+      0 24px 64px rgba(20, 21, 24, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .bridge-kicker-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bridge-dots,
+  .cue-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .dot-y,
+  .dot-b {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .dot-y {
+    background: var(--spine-yellow);
+  }
+
+  .dot-b {
+    background: var(--spine-blue);
+  }
+
+  .bridge-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink-secondary);
+  }
+
+  .bridge-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--font-zh);
+    font-weight: 400;
+    line-height: 1.18;
+  }
+
+  .bridge-heading-sub {
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    color: var(--ink-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  .bridge-heading-main {
+    font-size: clamp(1.85rem, 3.6vw, 2.95rem);
+    color: var(--ink-primary);
+    letter-spacing: 0.01em;
+  }
+
+  .bridge-lead {
+    max-width: 46ch;
+    font-family: var(--font-zh);
+    font-size: clamp(0.95rem, 1.15vw, 1.04rem);
+    line-height: 1.78;
+    color: var(--ink-secondary);
+  }
+
+  .bridge-actions {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+
+  /* 主 CTA：墨炭底 + 液态黄上涌扫过 + 清晰高对比 */
+  .bridge-cta-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 54px;
+    padding: 0 30px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-primary);
+    color: var(--bg-surface);
+    border: 2.5px solid var(--ink-primary);
+    box-shadow: 5px 5px 0 rgba(20, 21, 24, 0.22);
+    font-family: var(--font-zh);
+    font-size: 1.02rem;
+    letter-spacing: 0.02em;
+    transition:
+      transform 0.24s var(--ease-snap),
+      box-shadow 0.24s var(--ease-snap),
+      color 0.26s ease;
+  }
+
+  .bridge-cta-fill {
+    position: absolute;
+    left: -20%;
+    top: 105%;
+    width: 140%;
+    height: 220%;
+    border-radius: 50%;
+    background: var(--spine-yellow);
+    z-index: -1;
+    transition: top 0.42s var(--ease-out);
+    pointer-events: none;
+  }
+
+  .bridge-cta-primary:hover {
+    transform: translate(-2px, -3px);
+    box-shadow: 7px 8px 0 var(--ink-primary);
+    color: var(--ink-primary);
+  }
+
+  .bridge-cta-primary:hover .bridge-cta-fill {
+    top: -45%;
+  }
+
+  .bridge-cta-inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bridge-cta-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .bridge-cta-dots i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    transition: background 0.24s ease;
+  }
+
+  .bridge-cta-dots i:first-child {
+    background: var(--spine-yellow);
+  }
+
+  .bridge-cta-dots i:last-child {
+    background: var(--spine-blue);
+  }
+
+  .bridge-cta-primary:hover .bridge-cta-dots i:first-child {
+    background: var(--ink-primary);
+  }
+
+  .bridge-cta-arrow {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.24s var(--ease-snap);
+  }
+
+  .bridge-cta-primary:hover .bridge-cta-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .bridge-secondary-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .bridge-ghost-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1.5px solid rgba(20, 21, 24, 0.16);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    text-decoration: none;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s var(--ease-snap);
+  }
+
+  .bridge-ghost-btn:hover {
+    background: var(--bg-surface);
+    border-color: var(--ink-primary);
+    transform: translateY(-2px);
+  }
+
+  /* 底部轻量待续尾标 */
+  .bridge-open-note {
+    position: relative;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+    border: 1.5px dashed rgba(20, 21, 24, 0.24);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 960px) {
+    .bridge-spine-svg {
+      display: none;
+    }
+
+    .bridge-mobile-rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      background: var(--ink-primary);
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .bmr-yellow,
+    .bmr-blue {
+      display: block;
+      width: 3px;
+      height: 100%;
+    }
+
+    .bmr-yellow {
+      background: var(--spine-yellow);
+    }
+
+    .bmr-blue {
+      background: var(--spine-blue);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cue-down-icon {
+      animation: none;
+    }
+  }
+</style>

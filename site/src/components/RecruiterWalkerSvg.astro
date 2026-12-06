@@ -1,0 +1,179 @@
+---
+/**
+ * 高颜值故事站主角序列帧（Sprite Sheet）步行动画组件
+ * - 当 /assets/walker-sprite-walk.png 存在时，自动切换为 4 帧赛璐璐步行序列帧播放
+ * - 序列帧尚未放入前，自动显示 Teenage Engineering 风格极简机械游标（零丑陋简笔画、零裂图）
+ */
+---
+
+<div class="yb-sprite-walker" data-yb-walker data-state="idle" data-frame="0" data-has-sprite="false" aria-hidden="true">
+  <!-- 克制的装饰字体颜文字轻语 -->
+  <div class="yb-sprite-kaomoji" data-walker-bubble>
+    <span data-walker-kaomoji>(ง •̀_•́)ง</span>
+  </div>
+
+  <!-- 1. 高颜值 4 帧序列图窗口（放入 /assets/walker-sprite-walk.png 后自动启用） -->
+  <div class="yb-sprite-viewport">
+    <div class="yb-sprite-strip"></div>
+  </div>
+
+  <!-- 2. 未放序列图时的极简工业指针兜底（零卡通丑小人，纯精密几何游标） -->
+  <div class="yb-cursor-fallback">
+    <span class="cur-head"></span>
+    <span class="cur-stem"></span>
+    <span class="cur-foot"></span>
+  </div>
+
+  <div class="yb-sprite-shadow"></div>
+</div>
+
+<style>
+  .yb-sprite-walker {
+    position: relative;
+    width: 88px;
+    height: 124px;
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .yb-sprite-kaomoji {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 4px);
+    transform: translateX(-50%) translateY(4px);
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(20, 21, 24, 0.88);
+    color: var(--spine-yellow);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s, color 0.25s;
+  }
+  .yb-sprite-walker[data-has-sprite='false'] .yb-sprite-kaomoji {
+    bottom: 58px;
+  }
+  .yb-sprite-walker[data-state='project'] .yb-sprite-kaomoji,
+  .yb-sprite-walker[data-state='internship'] .yb-sprite-kaomoji,
+  .yb-sprite-walker[data-state='campus'] .yb-sprite-kaomoji {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .yb-sprite-walker[data-state='project'] .yb-sprite-kaomoji {
+    background: var(--spine-yellow);
+    color: #141518;
+  }
+  .yb-sprite-walker[data-state='internship'] .yb-sprite-kaomoji {
+    background: var(--spine-blue);
+    color: #ffffff;
+  }
+
+  /* 序列帧模式 */
+  .yb-sprite-viewport {
+    display: none;
+    position: relative;
+    width: 84px;
+    height: 118px;
+    overflow: hidden;
+    transform-origin: center bottom;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .yb-sprite-walker[data-has-sprite='true'] .yb-sprite-viewport {
+    display: block;
+  }
+  .yb-sprite-walker[data-has-sprite='true'] .yb-cursor-fallback {
+    display: none;
+  }
+
+  .yb-sprite-strip {
+    width: 100%;
+    height: 100%;
+    background-image: url('/assets/walker-sprite-walk.png');
+    background-repeat: no-repeat;
+    background-size: 400% 100%;
+    background-position: 0% 0%;
+    filter: drop-shadow(0 6px 10px rgba(20, 26, 42, 0.14));
+  }
+  .yb-sprite-walker[data-frame='0'] .yb-sprite-strip { background-position: 0% 0%; }
+  .yb-sprite-walker[data-frame='1'] .yb-sprite-strip { background-position: 33.333% 0%; }
+  .yb-sprite-walker[data-frame='2'] .yb-sprite-strip { background-position: 66.666% 0%; }
+  .yb-sprite-walker[data-frame='3'] .yb-sprite-strip { background-position: 100% 0%; }
+
+  .yb-sprite-walker[data-state='idle'] .yb-sprite-viewport {
+    animation: spriteBreath 2.4s ease-in-out infinite;
+  }
+  .yb-sprite-walker[data-state='campus'] .yb-sprite-viewport {
+    animation: spriteHop 0.78s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  }
+
+  /* 极简工业指针兜底（零简笔画，纯几何高质感） */
+  .yb-cursor-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 4px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cur-head {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: #141518;
+    border: 2px solid #141518;
+    box-shadow: inset 0 0 0 2.5px var(--spine-yellow);
+    transform: rotate(45deg);
+    transition: background 0.25s, box-shadow 0.25s;
+  }
+  .cur-stem {
+    width: 1.5px;
+    height: 24px;
+    background: #141518;
+  }
+  .cur-foot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--spine-blue);
+    border: 1.5px solid #141518;
+  }
+  .yb-sprite-walker[data-state='walk'] .yb-cursor-fallback {
+    transform: translateY(-2px);
+  }
+  .yb-sprite-walker[data-state='campus'] .yb-cursor-fallback {
+    transform: translateY(-7px);
+  }
+
+  .yb-sprite-shadow {
+    width: 36px;
+    height: 5px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(20, 21, 24, 0.18) 0%, rgba(20, 21, 24, 0) 72%);
+  }
+
+  @keyframes spriteBreath {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-1.5px) scaleY(1.012); }
+  }
+  @keyframes spriteHop {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-8px); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-yb-walker]').forEach((el) => {
+    const probe = new Image();
+    probe.onload = () => {
+      if (probe.naturalWidth > 0) el.setAttribute('data-has-sprite', 'true');
+    };
+    probe.src = '/assets/walker-sprite-walk.png';
+  });
+</script>

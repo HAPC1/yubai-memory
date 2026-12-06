@@ -1,0 +1,19 @@
+---
+import '../styles/tokens.css';
+import Navbar from '../components/Navbar.astro';
+import RecruiterOverlay from '../components/RecruiterOverlay.astro';
+---
+
+<!doctype html>
+<html lang="zh-CN" class="is-recruiter">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>YUBAI. · RECRUITER DIRECTORY</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <Navbar mode="recruiter" />
+    <RecruiterOverlay alwaysOpen />
+  </body>
+</html>

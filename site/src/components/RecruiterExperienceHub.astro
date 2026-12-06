@@ -1,0 +1,1139 @@
+---
+import RecruiterWalkerSvg from './RecruiterWalkerSvg.astro';
+import { timelineEvents } from '../data/resume';
+
+// 交替杂志画册图幅比例（彻底告别等高排排坐卡片：宽幅 / 竖幅 / 方图特写）
+const layoutVariants = ['wide', 'portrait', 'square', 'wide', 'square', 'portrait', 'wide'] as const;
+
+// 底部极简去重年份刻度（仅保留唯一年份，彻底消除重叠）
+const uniqueYears = Array.from(new Set(timelineEvents.map((e) => e.year)));
+---
+
+<!-- =========================================================
+     大板块一：三大经历综合横向时间轴
+     - Aristide Benoist × Kenta Toshikura：Anti-Card 无框杂志画册 × 极简大留白 × 1px 精密参考线
+     - Teenage Engineering：地面单轨 3D 白膜浮雕节点，主角行至节点时实时上色显影
+     - 故事站主角高颜值赛璐璐序列帧（Sprite Sheet）沿黄蓝弹性路轨随滚轮步进
+     ========================================================= -->
+<section
+  class="rc-ed-atlas"
+  id="recruiter-experience-hub"
+  data-walk-atlas
+  data-event-count={timelineEvents.length}
+  aria-label="三大经历综合横向时间轴"
+>
+  <!-- 兼容 Hero 6 格目录的平滑跳转锚点 -->
+  <span class="tl-anchor-proxy" id="recruiter-projects" aria-hidden="true"></span>
+  <span class="tl-anchor-proxy" id="recruiter-internship" aria-hidden="true"></span>
+  <span class="tl-anchor-proxy" id="recruiter-campus" aria-hidden="true"></span>
+
+  <!-- 1. Oryzo 无缝接轨：工业集线转接环咬住上方 3D 粗黄蓝双管，平滑收束为 2D 骨架线直连横轴 -->
+  <div class="ed-conduit" aria-hidden="true">
+    <div class="ed-coupler">
+      <div class="ed-coupler-collar">
+        <span class="collar-port is-y"></span>
+        <span class="collar-port is-b"></span>
+      </div>
+      <svg class="ed-coupler-funnel" viewBox="0 0 120 52" fill="none">
+        <!-- 外墨黑包边漏斗平滑收束（上宽 64px 咬合 3D 管 → 下窄 12px 接 2D 骨架） -->
+        <path d="M 38 0 C 38 22, 55 24, 56 52" stroke="#141518" stroke-width="11" fill="none" />
+        <path d="M 82 0 C 82 22, 65 24, 64 52" stroke="#141518" stroke-width="11" fill="none" />
+        <!-- 黄蓝双芯平滑收束 -->
+        <path d="M 38 0 C 38 22, 55 24, 56 52" stroke="#DFC052" stroke-width="5.5" fill="none" />
+        <path d="M 82 0 C 82 22, 65 24, 64 52" stroke="#5B88C2" stroke-width="5.5" fill="none" />
+      </svg>
+      <span class="ed-coupler-node"></span>
+    </div>
+    <div class="ed-intro-strip">
+      <span class="ed-mono">02 — 04 / CHRONICLE</span>
+      <span class="ed-hair-rule"></span>
+      <span class="ed-mono ed-muted">2023 → 2026 · SCROLL TO WALK</span>
+    </div>
+  </div>
+
+  <!-- 2. 桌面端 Sticky 无框画册横卷跑道（移动端自动切换为清爽竖向单轨） -->
+  <div class="ed-runway" data-tl-runway>
+    <div class="ed-sticky" data-tl-sticky>
+      <!-- 顶部极细画册页眉（零笨重黑胶囊，纯 Kenta Toshikura 坐标感） -->
+      <header class="ed-topbar">
+        <div class="ed-top-left">
+          <span class="ed-idx-readout" data-tl-active-label>01 / 07</span>
+          <span class="ed-top-slash">/</span>
+          <span class="ed-top-title" data-tl-active-title>{timelineEvents[0].title}</span>
+        </div>
+        <span class="ed-top-coord">ARCHIVE · SCROLL OR ← →</span>
+      </header>
+
+      <!-- 主画册舞台 -->
+      <div class="ed-stage">
+        <div class="ed-track" data-tl-track>
+          {
+            timelineEvents.map((ev, idx) => {
+              const layout = layoutVariants[idx % layoutVariants.length];
+              return (
+                <article
+                  class={`ed-spread ed-spread--${layout} is-accent-${ev.accent}`}
+                  data-tl-station={idx}
+                  data-tl-action={ev.action}
+                  data-tl-kaomoji={ev.kaomoji}
+                  data-tl-year={ev.year}
+                  data-tl-title={ev.title}
+                  data-active={idx === 0 ? 'true' : 'false'}
+                >
+                  <!-- 超大极淡年份水印（Aristide Benoist 空间纵深感） -->
+                  <span class="ed-ghost-year" aria-hidden="true">{ev.year}</span>
+
+                  <!-- 反卡片主义：0 粗黑框、0 投影，纯无框大图 + 杂志裸排右栏 -->
+                  <div class="ed-spread-grid">
+                    <figure class="ed-media" data-flip-media={ev.flippable ? 'true' : undefined} data-flipped="false">
+                      <div class="ed-media-frame">
+                        <img src={ev.image} alt={ev.title} loading="lazy" decoding="async" />
+                        {ev.flippable && (
+                          <div class="ed-media-back">
+                            <span class="ed-back-kicker">{ev.kindLabel} · BACKSTAGE</span>
+                            <p class="ed-back-text">{ev.summary}</p>
+                            <ul class="ed-back-list">
+                              {ev.highlights.map((h) => <li>{h}</li>)}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                      <figcaption class="ed-media-cap">
+                        <span>FIG. 0{ev.num} — {ev.kindLabel}</span>
+                        {ev.flippable ? (
+                          <button type="button" class="ed-flip-btn" data-ed-flip>
+                            ↻ 查看幕后笔记
+                          </button>
+                        ) : (
+                          <span>{ev.dateLabel}</span>
+                        )}
+                      </figcaption>
+                    </figure>
+
+                    <div class="ed-editorial-copy">
+                      <div class="ed-copy-meta">
+                        <span class="ed-num">0{ev.num}</span>
+                        <span class="ed-meta-line"></span>
+                        <span class="ed-date">{ev.dateLabel}</span>
+                        <span class="ed-kaomoji-inline">{ev.kaomoji}</span>
+                      </div>
+
+                      <h3 class="ed-headline">{ev.title}</h3>
+                      <p class="ed-role">{ev.subtitle}</p>
+                      <p class="ed-summary">{ev.summary}</p>
+
+                      <ul class="ed-points">
+                        {ev.highlights.map((h) => <li>{h}</li>)}
+                      </ul>
+
+                      <div class="ed-tags">
+                        {ev.tags.map((t) => <span>{t}</span>)}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 1px 极细垂线将跨页基线焊接到地面白膜浮雕方砖 -->
+                  <div class="ed-node-column">
+                    <span class="ed-hair-drop" aria-hidden="true"></span>
+                    <button
+                      type="button"
+                      class={`ed-mold-node is-accent-${ev.accent}`}
+                      data-tl-jump={idx}
+                      data-rendered={idx === 0 ? 'true' : 'false'}
+                      aria-label={`跳至 ${ev.year} ${ev.title}`}
+                    >
+                      <canvas
+                        class="ed-clay-canvas"
+                        data-clay-relief={ev.emoji}
+                        data-clay-num={ev.num}
+                      ></canvas>
+                      <span class="ed-node-color" aria-hidden="true">{ev.emoji}</span>
+                    </button>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <!-- 地面活体弹性黄蓝双轨（SVG 随主角步态弹性微凹 + 走过点亮） -->
+        <div class="ed-road-layer" aria-hidden="true">
+          <svg class="ed-road-svg" viewBox="0 0 1200 80" preserveAspectRatio="none">
+            <path
+              d="M 0 40 L 1200 40"
+              fill="none"
+              stroke="rgba(20,21,24,0.16)"
+              stroke-width="1.2"
+              stroke-dasharray="4 6"
+            />
+            <path
+              data-road-ink
+              d="M 0 40 L 220 40"
+              fill="none"
+              stroke="#141518"
+              stroke-width="9"
+              stroke-linecap="round"
+            />
+            <path
+              data-road-yellow
+              d="M 0 38 L 220 38"
+              fill="none"
+              stroke="#DFC052"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path
+              data-road-blue
+              d="M 0 42 L 220 42"
+              fill="none"
+              stroke="#5B88C2"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <circle data-road-spark cx="220" cy="40" r="4.5" fill="#DFC052" stroke="#141518" stroke-width="1.8" />
+          </svg>
+        </div>
+
+        <!-- 高颜值赛璐璐序列帧主角（踩在黄蓝路轨上随滚轮切帧步行） -->
+        <div class="ed-walker-anchor">
+          <RecruiterWalkerSvg />
+        </div>
+      </div>
+
+      <!-- 3. 底部去重极简标尺（仅 4 个唯一年份 + 7 颗极细节点，彻底零重叠） -->
+      <nav class="ed-ruler" aria-label="时间轴标尺">
+        <div class="ed-ruler-years" aria-hidden="true">
+          {uniqueYears.map((yr) => <span>{yr}</span>)}
+        </div>
+
+        <div class="ed-ruler-bar">
+          <div class="ed-ruler-fill" data-tl-ruler-fill></div>
+          <div class="ed-ruler-dots">
+            {
+              timelineEvents.map((ev, idx) => (
+                <button
+                  type="button"
+                  class:list={['ed-ruler-dot', { 'is-active': idx === 0 }]}
+                  data-tl-ruler-btn={idx}
+                  data-tl-jump={idx}
+                  title={`${ev.year} · ${ev.title}`}
+                  aria-label={`跳至 ${ev.year} ${ev.title}`}
+                >
+                  <span class="dot-core"></span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 底部黄蓝双轨转竖继续向下，无缝汇入 06 教育背景 -->
+  <div class="ed-exit" aria-hidden="true">
+    <div class="ed-stem ed-stem--out">
+      <span class="rail-y"></span>
+      <span class="rail-b"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-ed-atlas {
+    position: relative;
+    width: 100%;
+    background: #eceef2;
+    border-radius: 0;
+    color: #141518;
+    scroll-margin-top: 72px;
+  }
+
+  .tl-anchor-proxy {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .ed-mono {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .ed-muted {
+    color: var(--ink-secondary);
+  }
+
+  /* 1. 顶部 3D → 2D 工业集线转接环（彻底消除粗细断层与悬空截断） */
+  .ed-conduit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 clamp(24px, 4vw, 56px) 6px;
+  }
+  .ed-coupler {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: -10px;
+    z-index: 2;
+  }
+  .ed-coupler-collar {
+    width: 84px;
+    height: 12px;
+    border-radius: 3px;
+    background: #141518;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 10px rgba(20, 21, 24, 0.16);
+  }
+  .collar-port {
+    width: 24px;
+    height: 4px;
+    border-radius: 2px;
+  }
+  .collar-port.is-y {
+    background: var(--spine-yellow);
+  }
+  .collar-port.is-b {
+    background: var(--spine-blue);
+  }
+  .ed-coupler-funnel {
+    width: 120px;
+    height: 52px;
+    display: block;
+    margin-top: -2px;
+  }
+  .ed-coupler-node {
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    background: var(--spine-yellow);
+    border: 2px solid #141518;
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+  .ed-stem {
+    display: flex;
+    gap: 3px;
+    height: 36px;
+    padding: 0 2.5px;
+    background: #141518;
+  }
+  .ed-stem .rail-y {
+    width: 4px;
+    background: var(--spine-yellow);
+  }
+  .ed-stem .rail-b {
+    width: 4px;
+    background: var(--spine-blue);
+  }
+  .ed-intro-strip {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 3px;
+  }
+  .ed-hair-rule {
+    flex: 1;
+    height: 1px;
+    background: rgba(20, 21, 24, 0.14);
+  }
+
+  /* 2. Sticky 竖滚转横推跑道 */
+  .ed-runway {
+    position: relative;
+    height: 560vh;
+  }
+  .ed-sticky {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 74px 0 22px;
+  }
+
+  /* 顶部极简画册页眉 */
+  .ed-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 clamp(24px, 4vw, 56px);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    z-index: 6;
+  }
+  .ed-top-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .ed-idx-readout {
+    font-weight: 700;
+    color: #141518;
+  }
+  .ed-top-slash {
+    color: rgba(20, 21, 24, 0.25);
+  }
+  .ed-top-title {
+    font-family: var(--font-zh);
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ed-top-coord {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  /* 主舞台 */
+  .ed-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 36px;
+  }
+
+  /* 地面活体黄蓝路轨 */
+  .ed-road-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    height: 60px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .ed-road-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  /* 高颜值序列帧主角锚点 */
+  .ed-walker-anchor {
+    position: absolute;
+    left: 18%;
+    bottom: 52px;
+    transform: translateX(-50%);
+    z-index: 7;
+    pointer-events: none;
+  }
+
+  /* 横向杂志跨页轨（超大留白间距，单屏只聚焦 1 个主跨页） */
+  .ed-track {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(110px, 14vw, 220px);
+    padding-left: 18vw;
+    padding-right: 36vw;
+    will-change: transform;
+  }
+
+  .ed-spread {
+    position: relative;
+    flex: 0 0 clamp(620px, 64vw, 860px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    opacity: 0.34;
+    transform: translateY(10px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ed-spread[data-active='true'] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 超大极淡年份水印 */
+  .ed-ghost-year {
+    position: absolute;
+    right: -12px;
+    top: -42px;
+    font-family: var(--font-display);
+    font-size: clamp(5.5rem, 12vw, 11.5rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: rgba(20, 21, 24, 0.055);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  /* 非对称画册双栏（无任何黑框与阴影） */
+  .ed-spread-grid {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: clamp(24px, 3.4vw, 48px);
+    align-items: center;
+  }
+  .ed-spread--portrait .ed-spread-grid {
+    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.15fr);
+    align-items: end;
+  }
+  .ed-spread--square .ed-spread-grid {
+    grid-template-columns: minmax(240px, 0.86fr) minmax(0, 1.05fr);
+  }
+
+  /* 无框杂志裸图 */
+  .ed-media {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ed-media-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #dde1e7;
+  }
+  .ed-spread--portrait .ed-media-frame {
+    aspect-ratio: 3 / 4;
+    max-height: 44dvh;
+  }
+  .ed-spread--square .ed-media-frame {
+    aspect-ratio: 1 / 1;
+    max-height: 42dvh;
+  }
+  .ed-media-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  }
+  .ed-spread[data-active='true'] .ed-media-frame img {
+    transform: scale(1.02);
+  }
+
+  /* 实习幕后翻转层（零粗框，深墨极简档案覆盖） */
+  .ed-media-back {
+    position: absolute;
+    inset: 0;
+    background: #141518;
+    color: #f7f8fa;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.32s ease;
+  }
+  .ed-media[data-flipped='true'] .ed-media-back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ed-back-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--spine-yellow);
+  }
+  .ed-back-text {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: rgba(247, 248, 250, 0.9);
+  }
+  .ed-back-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.76rem;
+    color: rgba(247, 248, 250, 0.72);
+  }
+
+  .ed-media-cap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-secondary);
+    padding-top: 4px;
+    border-top: 1px solid rgba(20, 21, 24, 0.14);
+  }
+  .ed-flip-btn {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--spine-blue);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+  .ed-flip-btn:hover {
+    color: #141518;
+  }
+
+  /* 右侧彻底无框杂志裸排文字（Kenta Toshikura 极简呼吸感） */
+  .ed-editorial-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ed-copy-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--ink-secondary);
+  }
+  .ed-num {
+    font-weight: 700;
+    color: #141518;
+  }
+  .ed-meta-line {
+    width: 24px;
+    height: 1px;
+    background: rgba(20, 21, 24, 0.32);
+  }
+  .ed-kaomoji-inline {
+    margin-left: auto;
+    font-family: var(--font-display), 'Reenie Beanie', var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--spine-blue);
+    font-weight: 700;
+  }
+
+  .ed-headline {
+    font-family: var(--font-zh);
+    font-weight: 400;
+    font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: #141518;
+  }
+  .ed-role {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--spine-blue);
+  }
+  .ed-summary {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(20, 21, 24, 0.84);
+    max-width: 44ch;
+  }
+
+  .ed-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(20, 21, 24, 0.14);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+  .ed-points li {
+    position: relative;
+    padding-left: 14px;
+  }
+  .ed-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(20, 21, 24, 0.35);
+  }
+
+  .ed-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-secondary);
+  }
+  .ed-tags span::before {
+    content: '#';
+    opacity: 0.45;
+    margin-right: 1px;
+  }
+
+  /* 1px 垂线 + Teenage Engineering 3D 白膜浮雕节点（唯一实体方砖焦点） */
+  .ed-node-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 24px;
+  }
+  .ed-hair-drop {
+    width: 1px;
+    height: 30px;
+    background: rgba(20, 21, 24, 0.28);
+  }
+  .ed-mold-node {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    border: 1.5px solid #141518;
+    border-radius: 10px;
+    background: #e9ebee;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(20, 26, 42, 0.08);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.38s ease, box-shadow 0.38s ease;
+  }
+  .ed-clay-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 1;
+    transition: opacity 0.42s ease, transform 0.42s ease;
+  }
+  .ed-node-color {
+    position: relative;
+    z-index: 2;
+    font-size: 1.7rem;
+    line-height: 1;
+    opacity: 0;
+    transform: scale(0.72);
+    transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ed-mold-node[data-rendered='true'] {
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 10px 22px rgba(20, 26, 42, 0.14);
+  }
+  .ed-mold-node[data-rendered='true'].is-accent-yellow {
+    background: var(--spine-yellow);
+  }
+  .ed-mold-node[data-rendered='true'].is-accent-blue {
+    background: var(--spine-blue);
+  }
+  .ed-mold-node[data-rendered='true'].is-accent-ink {
+    background: #141518;
+  }
+  .ed-mold-node[data-rendered='true'] .ed-clay-canvas {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+  .ed-mold-node[data-rendered='true'] .ed-node-color {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  /* 3. 底部去重极简标尺（零文字重叠） */
+  .ed-ruler {
+    padding: 0 clamp(24px, 4vw, 56px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 6;
+  }
+  .ed-ruler-years {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+  }
+  .ed-ruler-bar {
+    position: relative;
+    height: 14px;
+    display: flex;
+    align-items: center;
+  }
+  .ed-ruler-bar::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(20, 21, 24, 0.22);
+  }
+  .ed-ruler-fill {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 2.5px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--spine-yellow) 0%, var(--spine-blue) 100%);
+    pointer-events: none;
+  }
+  .ed-ruler-dots {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ed-ruler-dot {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+  .ed-ruler-dot .dot-core {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #eceef2;
+    border: 1.5px solid rgba(20, 21, 24, 0.45);
+    transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+  }
+  .ed-ruler-dot:hover .dot-core,
+  .ed-ruler-dot.is-active .dot-core {
+    transform: scale(1.65);
+    background: var(--spine-yellow);
+    border-color: #141518;
+  }
+
+  /* 底部出口（零缝隙直连 06 教育背景顶部接轨） */
+  .ed-exit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+  }
+  .ed-stem--out {
+    height: 36px;
+  }
+
+  /* =========================================================
+     移动端（<= 900px）：自动切换为清爽无框竖向单轨时间轴
+     ========================================================= */
+  @media (max-width: 900px) {
+    .ed-runway {
+      height: auto !important;
+    }
+    .ed-sticky {
+      position: relative;
+      height: auto;
+      overflow: visible;
+      padding: 18px 0 28px;
+      gap: 20px;
+    }
+    .ed-top-coord,
+    .ed-road-layer,
+    .ed-walker-anchor,
+    .ed-ruler {
+      display: none;
+    }
+    .ed-stage {
+      display: block;
+      padding: 0 20px 0 38px;
+    }
+    .ed-stage::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--spine-yellow) 0%, var(--spine-blue) 100%);
+    }
+    .ed-track {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 44px;
+      padding: 0;
+      transform: none !important;
+    }
+    .ed-spread {
+      flex: none;
+      width: 100%;
+      opacity: 1;
+      transform: none;
+    }
+    .ed-spread-grid,
+    .ed-spread--portrait .ed-spread-grid,
+    .ed-spread--square .ed-spread-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .ed-ghost-year {
+      font-size: 4.2rem;
+      top: -16px;
+      right: 0;
+    }
+    .ed-node-column {
+      order: -1;
+      flex-direction: row;
+      margin-left: 0;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .ed-hair-drop {
+      display: none;
+    }
+    .ed-mold-node {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ed-spread,
+    .ed-media-frame img,
+    .ed-mold-node,
+    .ed-clay-canvas,
+    .ed-node-color {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  import { paintClayReliefCanvas } from '../scripts/clayRelief';
+
+  const atlas = document.querySelector<HTMLElement>('[data-walk-atlas]');
+  if (atlas) {
+    // 1. 绘制 Teenage Engineering 3D 白膜浮雕节点
+    atlas.querySelectorAll<HTMLCanvasElement>('[data-clay-relief]').forEach((canvas) => {
+      paintClayReliefCanvas(canvas, canvas.dataset.clayRelief || '🧩', {
+        size: 160,
+        indexLabel: canvas.dataset.clayNum || '',
+        glyphScale: 0.62,
+      });
+    });
+
+    // 2. 实习幕后笔记切换
+    atlas.addEventListener('click', (e) => {
+      const target = e.target as Element | null;
+      const btn = target?.closest<HTMLButtonElement>('[data-ed-flip]');
+      if (!btn) return;
+      const fig = btn.closest<HTMLElement>('[data-flip-media]');
+      if (!fig) return;
+      const next = fig.getAttribute('data-flipped') !== 'true';
+      fig.setAttribute('data-flipped', next ? 'true' : 'false');
+      btn.textContent = next ? '↻ 返回画面' : '↻ 查看幕后笔记';
+    });
+
+    // 3. 单轨横推 + 活体黄蓝路轨弹性互动 + 4 帧序列图步频切帧
+    const runway = atlas.querySelector<HTMLElement>('[data-tl-runway]');
+    const track = atlas.querySelector<HTMLElement>('[data-tl-track]');
+    const stations = Array.from(atlas.querySelectorAll<HTMLElement>('[data-tl-station]'));
+    const rulerFill = atlas.querySelector<HTMLElement>('[data-tl-ruler-fill]');
+    const rulerBtns = Array.from(atlas.querySelectorAll<HTMLButtonElement>('[data-tl-ruler-btn]'));
+    const activeLabel = atlas.querySelector<HTMLElement>('[data-tl-active-label]');
+    const activeTitle = atlas.querySelector<HTMLElement>('[data-tl-active-title]');
+
+    const walkerEl = atlas.querySelector<HTMLElement>('[data-yb-walker]');
+    const kaomojiEl = atlas.querySelector<HTMLElement>('[data-walker-kaomoji]');
+
+    const roadInk = atlas.querySelector<SVGPathElement>('[data-road-ink]');
+    const roadY = atlas.querySelector<SVGPathElement>('[data-road-yellow]');
+    const roadB = atlas.querySelector<SVGPathElement>('[data-road-blue]');
+    const roadSpark = atlas.querySelector<SVGCircleElement>('[data-road-spark]');
+
+    const recruiterScroll = atlas.closest<HTMLElement>('[data-recruiter-scroll]');
+    const isStandalone = Boolean(atlas.closest('.recruiter.is-standalone'));
+    const scroller: HTMLElement | Window = !isStandalone && recruiterScroll ? recruiterScroll : window;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+    let targetP = 0;
+    let currentP = 0;
+    let lastP = 0;
+    let frameAcc = 0;
+    let activeIdx = 0;
+    let inView = false;
+    let rafId = 0;
+
+    function getMaxShift() {
+      if (!track || !runway) return 0;
+      return Math.max(0, track.scrollWidth - runway.clientWidth);
+    }
+
+    function readProgress() {
+      if (!runway || window.innerWidth <= 900) return;
+      const rect = runway.getBoundingClientRect();
+      const vpH = !isStandalone && recruiterScroll ? recruiterScroll.clientHeight : window.innerHeight;
+      const vpTop = !isStandalone && recruiterScroll ? recruiterScroll.getBoundingClientRect().top : 0;
+      const travel = Math.max(1, rect.height - vpH);
+      targetP = clamp01((vpTop - rect.top) / travel);
+    }
+
+    function jumpToStation(idx: number) {
+      if (!runway || window.innerWidth <= 900) return;
+      const clamped = Math.max(0, Math.min(stations.length - 1, idx));
+      const ratio = stations.length > 1 ? clamped / (stations.length - 1) : 0;
+      const vpH = !isStandalone && recruiterScroll ? recruiterScroll.clientHeight : window.innerHeight;
+      const travel = Math.max(1, runway.offsetHeight - vpH);
+      const behavior: ScrollBehavior = reducedMotion ? 'auto' : 'smooth';
+
+      if (!isStandalone && recruiterScroll) {
+        const baseTop = runway.getBoundingClientRect().top - recruiterScroll.getBoundingClientRect().top + recruiterScroll.scrollTop;
+        recruiterScroll.scrollTo({ top: baseTop + travel * ratio, behavior });
+      } else {
+        const baseTop = runway.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: baseTop + travel * ratio, behavior });
+      }
+    }
+
+    // 底部极简标尺 & 白膜方砖点击平滑直达
+    atlas.querySelectorAll<HTMLElement>('[data-tl-jump]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(btn.dataset.tlJump || '0', 10);
+        if (!Number.isNaN(idx)) jumpToStation(idx);
+      });
+    });
+
+    // 键盘 ← / → 快速切换时间轴节点（仅横卷在视口激活时生效）
+    window.addEventListener('keydown', (e) => {
+      if (!inView || window.innerWidth <= 900) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      e.preventDefault();
+      jumpToStation(activeIdx + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    function updateRoadCurve(walkerRatioX: number, sag: number) {
+      const wx = Math.round(walkerRatioX * 1200);
+      const leftDip = Math.max(0, wx - 110);
+      const rightDip = Math.min(1200, wx + 110);
+      const buildPath = (baseY: number) =>
+        `M 0 ${baseY} L ${leftDip} ${baseY} Q ${wx} ${(baseY + sag).toFixed(1)} ${rightDip} ${baseY}`;
+
+      roadInk?.setAttribute('d', buildPath(40));
+      roadY?.setAttribute('d', buildPath(38));
+      roadB?.setAttribute('d', buildPath(42));
+      roadSpark?.setAttribute('cx', String(wx));
+      roadSpark?.setAttribute('cy', (40 + sag * 0.55).toFixed(1));
+    }
+
+    function tick() {
+      if (!inView) {
+        rafId = 0;
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+      if (window.innerWidth <= 900) return;
+
+      readProgress();
+      currentP = reducedMotion ? targetP : currentP + (targetP - currentP) * 0.12;
+      const velocity = Math.abs(currentP - lastP);
+      lastP = currentP;
+
+      const maxShift = getMaxShift();
+      const shiftX = currentP * maxShift;
+      if (track) track.style.transform = `translate3d(${-shiftX.toFixed(1)}px, 0, 0)`;
+      if (rulerFill) rulerFill.style.width = `${(currentP * 100).toFixed(2)}%`;
+
+      const exactIdx = currentP * Math.max(1, stations.length - 1);
+      const nearestIdx = Math.round(exactIdx);
+      const distToNode = Math.abs(exactIdx - nearestIdx);
+
+      if (nearestIdx !== activeIdx) {
+        activeIdx = nearestIdx;
+        stations.forEach((st, i) => {
+          const isAct = i === activeIdx;
+          st.setAttribute('data-active', isAct ? 'true' : 'false');
+          st.querySelector('[data-rendered]')?.setAttribute('data-rendered', isAct ? 'true' : 'false');
+        });
+        rulerBtns.forEach((b, i) => b.classList.toggle('is-active', i === activeIdx));
+        const curSt = stations[activeIdx];
+        if (activeLabel) activeLabel.textContent = `0${activeIdx + 1} / 0${stations.length}`;
+        if (activeTitle && curSt) activeTitle.textContent = curSt.dataset.tlTitle || '';
+        if (kaomojiEl && curSt) kaomojiEl.textContent = curSt.dataset.tlKaomoji || '(ง •̀_•́)ง';
+      }
+
+      // 4 帧序列图步频绑定滚轮速度 + 黄蓝路轨弹性形变
+      const isWalking = !reducedMotion && velocity > 0.0004;
+      const curAction = stations[activeIdx]?.dataset.tlAction || 'project';
+      const nearNode = distToNode < 0.25;
+
+      if (walkerEl) {
+        if (isWalking) {
+          walkerEl.setAttribute('data-state', 'walk');
+          frameAcc += velocity * 68;
+          const frameIdx = Math.floor(frameAcc) % 4;
+          walkerEl.setAttribute('data-frame', String(frameIdx));
+          const stepSag = 4 + (frameIdx % 2 === 0 ? 5.5 : 1.5);
+          updateRoadCurve(0.18, stepSag);
+        } else {
+          walkerEl.setAttribute('data-frame', '0');
+          const nextState = nearNode ? curAction : 'idle';
+          walkerEl.setAttribute('data-state', nextState);
+          const idleSag = !reducedMotion && nextState === 'campus' ? -4.5 : 2.5;
+          updateRoadCurve(0.18, idleSag);
+        }
+      }
+    }
+
+    // 离屏休眠：横卷离开视口时暂停 rAF，进入视口立即唤醒（省电不发烫）
+    const viewIo = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        if (inView && !rafId) {
+          readProgress();
+          rafId = requestAnimationFrame(tick);
+        } else if (!inView && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { root: !isStandalone && recruiterScroll ? recruiterScroll : null, rootMargin: '120px 0px' }
+    );
+    viewIo.observe(atlas);
+
+    if (window.innerWidth <= 900) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const node = entry.target.querySelector<HTMLElement>('[data-rendered]');
+            if (node) node.setAttribute('data-rendered', entry.isIntersecting ? 'true' : 'false');
+          });
+        },
+        { root: !isStandalone && recruiterScroll ? recruiterScroll : null, threshold: 0.3 }
+      );
+      stations.forEach((st) => io.observe(st));
+    }
+
+    scroller.addEventListener('scroll', readProgress, { passive: true });
+    window.addEventListener('resize', readProgress, { passive: true });
+    readProgress();
+  }
+</script>

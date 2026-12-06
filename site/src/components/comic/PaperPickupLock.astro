@@ -1,4 +1,6 @@
 ---
+import StoryboardSlot from './StoryboardSlot.astro';
+
 interface PickupItem {
   id: string;
   actLabel: string;
@@ -7,18 +9,31 @@ interface PickupItem {
   y: number;
   rotate: number;
   tone: 'mist' | 'mint' | 'butter' | 'lilac';
+  recruiterTarget?: string;
+}
+
+interface PlaceholderSpec {
+  filename: string;
+  ratio?: string;
+  styleLabel?: string;
+  hint: string;
+  badge?: string;
 }
 
 interface Props {
   items: PickupItem[];
   image?: string;
+  placeholder?: PlaceholderSpec;
   lockScroll?: boolean;
+  unlockCopy?: string;
 }
 
 const {
   items,
-  image = '/assets/shot-09-pick-papers.webp',
+  image,
+  placeholder,
   lockScroll = true,
+  unlockCopy = '4 份资料已收齐！可点击上方已收集胶囊直达 RECRUITER 对应栏目，或继续向下推进。',
 } = Astro.props;
 ---
 
@@ -40,26 +55,54 @@ const {
     <div class="pickup-tray" data-pickup-tray aria-live="polite">
       {
         items.map((item) => (
-          <span
-            class:list={['tray-chip', `tray-chip--${item.tone}`]}
-            data-tray-chip={item.id}
-            data-picked="false"
-          >
-            {item.actLabel}
-          </span>
+          item.recruiterTarget ? (
+            <button
+              type="button"
+              class:list={['tray-chip', 'tray-chip--link', `tray-chip--${item.tone}`]}
+              data-tray-chip={item.id}
+              data-picked="false"
+              data-open-recruiter={item.recruiterTarget}
+              title={`拾取后可点击跳转 RECRUITER · ${item.actLabel}`}
+            >
+              <span>{item.actLabel}</span>
+              <span class="tray-jump-arrow" aria-hidden="true">↗</span>
+            </button>
+          ) : (
+            <span
+              class:list={['tray-chip', `tray-chip--${item.tone}`]}
+              data-tray-chip={item.id}
+              data-picked="false"
+            >
+              {item.actLabel}
+            </span>
+          )
         ))
       }
     </div>
   </div>
 
   <div class="pickup-arena">
-    <img
-      class="pickup-bg"
-      src={image}
-      alt="散落在地面的履历文件"
-      loading="lazy"
-      decoding="async"
-    />
+    {
+      image ? (
+        <img
+          class="pickup-bg"
+          src={image}
+          alt="散落在地面的履历文件"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        placeholder && (
+          <StoryboardSlot
+            filename={placeholder.filename}
+            ratio={placeholder.ratio}
+            styleLabel={placeholder.styleLabel}
+            hint={placeholder.hint}
+            badge={placeholder.badge}
+          />
+        )
+      )
+    }
     <div class="pickup-grid-overlay" aria-hidden="true"></div>
 
     {
@@ -100,7 +143,7 @@ const {
 
   <div class="pickup-unlock-banner" data-pickup-banner hidden>
     <span class="unlock-badge">UNLOCKED</span>
-    <span class="unlock-copy">资料已收齐！向下滚动进入幕 0–6</span>
+    <span class="unlock-copy">{unlockCopy}</span>
   </div>
 </section>
 
@@ -224,6 +267,9 @@ const {
   }
 
   .tray-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     padding: 5px 12px;
     border-radius: var(--radius-pill);
     border: 2px solid var(--ink-primary);
@@ -232,13 +278,35 @@ const {
     font-weight: 700;
     opacity: 0.35;
     transform: scale(0.95);
-    transition: opacity 0.24s var(--ease-snap), transform 0.32s var(--ease-punch);
+    transition:
+      opacity 0.24s var(--ease-snap),
+      transform 0.32s var(--ease-punch),
+      background 0.2s var(--ease-snap);
+  }
+
+  .tray-chip--link {
+    cursor: pointer;
+  }
+
+  .tray-chip--link[data-picked='false'] {
+    pointer-events: none;
   }
 
   .tray-chip[data-picked='true'] {
     opacity: 1;
     transform: translateY(-2px) scale(1);
     box-shadow: 0 3px 0 var(--ink-primary);
+  }
+
+  .tray-chip--link[data-picked='true']:hover {
+    background: var(--burst-yellow);
+    color: var(--ink-primary);
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  .tray-jump-arrow {
+    font-size: 0.8em;
+    opacity: 0.8;
   }
 
   .tray-chip--mist { background: var(--pastel-mist); color: var(--ink-primary); }

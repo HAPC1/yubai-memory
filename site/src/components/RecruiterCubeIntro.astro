@@ -1,0 +1,2786 @@
+---
+import { skillStickers, cubeFaces } from '../data/skillStickers';
+import RecruiterDesignCraft from './RecruiterDesignCraft.astro';
+import RecruiterHorizontalBridge from './RecruiterHorizontalBridge.astro';
+import RecruiterDataHorizontal from './RecruiterDataHorizontal.astro';
+import RecruiterAiMediaWings from './RecruiterAiMediaWings.astro';
+---
+
+<!-- =========================================================
+     YUBAI-MEMORY · 3D 潮玩单长屏统一动效舞台（Silencio 唯一主体范式）
+     - 同一颗 3×3 魔方 + 单个 WebGL 上下文贯穿全卷（零分页断层 / 零重建闪屏）
+     - Stage 00 引入：黄蓝 3D 双管道穿出 + 27 块飞入拼装（FACE 01 · YB）
+     - Stage 01 视觉：双层拧转翻至 FACE 02 · VIS，偏右伴行（左侧留出 ~60% 排版安全区）
+     - Stage 02 数据：拧转翻至 FACE 03 · DAT，偏左伴行（右侧留出 ~60% 排版安全区）
+     - Stage 03 AI×新媒体：深墨极性反转（#141518），归中压在巨字横幅前（FACE 05 AI ↔ FACE 06 MED）
+     - Stage 04 闭环：切回浅灰 #ECEEF2，归中轻旋 + 黄蓝双轨底端汇拢
+     - 周界 HUD：左侧极窄竖排跑马灯 + 右下角渐进式「能力清单小票」（支持点击快跳）
+     ========================================================= -->
+<section
+  class="rc-cube-journey"
+  id="recruiter-strengths-intro"
+  data-cube-intro
+  aria-label="01 个人特长 · 单长屏 3D 魔方统一动效舞台"
+>
+  <!-- Layer 1 (z:1)：连续极性背景（浅灰 #ECEEF2 ↔ 深墨 #141518 平滑过渡） -->
+  <div class="cj-bg-layer" aria-hidden="true">
+    <div class="cj-bg-sticky">
+      <div class="cj-bg-light"></div>
+      <div class="cj-bg-dark" data-cj-dark-bg></div>
+    </div>
+  </div>
+
+  <!-- Layer 2 (z:3)：连续流动的 5 段动效轨道（无 pin 锁屏，仅保留布局安全区参考框） -->
+  <div class="cj-flow" data-cj-flow>
+    <!-- 顶部轻桥：零缝隙承接 Hero 破框黄蓝双线 -->
+    <div class="cj-bridge">
+      <span class="cj-bridge-tag">01 · PERSONAL CAPABILITY / SINGLE-CANVAS 3D MOTION</span>
+      <span class="cj-bridge-hand">comics → 1 cube · 3 chapters ↓</span>
+    </div>
+
+    <!-- STAGE 00 · 引入拼装段（压缩至 155dvh，消除尾段空滚；词块移至 Canvas 上层 z:7 杜绝 3D 管道遮挡文字） -->
+    <div class="cj-stage cj-stage--intro" data-cj-stage="0" id="cj-stage-0">
+      <div class="cj-intro-sticky">
+        <div class="cj-cue">
+          <span data-ci-cue>向下滚动 · 唤醒黄蓝 3D 双管道并拼装魔方</span>
+          <span class="cj-cue-arrow">↓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 01 · 视觉与设计（魔方偏右伴行，左侧 Rauno Craft 可玩标本排版） -->
+    <div class="cj-stage cj-stage--chapter cj-stage--left-zone" data-cj-stage="1" id="cj-stage-1">
+      <div class="cj-safe-zone cj-safe-zone--left" data-cj-zone="1">
+        <div class="cj-zone-head">
+          <span class="cj-zone-index">#01</span>
+          <span class="cj-zone-mono">VISUAL &amp; CRAFT · FACE 02 / VIS</span>
+          <span class="cj-zone-pill">CUBE RIGHT →</span>
+        </div>
+        <RecruiterDesignCraft />
+      </div>
+    </div>
+
+    <!-- STAGE 01.5 · 创意魔方 → 数据魔方 横向滚动叙事中间页（Pulsenova 风格灰白黑版式） -->
+    <RecruiterHorizontalBridge />
+
+    <!-- STAGE 02 · 数据与调研开场（魔方偏左伴行，右侧 The Pudding 极简裸排导语，与 Stage 01 1:1 平衡） -->
+    <div class="cj-stage cj-stage--chapter cj-stage--right-zone" data-cj-stage="3" id="cj-stage-2">
+      <div class="cj-safe-zone cj-safe-zone--right" data-cj-zone="2">
+        <div class="cj-zone-head">
+          <span class="cj-zone-pill">← CUBE LEFT</span>
+          <span class="cj-zone-mono">DATA &amp; RESEARCH · FACE 03 / DAT</span>
+          <span class="cj-zone-index">#02</span>
+        </div>
+
+        <div class="cj-data-opener">
+          <h3 class="cj-do-title">用数据把模糊直觉，拆成可复现的增长坐标。</h3>
+          <p class="cj-do-lead">
+            不堆砌花哨大屏，只围绕「提出假设 → 清洗样本 → 统计检验 → 业务决策」四步，把每一组数字变成可验证的行动依据。
+          </p>
+
+          <div class="cj-do-metrics">
+            <div>
+              <span>VALID N</span>
+              <strong>864</strong>
+            </div>
+            <div>
+              <span>ALPHA α</span>
+              <strong>0.892</strong>
+            </div>
+            <div>
+              <span>CVR LIFT</span>
+              <strong class="is-mint">+24.1%</strong>
+            </div>
+          </div>
+
+          <div class="cj-do-pipeline">
+            <span>01 问卷星</span>
+            <i>→</i>
+            <span>02 SQL</span>
+            <i>→</i>
+            <span>03 SPSS</span>
+            <i>→</i>
+            <span>04 Power BI</span>
+          </div>
+
+          <button type="button" class="cj-do-cta" data-cj-jump="4">
+            向下展开 The Pudding 风格横向数据实验台 ↓
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 02.5 · 数据魔方 → 深墨 AI 横向滚动数据叙事（The Pudding 视觉散文范式） -->
+    <RecruiterDataHorizontal />
+
+    <!-- STAGE 03 · AI × 新媒体（深墨极性反转 #141518 + 左右白色按钮展开横向滚动，不点直接跳过） -->
+    <div class="cj-stage cj-stage--dark" data-cj-stage="5" id="cj-stage-3">
+      <div class="cj-dark-flanks" aria-hidden="true">
+        <span>#03</span>
+        <span>DARK POLARITY · FACE 05 AI ↔ FACE 06 MED</span>
+        <span>#03</span>
+      </div>
+
+      <!-- Silencio 风格巨字背景跑马灯：夹在 3D 魔方后方穿插 -->
+      <div class="cj-marquee-band" aria-hidden="true">
+        <div class="cj-marquee-track">
+          <span>AI × NEW MEDIA · INTELLIGENT WORKFLOWS · </span>
+          <span>AI × NEW MEDIA · INTELLIGENT WORKFLOWS · </span>
+        </div>
+      </div>
+
+      <RecruiterAiMediaWings />
+    </div>
+
+    <!-- STAGE 04 · Oryzo 边界即转场（魔方随滚动完整拆解离场，仅留黄蓝 3D 双管垂直下穿接轨） -->
+    <div class="cj-stage cj-stage--finale" data-cj-stage="6" id="cj-stage-4">
+      <div class="cj-finale-top">
+        <span class="cj-zone-mono">04 / DISASSEMBLE · TILES TO TIMELINE ↓</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layer 3 (z:5)：常驻单 WebGL 3D 魔方舞台 + 周界 HUD（左竖轨 + 顶控 + 词块前景层 + 右下渐进式小票） -->
+  <div class="cj-stage-overlay">
+    <div class="cj-sticky-viewport" data-cj-viewport>
+      <canvas class="cj-canvas" data-ci-canvas aria-label="3D 魔方单长屏全程动效舞台"></canvas>
+
+      <!-- Stage 00 词块前景层（z:7 严格位于 WebGL 管道之上、顶部 HUD 之下，彻底消除管道压字） -->
+      <div class="cj-clack-stage" aria-live="polite">
+        <div class="cj-clack-kicker" data-ci-kicker>
+          <span class="cj-dot"></span>
+          <span>00 / ASSEMBLE · FACE 01 YB</span>
+          <span class="cj-hand">20 tools · 1 cube</span>
+        </div>
+
+        <div class="cj-clack-row">
+          <span class="cj-block is-square" data-ci-clack>用</span>
+          <span class="cj-block is-pill is-slot" data-ci-clack>
+            <span class="cj-slot-win">
+              <span class="cj-slot-track" data-ci-slot>
+                <span>视觉设计</span>
+                <span>数据分析</span>
+                <span>AI 智能体</span>
+                <span>新媒体运营</span>
+              </span>
+            </span>
+          </span>
+          <span class="cj-block is-square" data-ci-clack>把想法</span>
+          <span class="cj-block is-pill" data-ci-clack>做成</span>
+          <span class="cj-block is-square is-accent" data-ci-clack>立体作品</span>
+        </div>
+      </div>
+
+      <!-- 顶部极简 HUD：实时状态 + 自动巡航 -->
+      <div class="cj-hud-top">
+        <div class="cj-hud-left">
+          <span class="cj-status-dot" data-cj-dot></span>
+          <span class="cj-mono" data-ci-prog>00 ASSEMBLE · 00%</span>
+        </div>
+
+        <!-- 移动端紧凑进度点 / 桌面端快跳 -->
+        <nav class="cj-mini-steps" aria-label="章节动效快跳">
+          <button type="button" class="cj-step-pill is-active" data-cj-jump="0">00</button>
+          <button type="button" class="cj-step-pill" data-cj-jump="1">01</button>
+          <button type="button" class="cj-step-pill" data-cj-jump="2">STORY</button>
+          <button type="button" class="cj-step-pill" data-cj-jump="3">02</button>
+          <button type="button" class="cj-step-pill" data-cj-jump="4">DATA</button>
+          <button type="button" class="cj-step-pill" data-cj-jump="5">03</button>
+          <button type="button" class="cj-step-pill" data-cj-jump="6">FIN</button>
+        </nav>
+
+        <button type="button" class="cj-demo-btn" data-ci-autoplay>自动巡航 ▶</button>
+      </div>
+
+      <!-- 左侧极窄竖排跑马灯（Silencio #lateral 范式，桌面端） -->
+      <aside class="cj-left-rail" aria-hidden="true">
+        <div class="cj-rail-track">
+          <span>© YUBAI-MEMORY · 1 CUBE · 20 TOOLS · 01 VIS · 02 DAT · 03 AI×MED ·&nbsp;</span>
+          <span>© YUBAI-MEMORY · 1 CUBE · 20 TOOLS · 01 VIS · 02 DAT · 03 AI×MED ·&nbsp;</span>
+        </div>
+      </aside>
+
+      <!-- 右下角渐进式「能力清单小票」（Silencio #ticket 范式，随滚动逐章打印） -->
+      <aside class="cj-receipt" data-cj-receipt aria-label="能力清单进度小票">
+        <div class="cj-receipt-head">
+          <span>YUBAI SPEC</span>
+          <span>20 TOOLS</span>
+        </div>
+        <div class="cj-receipt-rule"></div>
+        <div class="cj-receipt-sub">** CUBE CAPABILITY **</div>
+        <div class="cj-receipt-rule"></div>
+
+        <ul class="cj-receipt-list">
+          <li class="cj-receipt-row is-printed is-active" data-cj-ticket-row="0">
+            <button type="button" data-cj-jump="0">
+              <span class="cj-r-title">00 CORE CUBE <em>x27</em></span>
+              <span class="cj-r-ref">REF: FACE-01 YB</span>
+            </button>
+          </li>
+          <li class="cj-receipt-row" data-cj-ticket-row="1">
+            <button type="button" data-cj-jump="1">
+              <span class="cj-r-title">01 VISUAL <em>x04</em></span>
+              <span class="cj-r-ref">Ps · Ai · Figma · Canva</span>
+            </button>
+          </li>
+          <li class="cj-receipt-row" data-cj-ticket-row="2">
+            <button type="button" data-cj-jump="2">
+              <span class="cj-r-title">01.5 STORY <em>→</em></span>
+              <span class="cj-r-ref">H-Scroll Visual Narrative</span>
+            </button>
+          </li>
+          <li class="cj-receipt-row" data-cj-ticket-row="3">
+            <button type="button" data-cj-jump="3">
+              <span class="cj-r-title">02 DATA <em>x04</em></span>
+              <span class="cj-r-ref">SQL · PBI · SPSS · 问卷星</span>
+            </button>
+          </li>
+          <li class="cj-receipt-row" data-cj-ticket-row="4">
+            <button type="button" data-cj-jump="4">
+              <span class="cj-r-title">02.5 LAB <em>→</em></span>
+              <span class="cj-r-ref">Pudding Data H-Scroll</span>
+            </button>
+          </li>
+          <li class="cj-receipt-row" data-cj-ticket-row="5">
+            <button type="button" data-cj-jump="5">
+              <span class="cj-r-title">03 AI×MEDIA <em>x07</em></span>
+              <span class="cj-r-ref">Gemini · 即梦 · 新媒体</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="cj-receipt-foot" data-cj-ticket-foot>
+          <div class="cj-receipt-rule"></div>
+          <div class="cj-receipt-total">
+            <span>TOTAL</span>
+            <strong>20 TOOLS ✓</strong>
+          </div>
+          <svg class="cj-barcode" viewBox="0 0 140 24" aria-hidden="true">
+            <rect x="0" y="0" width="3" height="24" />
+            <rect x="6" y="0" width="1.5" height="24" />
+            <rect x="10" y="0" width="4" height="24" />
+            <rect x="17" y="0" width="2" height="24" />
+            <rect x="22" y="0" width="1.5" height="24" />
+            <rect x="27" y="0" width="5" height="24" />
+            <rect x="35" y="0" width="2" height="24" />
+            <rect x="40" y="0" width="3" height="24" />
+            <rect x="46" y="0" width="1.5" height="24" />
+            <rect x="51" y="0" width="4" height="24" />
+            <rect x="58" y="0" width="2" height="24" />
+            <rect x="63" y="0" width="1.5" height="24" />
+            <rect x="68" y="0" width="5" height="24" />
+            <rect x="76" y="0" width="2" height="24" />
+            <rect x="81" y="0" width="3" height="24" />
+            <rect x="88" y="0" width="1.5" height="24" />
+            <rect x="92" y="0" width="4" height="24" />
+            <rect x="100" y="0" width="2" height="24" />
+            <rect x="105" y="0" width="3.5" height="24" />
+            <rect x="112" y="0" width="1.5" height="24" />
+            <rect x="116" y="0" width="4.5" height="24" />
+            <rect x="124" y="0" width="2" height="24" />
+            <rect x="129" y="0" width="3" height="24" />
+            <rect x="135" y="0" width="5" height="24" />
+          </svg>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-cube-journey {
+    --cj-ink: #141518;
+    --cj-muted: #5f6570;
+    --cj-line: rgba(20, 21, 24, 0.14);
+    --cj-glass: rgba(255, 255, 255, 0.74);
+    --cj-glass-border: rgba(255, 255, 255, 0.92);
+
+    position: relative;
+    width: 100%;
+    border-radius: 28px 28px 0 0;
+    background: #eceef2;
+    color: var(--cj-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    overflow: clip;
+    transition: color 0.35s ease;
+  }
+
+  .rc-cube-journey.is-dark {
+    --cj-ink: #f7f8fa;
+    --cj-muted: rgba(247, 248, 250, 0.62);
+    --cj-line: rgba(247, 248, 250, 0.16);
+    --cj-glass: rgba(28, 30, 38, 0.72);
+    --cj-glass-border: rgba(255, 255, 255, 0.14);
+  }
+
+  /* =========================================================
+     Layer 1 (z:1) · 连续极性背景（浅灰 ↔ 深墨平滑交叉淡入）
+     ========================================================= */
+  .cj-bg-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .cj-bg-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .cj-bg-light,
+  .cj-bg-dark {
+    position: absolute;
+    inset: 0;
+  }
+  .cj-bg-light {
+    background:
+      radial-gradient(circle at 22% 16%, rgba(220, 228, 236, 0.88), transparent 46%),
+      radial-gradient(circle at 78% 72%, rgba(239, 236, 230, 0.82), transparent 48%),
+      #eceef2;
+  }
+  .cj-bg-dark {
+    opacity: 0;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(223, 192, 82, 0.14), transparent 42%),
+      radial-gradient(circle at 18% 76%, rgba(91, 136, 194, 0.16), transparent 46%),
+      #141518;
+    will-change: opacity;
+  }
+
+  /* =========================================================
+     Layer 2 (z:3) · 连续滚动 5 段动效流（无 pin 锁屏）
+     ========================================================= */
+  .cj-flow {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+  }
+
+  .cj-bridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 126px 16px 4px;
+    text-align: center;
+  }
+  .cj-bridge-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--cj-muted);
+  }
+  .cj-bridge-hand {
+    font-family: 'SmileySans', 'Space Mono', sans-serif;
+    font-size: 0.96rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--spine-blue);
+  }
+
+  /* Stage 00 · 引入拼装段（紧凑 155dvh，顶部预留 134px 彻底避让 .cj-hud-top + Navbar） */
+  .cj-stage--intro {
+    position: relative;
+    height: 155dvh;
+  }
+  .cj-intro-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 134px 20px 26px;
+    pointer-events: none;
+  }
+
+  .cj-clack-stage {
+    position: absolute;
+    top: 132px;
+    left: 20px;
+    right: 20px;
+    z-index: 7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .cj-clack-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--cj-muted);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .cj-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--spine-blue);
+  }
+  .cj-hand {
+    font-family: 'SmileySans', 'Space Mono', sans-serif;
+    font-size: 0.92rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: var(--spine-blue);
+  }
+  .cj-clack-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    perspective: 600px;
+  }
+  .cj-block {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 18px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #141518;
+    font-family: var(--font-zh);
+    font-size: clamp(0.98rem, 1.5vw, 1.2rem);
+    box-shadow:
+      0 10px 24px rgba(20, 24, 36, 0.08),
+      0 1px 2px rgba(20, 24, 36, 0.05),
+      inset 0 1px 0 #ffffff;
+    border: 1px solid rgba(20, 21, 24, 0.06);
+    opacity: 0;
+    transform: translateY(22px) rotateX(-38deg) scale(0.92);
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+  }
+  .cj-block.is-square {
+    border-radius: 7px;
+  }
+  .cj-block.is-pill {
+    border-radius: 999px;
+    padding: 0 22px;
+  }
+  .cj-block.is-accent {
+    background: #141518;
+    color: var(--spine-yellow);
+  }
+  .cj-block.is-slot {
+    color: var(--spine-blue);
+    min-width: 128px;
+  }
+  .cj-slot-win {
+    display: block;
+    height: 28px;
+    overflow: hidden;
+  }
+  .cj-slot-track {
+    display: flex;
+    flex-direction: column;
+  }
+  .cj-slot-track span {
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .cj-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.74);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #5f6570;
+    box-shadow: 0 8px 20px rgba(20, 24, 36, 0.06);
+  }
+  .cj-cue-arrow {
+    color: var(--spine-blue);
+    font-weight: 700;
+  }
+
+  /* Stage 01 & 02 · 左右非对称伴行安全区（预留左竖轨 + 右下小票周界通道） */
+  .cj-stage--chapter {
+    min-height: 105dvh;
+    display: flex;
+    align-items: center;
+    padding: 88px 64px 88px 64px;
+  }
+  .cj-stage--left-zone {
+    justify-content: flex-start;
+    padding-left: clamp(56px, 5.5vw, 84px);
+    padding-right: clamp(56px, 5.5vw, 84px);
+  }
+  .cj-stage--right-zone {
+    min-height: 116dvh;
+    justify-content: flex-end;
+    padding-left: clamp(56px, 5.5vw, 84px);
+    padding-right: clamp(216px, 16vw, 240px);
+  }
+
+  .cj-safe-zone {
+    width: min(50%, 540px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: opacity 0.35s ease, transform 0.45s var(--ease-out);
+  }
+  .cj-safe-zone--left {
+    width: min(56%, 596px);
+  }
+  .cj-safe-zone--right {
+    width: min(56%, 560px);
+  }
+
+  /* Stage 02 · The Pudding 风格清爽数据开场（与 Stage 01 1:1 呼吸感平衡） */
+  .cj-data-opener {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    pointer-events: auto;
+  }
+  .cj-do-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1.68rem, 2.6vw, 2.38rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--cj-ink);
+    text-wrap: balance;
+  }
+  .cj-do-lead {
+    font-family: var(--font-zh);
+    font-size: 0.9rem;
+    line-height: 1.68;
+    color: var(--cj-muted);
+    max-width: 44ch;
+  }
+  .cj-do-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--cj-line);
+    border-bottom: 1px solid var(--cj-line);
+  }
+  .cj-do-metrics div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cj-do-metrics span {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--cj-muted);
+  }
+  .cj-do-metrics strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+    line-height: 1;
+    color: var(--cj-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .cj-do-metrics strong.is-mint {
+    color: #169c79;
+  }
+  .cj-do-pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--cj-ink);
+  }
+  .cj-do-pipeline span {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--cj-line);
+  }
+  .cj-do-pipeline i {
+    font-style: normal;
+    color: #169c79;
+    font-weight: 700;
+  }
+  .cj-do-cta {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #141518;
+    color: #24c49a;
+    box-shadow: 0 10px 24px rgba(20, 26, 42, 0.12);
+    transition: transform 0.2s var(--ease-punch), background 0.2s;
+  }
+  .cj-do-cta:hover {
+    transform: translateY(-2px);
+    background: #169c79;
+    color: #ffffff;
+  }
+  .cj-zone-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cj-zone-index {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--cj-ink);
+  }
+  .cj-zone-mono {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--cj-muted);
+  }
+  .cj-zone-pill {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--cj-line);
+    background: var(--cj-glass);
+    color: var(--spine-blue);
+  }
+
+  .cj-zone-wire {
+    min-height: clamp(260px, 38vh, 360px);
+    border-radius: 22px;
+    border: 1px dashed var(--cj-line);
+    background: rgba(255, 255, 255, 0.36);
+    backdrop-filter: blur(8px);
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .cj-zone-title {
+    font-family: var(--font-zh);
+    font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+    line-height: 1.2;
+    color: var(--cj-ink);
+  }
+  .cj-zone-sub {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--cj-muted);
+    max-width: 48ch;
+  }
+  .cj-zone-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .cj-zone-tags span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--cj-line);
+    color: var(--cj-muted);
+    background: rgba(255, 255, 255, 0.52);
+  }
+
+  /* Stage 03 · 深墨极性反转 + 巨字背景跑马灯 + 对称双翼展开剧场 */
+  .cj-stage--dark {
+    min-height: 112dvh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 86px clamp(44px, 4.5vw, 76px) 58px;
+    overflow: hidden;
+  }
+  .cj-dark-flanks {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    color: var(--cj-muted);
+  }
+  .cj-dark-flanks span:first-child,
+  .cj-dark-flanks span:last-child {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--spine-yellow);
+  }
+
+  .cj-marquee-band {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+    padding: 18px 0;
+    user-select: none;
+  }
+  .cj-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: cjMarqueeX 24s linear infinite;
+  }
+  .cj-marquee-track span {
+    font-family: var(--font-display);
+    font-size: clamp(3.6rem, 9.2vw, 7.8rem);
+    line-height: 0.94;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: rgba(247, 248, 250, 0.14);
+  }
+  @keyframes cjMarqueeX {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .cj-safe-zone--split {
+    width: 100%;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 28%) 1fr;
+    align-items: end;
+    gap: 20px;
+  }
+  .cj-split-col {
+    border-radius: 20px;
+    border: 1px dashed rgba(247, 248, 250, 0.18);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cj-split-col.is-right {
+    text-align: right;
+    align-items: flex-end;
+  }
+  .cj-split-spacer {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    color: rgba(223, 192, 82, 0.62);
+    padding-bottom: 12px;
+  }
+
+  /* Stage 04 · Oryzo 边界即转场（130dvh 滚轮拆解跑道：魔方逐块拆解铺平，直连下方履历骨架） */
+  .cj-stage--finale {
+    min-height: 130dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 76px 24px 26px;
+    text-align: center;
+  }
+  .cj-finale-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .cj-finale-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .cj-handoff-cue {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(20, 21, 24, 0.24);
+    background: rgba(255, 255, 255, 0.86);
+    color: var(--cj-ink);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+  .cj-handoff-cue:hover {
+    border-color: var(--cj-ink);
+    background: #ffffff;
+    transform: translateY(2px);
+  }
+
+  /* =========================================================
+     Layer 3 (z:5) · 常驻单 WebGL 舞台 + 周界 HUD
+     ========================================================= */
+  .cj-stage-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .cj-sticky-viewport {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .cj-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* 顶部极简控制条（顶栏隐退时避让右上切换胶囊；顶栏唤出下移 56px 时占满全宽防挤压） */
+  .cj-hud-top {
+    position: absolute;
+    top: calc(var(--safe-top) + 8px);
+    left: 20px;
+    right: calc(var(--safe-x) + 196px);
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    pointer-events: none;
+    transition: transform 0.32s var(--ease-out), right 0.32s var(--ease-out);
+  }
+  :global(html.is-recruiter:not(.is-nav-receded)) .cj-hud-top {
+    right: 20px;
+    transform: translateY(56px);
+  }
+  .cj-hud-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--cj-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--cj-glass-border);
+    box-shadow: 0 8px 22px rgba(20, 26, 42, 0.06);
+  }
+  .cj-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--spine-blue);
+    transition: background 0.3s ease;
+  }
+  .cj-mono {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+    color: var(--cj-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .cj-mini-steps {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--cj-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--cj-glass-border);
+    box-shadow: 0 8px 22px rgba(20, 26, 42, 0.06);
+    pointer-events: auto;
+  }
+  .cj-step-pill {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--cj-muted);
+    transition: background 0.2s, color 0.2s;
+  }
+  .cj-step-pill:hover {
+    color: var(--cj-ink);
+  }
+  .cj-step-pill.is-active {
+    background: var(--cj-ink);
+    color: var(--spine-yellow);
+  }
+  .rc-cube-journey.is-dark .cj-step-pill.is-active {
+    background: var(--spine-yellow);
+    color: #141518;
+  }
+
+  .cj-demo-btn {
+    pointer-events: auto;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: #141518;
+    color: var(--spine-yellow);
+    box-shadow: 0 8px 20px rgba(20, 26, 42, 0.12);
+    transition: transform 0.2s var(--ease-punch), background 0.2s;
+  }
+  .rc-cube-journey.is-dark .cj-demo-btn {
+    background: var(--spine-yellow);
+    color: #141518;
+  }
+  .cj-demo-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  /* 左侧极窄竖排轨道（Silencio 范式） */
+  .cj-left-rail {
+    position: absolute;
+    left: 10px;
+    top: 72px;
+    bottom: 24px;
+    width: 26px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    opacity: 0.62;
+  }
+  .cj-rail-track {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    display: flex;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    color: var(--cj-muted);
+    animation: cjRailScroll 26s linear infinite;
+  }
+  @keyframes cjRailScroll {
+    from {
+      transform: rotate(180deg) translateY(0);
+    }
+    to {
+      transform: rotate(180deg) translateY(-50%);
+    }
+  }
+
+  /* 右下角渐进式「能力清单小票」（Silencio #ticket 范式） */
+  .cj-receipt {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 184px;
+    padding: 12px 13px;
+    border-radius: 10px 10px 4px 4px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: #141518;
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 18px 42px rgba(20, 26, 42, 0.12),
+      0 1px 2px rgba(20, 26, 42, 0.06);
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    line-height: 1.4;
+    pointer-events: auto;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .rc-cube-journey.is-dark .cj-receipt {
+    background: rgba(247, 248, 250, 0.94);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  }
+  .rc-cube-journey.is-hscroll-focus .cj-receipt {
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+  }
+  .rc-cube-journey.is-hscroll-focus .cj-left-rail {
+    opacity: 0.16;
+  }
+  .cj-left-rail,
+  .cj-receipt {
+    transition: opacity 0.32s ease, transform 0.36s var(--ease-out), background 0.3s ease, border-color 0.3s ease;
+  }
+  .cj-receipt-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .cj-receipt-sub {
+    text-align: center;
+    padding: 4px 0;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #5f6570;
+  }
+  .cj-receipt-rule {
+    border-top: 1px dashed rgba(20, 21, 24, 0.24);
+    margin: 5px 0;
+  }
+  .cj-receipt-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cj-receipt-row {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      max-height 0.42s var(--ease-out),
+      opacity 0.32s ease,
+      transform 0.36s var(--ease-out);
+  }
+  .cj-receipt-row.is-printed {
+    max-height: 46px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .cj-receipt-row button {
+    width: 100%;
+    text-align: left;
+    padding: 5px 6px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    transition: background 0.18s ease;
+  }
+  .cj-receipt-row button:hover {
+    background: rgba(91, 136, 194, 0.12);
+  }
+  .cj-receipt-row.is-active button {
+    background: rgba(20, 21, 24, 0.07);
+    box-shadow: inset 2.5px 0 0 var(--spine-blue);
+  }
+  .cj-r-title {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: #141518;
+  }
+  .cj-r-title em {
+    font-style: normal;
+    color: var(--spine-blue);
+  }
+  .cj-r-ref {
+    font-size: 0.57rem;
+    color: #5f6570;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cj-receipt-foot {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.48s var(--ease-out), opacity 0.34s ease;
+  }
+  .cj-receipt-foot.is-printed {
+    max-height: 74px;
+    opacity: 1;
+  }
+  .cj-receipt-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 2px 6px;
+    font-weight: 700;
+  }
+  .cj-receipt-total strong {
+    color: #141518;
+    background: var(--spine-yellow);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .cj-barcode {
+    width: 100%;
+    height: 20px;
+    fill: #141518;
+    opacity: 0.86;
+  }
+
+  @media (max-width: 900px) {
+    .cj-left-rail,
+    .cj-receipt {
+      display: none;
+    }
+    .cj-hud-top {
+      top: calc(var(--safe-top) + 54px);
+      left: 12px;
+      right: 12px;
+      gap: 8px;
+      transform: none !important;
+    }
+    .cj-demo-btn {
+      padding: 6px 11px;
+      font-size: 0.64rem;
+    }
+    .cj-step-pill {
+      padding: 4px 8px;
+      font-size: 0.62rem;
+    }
+    .cj-stage--chapter,
+    .cj-stage--left-zone,
+    .cj-stage--right-zone {
+      padding: 84px 18px 40px;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .cj-safe-zone {
+      width: 100%;
+    }
+    .cj-stage--dark {
+      padding: 84px 18px 52px;
+    }
+    .cj-safe-zone--split {
+      grid-template-columns: 1fr;
+    }
+    .cj-split-spacer {
+      display: none;
+    }
+    .cj-split-col.is-right {
+      text-align: left;
+      align-items: flex-start;
+    }
+    .cj-hud-left {
+      display: none;
+    }
+    .cj-block {
+      height: 36px;
+      padding: 0 12px;
+    }
+  }
+</style>
+
+<script define:vars={{ skillStickers, cubeFaces }}>
+  window.__RC_CUBE_INTRO_DATA__ = { skillStickers, cubeFaces };
+</script>
+
+<script>
+  import * as THREE from 'three';
+  import gsap from 'gsap';
+  import { buildUnifiedCubeRig, type TwistableCubeRig } from '../scripts/cubeFactory';
+
+  const journeyEl = document.querySelector<HTMLElement>('[data-cube-intro]');
+  if (journeyEl) {
+    const data = (window as any).__RC_CUBE_INTRO_DATA__;
+    const recruiterRoot = journeyEl.closest<HTMLElement>('[data-recruiter]');
+    const overlayScroll = journeyEl.closest<HTMLElement>('[data-recruiter-scroll]');
+    const isStandalone = Boolean(recruiterRoot?.classList.contains('is-standalone'));
+    const useOverlayScroll = Boolean(overlayScroll && !isStandalone);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+    const viewportEl = journeyEl.querySelector<HTMLElement>('[data-cj-viewport]')!;
+    const canvas = journeyEl.querySelector<HTMLCanvasElement>('[data-ci-canvas]')!;
+    const darkBgEl = journeyEl.querySelector<HTMLElement>('[data-cj-dark-bg]');
+    const progEl = journeyEl.querySelector<HTMLElement>('[data-ci-prog]');
+    const dotEl = journeyEl.querySelector<HTMLElement>('[data-cj-dot]');
+    const cueEl = journeyEl.querySelector<HTMLElement>('[data-ci-cue]');
+    const kickerEl = journeyEl.querySelector<HTMLElement>('[data-ci-kicker]');
+    const clackBlocks = journeyEl.querySelectorAll<HTMLElement>('[data-ci-clack]');
+    const slotTrack = journeyEl.querySelector<HTMLElement>('[data-ci-slot]');
+    const autoBtn = journeyEl.querySelector<HTMLButtonElement>('[data-ci-autoplay]');
+    const topBtn = journeyEl.querySelector<HTMLButtonElement>('[data-cj-top]');
+    const stageEls = [0, 1, 2, 3, 4, 5, 6].map((i) => journeyEl.querySelector<HTMLElement>(`[data-cj-stage="${i}"]`)!);
+    const stepPills = journeyEl.querySelectorAll<HTMLButtonElement>('.cj-step-pill');
+    const ticketRows = journeyEl.querySelectorAll<HTMLElement>('[data-cj-ticket-row]');
+    const ticketFoot = journeyEl.querySelector<HTMLElement>('[data-cj-ticket-foot]');
+
+    // Horizontal narrative bridge DOM refs (Stage 01.5 · Creative Gallery)
+    const hbStageEl = stageEls[2];
+    const hbViewport = journeyEl.querySelector<HTMLElement>('[data-hb-viewport]');
+    const hbTrack = journeyEl.querySelector<HTMLElement>('[data-hb-track]');
+    const hbCubeSlot = journeyEl.querySelector<HTMLElement>('[data-hb-cube-slot]');
+    const hbBar = journeyEl.querySelector<HTMLElement>('[data-hb-bar]');
+    const hbPct = journeyEl.querySelector<HTMLElement>('[data-hb-pct]');
+    const hbChBtns = journeyEl.querySelectorAll<HTMLButtonElement>('[data-hb-ch]');
+    const hbParallaxEls = journeyEl.querySelectorAll<HTMLElement>('[data-hb-parallax]');
+    const hbSkewEls = journeyEl.querySelectorAll<HTMLElement>('[data-hb-skew]');
+    const hbPillarBtns = journeyEl.querySelectorAll<HTMLButtonElement>('[data-hb-pillar]');
+    const hbHeroDesc = journeyEl.querySelector<HTMLElement>('[data-hb-hero-desc]');
+    const hbSpineSvg = journeyEl.querySelector<SVGSVGElement>('[data-hb-spine-svg]');
+    const hbSpineGhost = journeyEl.querySelector<SVGPathElement>('[data-hb-spine="ghost"]');
+    const hbSpineInk = journeyEl.querySelector<SVGPathElement>('[data-hb-spine="ink"]');
+    const hbSpineYellow = journeyEl.querySelector<SVGPathElement>('[data-hb-spine="yellow"]');
+    const hbSpineBlue = journeyEl.querySelector<SVGPathElement>('[data-hb-spine="blue"]');
+    const hbSpineNodes = journeyEl.querySelector<SVGGElement>('[data-hb-spine-nodes]');
+    const hbTipYellow = journeyEl.querySelector<SVGCircleElement>('[data-hb-spine-tip="yellow"]');
+    const hbTipBlue = journeyEl.querySelector<SVGCircleElement>('[data-hb-spine-tip="blue"]');
+    let hbSpineLens = { ink: 0, y: 0, b: 0 };
+    let hbNodeThresholds: { el: SVGRectElement; at: number }[] = [];
+
+    // Horizontal data narrative DOM refs (Stage 02.5 · The Pudding Data Essay)
+    const dhStageEl = stageEls[4];
+    const dhViewport = journeyEl.querySelector<HTMLElement>('[data-dh-viewport]');
+    const dhTrack = journeyEl.querySelector<HTMLElement>('[data-dh-track]');
+    const dhCubeSlot = journeyEl.querySelector<HTMLElement>('[data-dh-cube-slot]');
+    const dhBar = journeyEl.querySelector<HTMLElement>('[data-dh-bar]');
+    const dhPct = journeyEl.querySelector<HTMLElement>('[data-dh-pct]');
+    const dhChBtns = journeyEl.querySelectorAll<HTMLButtonElement>('[data-dh-ch]');
+    const dhSpineSvg = journeyEl.querySelector<SVGSVGElement>('[data-dh-spine-svg]');
+    const dhSpineGhost = journeyEl.querySelector<SVGPathElement>('[data-dh-spine="ghost"]');
+    const dhSpineYellow = journeyEl.querySelector<SVGPathElement>('[data-dh-spine="yellow"]');
+    const dhSpineBlue = journeyEl.querySelector<SVGPathElement>('[data-dh-spine="blue"]');
+    const dhSpineNodes = journeyEl.querySelector<SVGGElement>('[data-dh-spine-nodes]');
+    const dhTipYellow = journeyEl.querySelector<SVGCircleElement>('[data-dh-spine-tip="yellow"]');
+    const dhTipBlue = journeyEl.querySelector<SVGCircleElement>('[data-dh-spine-tip="blue"]');
+    let dhSpineLens = { y: 0, b: 0 };
+    let dhNodeThresholds: { el: SVGCircleElement; at: number }[] = [];
+    let dhDwellShifts = { survey: 0, pbi: 0, max: 0 };
+
+    // Stage 02.5 滚动联动可视化元素（STEP 01 问卷点阵/漏斗 + STEP 04 Power BI 柱线图）
+    const dhSurveyBox = journeyEl.querySelector<HTMLElement>('[data-dh-anim-survey]');
+    const dhSurveyDots = journeyEl.querySelectorAll<HTMLElement>('[data-dh-dot]');
+    const dhFunnelBars = journeyEl.querySelectorAll<HTMLElement>('[data-dh-funnel-bar]');
+    const dhFunnelCounts = journeyEl.querySelectorAll<HTMLElement>('[data-dh-funnel-count]');
+    const dhSurveyMetrics = journeyEl.querySelector<HTMLElement>('[data-dh-survey-metrics]');
+
+    const dhPbiBox = journeyEl.querySelector<HTMLElement>('[data-dh-anim-pbi]');
+    const dhPbiBars = journeyEl.querySelectorAll<SVGRectElement>('[data-dh-anim-pbi] [data-dl-bar]');
+    const dhPbiTrend = journeyEl.querySelector<SVGPathElement>('[data-dh-anim-pbi] [data-dl-trend-line]');
+    const dhPbiDots = journeyEl.querySelectorAll<SVGCircleElement>('[data-dh-anim-pbi] [data-dl-dot]');
+    const dhPbiAnno = journeyEl.querySelector<SVGGElement>('[data-dh-pbi-anno]');
+    const dhPbiKpi = journeyEl.querySelector<HTMLElement>('[data-dh-pbi-kpi]');
+    let lastSurveyP = -1;
+    let lastPbiP = -1;
+
+    let initialized = false;
+    let rafId = 0;
+    let running = false;
+    let inView = false;
+
+    let renderer: THREE.WebGLRenderer;
+    let camera: THREE.PerspectiveCamera;
+    let scene: THREE.Scene;
+    let fog: THREE.Fog;
+    let hemiLight: THREE.HemisphereLight;
+    let keyLight: THREE.DirectionalLight;
+    let rimLight: THREE.DirectionalLight;
+    let rig: TwistableCubeRig;
+    let shadowPlane: THREE.Mesh;
+    let shadowMat: THREE.MeshBasicMaterial;
+
+    let introPipeGroup: THREE.Group;
+    let introYGeo: THREE.TubeGeometry;
+    let introBGeo: THREE.TubeGeometry;
+    let introYCount = 0;
+    let introBCount = 0;
+    let introYMat: THREE.MeshPhysicalMaterial;
+    let introBMat: THREE.MeshPhysicalMaterial;
+
+    let finalePipeGroup: THREE.Group;
+    let finaleYGeo: THREE.TubeGeometry;
+    let finaleBGeo: THREE.TubeGeometry;
+    let finaleYCount = 0;
+    let finaleBCount = 0;
+
+    // Continuous stage progress u in [0, 6.99] + dual horizontal scroll progress h, d in [0, 1]
+    let targetU = 0;
+    let curU = 0;
+    let targetH = 0;
+    let curH = 0;
+    let targetD = 0;
+    let curD = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+    let assembledFired = false;
+    let clackFired = false;
+    let slotStep = 0;
+    let activeStageIdx = -1;
+    let activeHbCh = -1;
+    let activeDhCh = -1;
+    let isDarkApplied = false;
+    let isHscrollFocusApplied = false;
+    let autoTween: gsap.core.Tween | null = null;
+    const popProxy = { s: 1 };
+    const dataPulseProxy = { twist: 0 };
+    const stage3WingProxy = { side: 0, rotZ: 0, faceTarget: 0, faceMix: 0 };
+    let stage3WingState: 'center' | 'ai' | 'media' = 'center';
+    const clock = new THREE.Clock();
+
+    const lightFogColor = new THREE.Color('#eceef2');
+    const darkFogColor = new THREE.Color('#141518');
+    const lightRimColor = new THREE.Color('#8bb4f0');
+    const darkRimColor = new THREE.Color('#dfc052');
+    const lightGroundColor = new THREE.Color('#cfd7e4');
+    const darkGroundColor = new THREE.Color('#1c202b');
+
+    const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const smoothstep = (e0: number, e1: number, x: number) => {
+      const t = clamp01((x - e0) / Math.max(0.0001, e1 - e0));
+      return t * t * (3 - 2 * t);
+    };
+    const easeOutBack = (t: number) => {
+      const c1 = 1.35;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+
+    function initThree() {
+      if (initialized) return;
+      initialized = true;
+
+      scene = new THREE.Scene();
+      fog = new THREE.Fog('#eceef2', 12, 24);
+      scene.fog = fog;
+
+      const w = viewportEl.clientWidth || window.innerWidth;
+      const h = viewportEl.clientHeight || window.innerHeight;
+      camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
+      camera.position.set(0, -0.1, 9.8);
+
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(w, h, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+
+      hemiLight = new THREE.HemisphereLight('#ffffff', '#cfd7e4', 1.38);
+      scene.add(hemiLight);
+      keyLight = new THREE.DirectionalLight('#fffaf0', 1.55);
+      keyLight.position.set(6, 8, 7);
+      scene.add(keyLight);
+      rimLight = new THREE.DirectionalLight('#8bb4f0', 0.98);
+      rimLight.position.set(-7, -3, 5);
+      scene.add(rimLight);
+
+      // 1. Intro 黄蓝 3D 双管道（从 Hero 中轴无缝穿入）
+      introPipeGroup = new THREE.Group();
+      scene.add(introPipeGroup);
+
+      const yellowCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.14, 5.2, -0.6),
+        new THREE.Vector3(-0.85, 2.8, -2.2),
+        new THREE.Vector3(2.8, 0.9, -2.1),
+        new THREE.Vector3(3.1, -0.7, 1.7),
+        new THREE.Vector3(-2.6, -1.9, 2.2),
+        new THREE.Vector3(-1.1, -3.5, -0.6),
+        new THREE.Vector3(2.1, -5.8, -1.1),
+      ]);
+      const blueCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.14, 5.2, -0.8),
+        new THREE.Vector3(-0.55, 2.95, -2.45),
+        new THREE.Vector3(3.05, 1.05, -2.35),
+        new THREE.Vector3(3.38, -0.55, 1.45),
+        new THREE.Vector3(-2.35, -1.72, 1.95),
+        new THREE.Vector3(-0.82, -3.35, -0.85),
+        new THREE.Vector3(2.35, -5.8, -1.35),
+      ]);
+
+      introYGeo = new THREE.TubeGeometry(yellowCurve, 180, 0.135, 18, false);
+      introBGeo = new THREE.TubeGeometry(blueCurve, 180, 0.105, 18, false);
+      introYCount = introYGeo.index ? introYGeo.index.count : 0;
+      introBCount = introBGeo.index ? introBGeo.index.count : 0;
+      introYGeo.setDrawRange(0, 0);
+      introBGeo.setDrawRange(0, 0);
+
+      introYMat = new THREE.MeshPhysicalMaterial({
+        color: '#DFC052',
+        roughness: 0.28,
+        metalness: 0.05,
+        clearcoat: 0.5,
+        clearcoatRoughness: 0.18,
+        transparent: true,
+        opacity: 1,
+      });
+      introBMat = new THREE.MeshPhysicalMaterial({
+        color: '#5B88C2',
+        roughness: 0.28,
+        metalness: 0.06,
+        clearcoat: 0.5,
+        clearcoatRoughness: 0.18,
+        transparent: true,
+        opacity: 1,
+      });
+      introPipeGroup.add(new THREE.Mesh(introYGeo, introYMat), new THREE.Mesh(introBGeo, introBMat));
+
+      // 2. Stage 04 向下引出黄蓝双轨（取消打结收尾，沿中轴垂直下穿直插下方 Nothing 骨架线）
+      finalePipeGroup = new THREE.Group();
+      scene.add(finalePipeGroup);
+
+      const fYellowCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-4.5, 2.1, -1.6),
+        new THREE.Vector3(-2.6, 0.35, -1.1),
+        new THREE.Vector3(-1.35, -1.25, -0.45),
+        new THREE.Vector3(-0.22, -1.95, -0.25),
+        new THREE.Vector3(-0.085, -3.1, -0.18),
+        new THREE.Vector3(-0.085, -5.6, -0.18),
+      ]);
+      const fBlueCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(4.5, 2.1, -1.8),
+        new THREE.Vector3(2.6, 0.35, -1.3),
+        new THREE.Vector3(1.35, -1.25, -0.55),
+        new THREE.Vector3(0.22, -1.95, -0.35),
+        new THREE.Vector3(0.085, -3.1, -0.22),
+        new THREE.Vector3(0.085, -5.6, -0.22),
+      ]);
+      finaleYGeo = new THREE.TubeGeometry(fYellowCurve, 120, 0.1, 16, false);
+      finaleBGeo = new THREE.TubeGeometry(fBlueCurve, 120, 0.088, 16, false);
+      finaleYCount = finaleYGeo.index ? finaleYGeo.index.count : 0;
+      finaleBCount = finaleBGeo.index ? finaleBGeo.index.count : 0;
+      finaleYGeo.setDrawRange(0, 0);
+      finaleBGeo.setDrawRange(0, 0);
+
+      finalePipeGroup.add(
+        new THREE.Mesh(
+          finaleYGeo,
+          new THREE.MeshPhysicalMaterial({ color: '#DFC052', roughness: 0.28, metalness: 0.05, clearcoat: 0.5 })
+        ),
+        new THREE.Mesh(
+          finaleBGeo,
+          new THREE.MeshPhysicalMaterial({ color: '#5B88C2', roughness: 0.28, metalness: 0.06, clearcoat: 0.5 })
+        )
+      );
+
+      // 3. 柔和接触阴影（跟随魔方 X 轨）
+      const sc = document.createElement('canvas');
+      sc.width = 256;
+      sc.height = 256;
+      const sctx = sc.getContext('2d')!;
+      const sg = sctx.createRadialGradient(128, 128, 12, 128, 128, 120);
+      sg.addColorStop(0, 'rgba(20, 26, 42, 0.24)');
+      sg.addColorStop(0.55, 'rgba(20, 26, 42, 0.08)');
+      sg.addColorStop(1, 'rgba(20, 26, 42, 0)');
+      sctx.fillStyle = sg;
+      sctx.fillRect(0, 0, 256, 256);
+
+      shadowMat = new THREE.MeshBasicMaterial({
+        map: new THREE.CanvasTexture(sc),
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      });
+      shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), shadowMat);
+      shadowPlane.rotation.x = -Math.PI / 2;
+      shadowPlane.position.set(0, -2.42, 0);
+      scene.add(shadowPlane);
+
+      // 4. 唯一 3×3 魔方（共享工厂：支持 27 块拼装 + 三层独立拧转）
+      rig = buildUnifiedCubeRig(renderer, data.skillStickers, data.cubeFaces);
+      rig.cubeRoot.position.y = -0.3;
+      scene.add(rig.cubeRoot);
+    }
+
+    function layoutHorizontalSpine() {
+      if (!hbSpineSvg || !hbTrack || !hbSpineYellow || !hbSpineBlue || !hbSpineInk || !hbSpineGhost) return;
+      if (window.innerWidth <= 900) return;
+
+      const W = hbTrack.scrollWidth;
+      const H = hbTrack.clientHeight;
+      if (!W || !H) return;
+
+      hbSpineSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const tRect = hbTrack.getBoundingClientRect();
+
+      const rel = (sel: string) => {
+        const el = hbTrack.querySelector<HTMLElement>(sel);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return {
+          left: r.left - tRect.left,
+          right: r.right - tRect.left,
+          top: r.top - tRect.top,
+          bottom: r.bottom - tRect.top,
+          cx: (r.left + r.right) / 2 - tRect.left,
+          cy: (r.top + r.bottom) / 2 - tRect.top,
+        };
+      };
+
+      const s1 = rel('[data-hb-spread="0"]');
+      const s2 = rel('[data-hb-spread="1"]');
+      const s3 = rel('[data-hb-spread="2"]');
+      const s4 = rel('[data-hb-spread="3"]');
+      const cube = rel('[data-hb-cube-slot]');
+      const s1Img = rel('.hb-s1-figure');
+      const s1Text = rel('.hb-s1-text');
+      const s2Col1Bot = rel('.hb-s2-col--1 .hb-s2-img:last-child');
+      const s2Mid = rel('.hb-s2-img--focus');
+      const s2Col3Top = rel('.hb-s2-col--3 .hb-s2-img:first-child');
+      const s3Hero = rel('[data-hb-hero]');
+      const s3BotImg = rel('.hb-collage-img--bot');
+      const s4TopRow = rel('.hb-s4-row--top');
+      const s4BotRow = rel('.hb-s4-row--bot');
+      if (!s1 || !s2 || !s3 || !s4 || !cube) return;
+
+      const alley12 = (s1.right + s2.left) / 2;
+      const alley23 = (s2.right + s3.left) / 2;
+      const alley34 = (s3.right + s4.left) / 2;
+      const s1MidGapY = s1Img && s1Text ? (s1Img.bottom + s1Text.top) / 2 : H * 0.56;
+      const s4MidAlleyY = s4TopRow && s4BotRow ? (s4TopRow.bottom + s4BotRow.top) / 2 : H * 0.5;
+      const exitX = s4.right + 32;
+
+      // 严格沿“纯白通道 + 不透明黑图背后”走线，100% 避让所有裸排正文文字
+      const rawPts: [number, number][] = [
+        [cube.cx, -36],
+        [cube.cx, cube.top + 48],
+        [cube.right + 24, s1MidGapY],
+        [s1Img ? s1Img.right - 20 : s1.right - 140, s1MidGapY],
+        [alley12, s2Col1Bot ? s2Col1Bot.cy : H * 0.72],
+        [s2Col1Bot ? s2Col1Bot.cx : s2.left + 110, s2Col1Bot ? s2Col1Bot.cy : H * 0.74],
+        [s2Mid ? s2Mid.cx : s2.cx, s2Mid ? s2Mid.cy : H * 0.5],
+        [s2Col3Top ? s2Col3Top.cx : s2.right - 110, s2Col3Top ? s2Col3Top.cy : H * 0.24],
+        [alley23, H * 0.34],
+        [s3Hero ? s3Hero.cx : s3.left + 240, H * 0.52],
+        [s3Hero ? s3Hero.right + 28 : s3.cx, H - 24],
+        [s3BotImg ? s3BotImg.cx : s3.right - 120, s3BotImg ? s3BotImg.cy : H * 0.78],
+        [alley34, s4MidAlleyY],
+        [s4.cx, s4MidAlleyY],
+        [exitX, s4MidAlleyY + 12],
+        [exitX, H + 54],
+      ];
+
+      // 沿法线偏移生成等距并行双轨（避免拐弯交叉）
+      const buildSmoothOffsetPath = (pts: [number, number][], offset: number) => {
+        const shifted: [number, number][] = pts.map((p, i) => {
+          const prev = pts[Math.max(0, i - 1)];
+          const next = pts[Math.min(pts.length - 1, i + 1)];
+          const dx = next[0] - prev[0];
+          const dy = next[1] - prev[1];
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len;
+          const ny = dx / len;
+          return [p[0] + nx * offset, p[1] + ny * offset];
+        });
+
+        let d = `M ${shifted[0][0].toFixed(1)} ${shifted[0][1].toFixed(1)}`;
+        for (let i = 0; i < shifted.length - 1; i++) {
+          const p0 = shifted[Math.max(0, i - 1)];
+          const p1 = shifted[i];
+          const p2 = shifted[i + 1];
+          const p3 = shifted[Math.min(shifted.length - 1, i + 2)];
+          const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+          const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+          const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+          const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+          d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+        }
+        return d;
+      };
+
+      const centerD = buildSmoothOffsetPath(rawPts, 0);
+      hbSpineGhost.setAttribute('d', centerD);
+      hbSpineInk.setAttribute('d', centerD);
+      hbSpineYellow.setAttribute('d', buildSmoothOffsetPath(rawPts, -2.5));
+      hbSpineBlue.setAttribute('d', buildSmoothOffsetPath(rawPts, 2.5));
+
+      hbSpineLens = {
+        ink: hbSpineInk.getTotalLength(),
+        y: hbSpineYellow.getTotalLength(),
+        b: hbSpineBlue.getTotalLength(),
+      };
+      hbSpineInk.style.strokeDasharray = `${hbSpineLens.ink}`;
+      hbSpineYellow.style.strokeDasharray = `${hbSpineLens.y}`;
+      hbSpineBlue.style.strokeDasharray = `${hbSpineLens.b}`;
+
+      // 在四处纯白留白转折处放置极简菱形节点（随笔尖点亮）
+      if (hbSpineNodes) {
+        hbSpineNodes.innerHTML = '';
+        hbNodeThresholds = [];
+        const nodeSpecs = [
+          { pt: rawPts[4], at: 0.22 },
+          { pt: rawPts[8], at: 0.46 },
+          { pt: rawPts[12], at: 0.72 },
+          { pt: rawPts[14], at: 0.94 },
+        ];
+        nodeSpecs.forEach(({ pt, at }) => {
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', `${(pt[0] - 5.5).toFixed(1)}`);
+          rect.setAttribute('y', `${(pt[1] - 5.5).toFixed(1)}`);
+          rect.setAttribute('width', '11');
+          rect.setAttribute('height', '11');
+          rect.setAttribute('rx', '2');
+          rect.setAttribute('transform', `rotate(45 ${pt[0].toFixed(1)} ${pt[1].toFixed(1)})`);
+          rect.setAttribute('class', 'hb-spine-node');
+          hbSpineNodes.appendChild(rect);
+          hbNodeThresholds.push({ el: rect, at });
+        });
+      }
+    }
+
+    function updateHorizontalSpine(u: number, h: number) {
+      if (!hbSpineLens.y || !hbSpineYellow || !hbSpineBlue || !hbSpineInk) return;
+      // 进入横卷前段即先从顶部引出 12%，随后随横向滚动一路超前视口中心延展至 100% 直插数据魔方
+      const entryP = smoothstep(1.62, 2.02, u) * 0.12;
+      const drawP = clamp01(entryP + h * 0.9);
+      const blueP = clamp01(drawP - 0.016);
+
+      hbSpineInk.style.strokeDashoffset = `${hbSpineLens.ink * (1 - drawP)}`;
+      hbSpineYellow.style.strokeDashoffset = `${hbSpineLens.y * (1 - drawP)}`;
+      hbSpineBlue.style.strokeDashoffset = `${hbSpineLens.b * (1 - blueP)}`;
+
+      if (hbTipYellow && drawP > 0.01 && drawP < 0.995) {
+        const py = hbSpineYellow.getPointAtLength(hbSpineLens.y * drawP);
+        hbTipYellow.setAttribute('cx', py.x.toFixed(1));
+        hbTipYellow.setAttribute('cy', py.y.toFixed(1));
+        hbTipYellow.style.opacity = '1';
+      } else if (hbTipYellow) {
+        hbTipYellow.style.opacity = '0';
+      }
+
+      if (hbTipBlue && blueP > 0.01 && blueP < 0.995) {
+        const pb = hbSpineBlue.getPointAtLength(hbSpineLens.b * blueP);
+        hbTipBlue.setAttribute('cx', pb.x.toFixed(1));
+        hbTipBlue.setAttribute('cy', pb.y.toFixed(1));
+        hbTipBlue.style.opacity = '1';
+      } else if (hbTipBlue) {
+        hbTipBlue.style.opacity = '0';
+      }
+
+      hbNodeThresholds.forEach(({ el, at }) => {
+        el.classList.toggle('is-lit', drawP >= at);
+      });
+    }
+
+    // Stage 02.5 数据横卷黄蓝双轨脊线（沿底缘与章节大留白走廊穿行，100% 避让文字与图表）
+    function layoutDataSpine() {
+      if (!dhSpineSvg || !dhTrack || !dhSpineYellow || !dhSpineBlue || !dhSpineGhost) return;
+      if (window.innerWidth <= 900) return;
+
+      const W = dhTrack.scrollWidth;
+      const H = dhTrack.clientHeight;
+      if (!W || !H) return;
+
+      dhSpineSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const tRect = dhTrack.getBoundingClientRect();
+      const rel = (sel: string) => {
+        const el = dhTrack.querySelector<HTMLElement>(sel);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return {
+          left: r.left - tRect.left,
+          right: r.right - tRect.left,
+          top: r.top - tRect.top,
+          bottom: r.bottom - tRect.top,
+          cx: (r.left + r.right) / 2 - tRect.left,
+        };
+      };
+
+      const s1 = rel('[data-dh-spread="0"]');
+      const s2 = rel('[data-dh-spread="1"]');
+      const s3 = rel('[data-dh-spread="2"]');
+      const s4 = rel('[data-dh-spread="3"]');
+      const cube = rel('[data-dh-cube-slot]');
+      const surveyEl = rel('[data-dh-anim-survey]');
+      const pbiEl = rel('[data-dh-anim-pbi]');
+      if (!s1 || !s2 || !s3 || !s4 || !cube) return;
+
+      // 预计算将 STEP 01（问卷点阵）与 STEP 04（Power BI 图表）精准停在屏幕正中央所需的横向偏移量
+      const vpW = dhViewport ? dhViewport.clientWidth : window.innerWidth;
+      const maxShift = Math.max(0, W - vpW);
+      const calcCenterShift = (box: { cx: number } | null, fallbackRatio: number) => {
+        if (!box) return maxShift * fallbackRatio;
+        return Math.max(0, Math.min(maxShift, box.cx - vpW * 0.5));
+      };
+      dhDwellShifts = {
+        survey: calcCenterShift(surveyEl, 0.34),
+        pbi: calcCenterShift(pbiEl, 0.72),
+        max: maxShift,
+      };
+
+      const alley12 = (s1.right + s2.left) / 2;
+      const alley23 = (s2.right + s3.left) / 2;
+      const alley34 = (s3.right + s4.left) / 2;
+      const exitX = s4.right + 30;
+
+      const rawPts: [number, number][] = [
+        [cube.cx, -36],
+        [cube.cx, cube.top + 36],
+        [cube.right + 28, H - 22],
+        [alley12, H - 26],
+        [alley12, 24],
+        [s2.cx, 20],
+        [alley23, 28],
+        [alley23, H - 24],
+        [s3.cx, H - 20],
+        [alley34, H - 26],
+        [alley34, 24],
+        [s4.cx, 20],
+        [exitX, 34],
+        [exitX, H + 56],
+      ];
+
+      const buildOffset = (pts: [number, number][], offset: number) => {
+        const shifted: [number, number][] = pts.map((p, i) => {
+          const prev = pts[Math.max(0, i - 1)];
+          const next = pts[Math.min(pts.length - 1, i + 1)];
+          const dx = next[0] - prev[0];
+          const dy = next[1] - prev[1];
+          const len = Math.hypot(dx, dy) || 1;
+          return [p[0] + (-dy / len) * offset, p[1] + (dx / len) * offset];
+        });
+        let d = `M ${shifted[0][0].toFixed(1)} ${shifted[0][1].toFixed(1)}`;
+        for (let i = 0; i < shifted.length - 1; i++) {
+          const p0 = shifted[Math.max(0, i - 1)];
+          const p1 = shifted[i];
+          const p2 = shifted[i + 1];
+          const p3 = shifted[Math.min(shifted.length - 1, i + 2)];
+          const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+          const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+          const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+          const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+          d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+        }
+        return d;
+      };
+
+      dhSpineGhost.setAttribute('d', buildOffset(rawPts, 0));
+      dhSpineYellow.setAttribute('d', buildOffset(rawPts, -2.5));
+      dhSpineBlue.setAttribute('d', buildOffset(rawPts, 2.5));
+
+      dhSpineLens = {
+        y: dhSpineYellow.getTotalLength(),
+        b: dhSpineBlue.getTotalLength(),
+      };
+      dhSpineYellow.style.strokeDasharray = `${dhSpineLens.y}`;
+      dhSpineBlue.style.strokeDasharray = `${dhSpineLens.b}`;
+
+      if (dhSpineNodes) {
+        dhSpineNodes.innerHTML = '';
+        dhNodeThresholds = [];
+        [
+          { pt: rawPts[3], at: 0.22 },
+          { pt: rawPts[7], at: 0.50 },
+          { pt: rawPts[10], at: 0.76 },
+          { pt: rawPts[12], at: 0.94 },
+        ].forEach(({ pt, at }) => {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', pt[0].toFixed(1));
+          c.setAttribute('cy', pt[1].toFixed(1));
+          c.setAttribute('r', '5.5');
+          c.setAttribute('class', 'dh-spine-node');
+          dhSpineNodes.appendChild(c);
+          dhNodeThresholds.push({ el: c, at });
+        });
+      }
+    }
+
+    function updateDataSpine(u: number, d: number) {
+      if (!dhSpineLens.y || !dhSpineYellow || !dhSpineBlue) return;
+      const entryP = smoothstep(3.62, 4.02, u) * 0.12;
+      const drawP = clamp01(entryP + d * 0.9);
+      const blueP = clamp01(drawP - 0.016);
+
+      dhSpineYellow.style.strokeDashoffset = `${dhSpineLens.y * (1 - drawP)}`;
+      dhSpineBlue.style.strokeDashoffset = `${dhSpineLens.b * (1 - blueP)}`;
+
+      if (dhTipYellow && drawP > 0.01 && drawP < 0.995) {
+        const py = dhSpineYellow.getPointAtLength(dhSpineLens.y * drawP);
+        dhTipYellow.setAttribute('cx', py.x.toFixed(1));
+        dhTipYellow.setAttribute('cy', py.y.toFixed(1));
+        dhTipYellow.style.opacity = '1';
+      } else if (dhTipYellow) {
+        dhTipYellow.style.opacity = '0';
+      }
+
+      if (dhTipBlue && blueP > 0.01 && blueP < 0.995) {
+        const pb = dhSpineBlue.getPointAtLength(dhSpineLens.b * blueP);
+        dhTipBlue.setAttribute('cx', pb.x.toFixed(1));
+        dhTipBlue.setAttribute('cy', pb.y.toFixed(1));
+        dhTipBlue.style.opacity = '1';
+      } else if (dhTipBlue) {
+        dhTipBlue.style.opacity = '0';
+      }
+
+      dhNodeThresholds.forEach(({ el, at }) => {
+        el.classList.toggle('is-lit', drawP >= at);
+      });
+    }
+
+    // 计算 Stage 02.5 分段横向偏移 + 中央驻留动效进度（STEP 01 与 STEP 04 均在屏幕正中央完整演完动效再继续右移）
+    function evalDataTimeline(d: number) {
+      if (dhDwellShifts.max <= 0 && dhTrack && dhViewport && window.innerWidth > 900) {
+        layoutDataSpine();
+      }
+      const s1 = dhDwellShifts.survey;
+      const s2 = Math.max(s1, dhDwellShifts.pbi);
+      const maxX = Math.max(s2, dhDwellShifts.max);
+
+      const D1_START = 0.21;
+      const D1_END = 0.39;
+      const D2_START = 0.62;
+      const D2_END = 0.80;
+
+      let trackX = 0;
+      let surveyP = 0;
+      let pbiP = 0;
+
+      if (d <= D1_START) {
+        const t = d / D1_START;
+        trackX = lerp(0, s1, t);
+        surveyP = smoothstep(0.65, 1, t) * 0.08;
+        pbiP = 0;
+      } else if (d <= D1_END) {
+        // 中央驻留 1：STEP 01 问卷点阵 + 漏斗稳停屏幕正中，随滚动 0.08 → 1.0 完整演绎
+        trackX = s1;
+        const t = (d - D1_START) / (D1_END - D1_START);
+        surveyP = 0.08 + t * 0.92;
+        pbiP = 0;
+      } else if (d <= D2_START) {
+        const t = (d - D1_END) / (D2_START - D1_END);
+        trackX = lerp(s1, s2, t);
+        surveyP = 1;
+        pbiP = smoothstep(0.7, 1, t) * 0.06;
+      } else if (d <= D2_END) {
+        // 中央驻留 2：STEP 04 Power BI 柱线图稳停屏幕正中，随滚动 0.06 → 1.0 完整演绎
+        trackX = s2;
+        const t = (d - D2_START) / (D2_END - D2_START);
+        surveyP = 1;
+        pbiP = 0.06 + t * 0.94;
+      } else {
+        const t = (d - D2_END) / (1 - D2_END);
+        trackX = lerp(s2, maxX, t);
+        surveyP = 1;
+        pbiP = 1;
+      }
+
+      return {
+        trackX,
+        trackRatio: maxX > 0 ? clamp01(trackX / maxX) : d,
+        surveyP: reduced ? 1 : surveyP,
+        pbiP: reduced ? 1 : pbiP,
+      };
+    }
+
+    // 随横向滚动实时驱动 STEP 01（点阵/漏斗/计数）与 STEP 04（柱图/折线/拐点批注）
+    function updateDataBlockAnimations(isNarrow: boolean, surveyP: number, pbiP: number) {
+      const sp = isNarrow || reduced ? 1 : surveyP;
+      const pp = isNarrow || reduced ? 1 : pbiP;
+
+      // 1) STEP 01 · 问卷星 40 点比例阵 + 3 级漏斗 + 实时计数（在屏幕正中央演完）
+      if (Math.abs(sp - lastSurveyP) > 0.002) {
+        lastSurveyP = sp;
+        const totalDots = dhSurveyDots.length || 40;
+        dhSurveyDots.forEach((dot, i) => {
+          const isValid = dot.dataset.dhDotValid === '1';
+          const start = (i / totalDots) * 0.56;
+          const lp = smoothstep(start, start + 0.16, sp);
+          if (isValid) {
+            const sc = 0.35 + lp * 0.65;
+            dot.style.opacity = (0.14 + lp * 0.86).toFixed(3);
+            dot.style.transform = `scale(${sc.toFixed(3)})`;
+          } else {
+            // 末尾 4 枚红点：先显现，随后在 sp > 0.72 时轻微下沉缩退，模拟“被剔除”动效
+            const drop = smoothstep(0.72, 0.96, sp);
+            const sc = (0.4 + lp * 0.6) * (1 - drop * 0.16);
+            const ty = drop * 5;
+            dot.style.opacity = ((0.15 + lp * 0.85) * (1 - drop * 0.32)).toFixed(3);
+            dot.style.transform = `translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+          }
+        });
+
+        dhFunnelBars.forEach((bar, i) => {
+          const bp = smoothstep(0.16 + i * 0.14, 0.62 + i * 0.14, sp);
+          bar.style.transform = `scaleX(${bp.toFixed(4)})`;
+        });
+
+        dhFunnelCounts.forEach((cnt, i) => {
+          const targetNum = parseInt(cnt.dataset.dhFunnelCount || '0', 10);
+          const cp = smoothstep(0.12 + i * 0.14, 0.66 + i * 0.14, sp);
+          cnt.textContent = Math.round(targetNum * cp).toLocaleString();
+        });
+
+        if (dhSurveyMetrics) {
+          const mp = smoothstep(0.58, 0.94, sp);
+          dhSurveyMetrics.style.opacity = mp.toFixed(3);
+          dhSurveyMetrics.style.transform = `translateY(${((1 - mp) * 12).toFixed(1)}px)`;
+        }
+      }
+
+      // 2) STEP 04 · Power BI 柱状图逐根拔高 + 趋势折线自左向右绘出 + W3 拐点手绘批注浮现（在屏幕正中央演完）
+      if (Math.abs(pp - lastPbiP) > 0.002) {
+        lastPbiP = pp;
+        dhPbiBars.forEach((rect, i) => {
+          const bp = smoothstep(0.05 + i * 0.09, 0.42 + i * 0.09, pp);
+          const eased = 1 - Math.pow(1 - bp, 3);
+          rect.style.transform = `scaleY(${Math.max(0.001, eased).toFixed(4)})`;
+          rect.style.opacity = (0.2 + eased * 0.8).toFixed(3);
+        });
+
+        if (dhPbiTrend) {
+          if (pp >= 0.995) {
+            dhPbiTrend.style.strokeDasharray = 'none';
+            dhPbiTrend.style.strokeDashoffset = '0';
+          } else {
+            const len = dhPbiTrend.getTotalLength();
+            const lp = smoothstep(0.24, 0.88, pp);
+            dhPbiTrend.style.strokeDasharray = `${len.toFixed(1)}`;
+            dhPbiTrend.style.strokeDashoffset = `${(len * (1 - lp)).toFixed(1)}`;
+          }
+        }
+
+        dhPbiDots.forEach((dot, i) => {
+          const dp = smoothstep(0.26 + i * 0.1, 0.46 + i * 0.1, pp);
+          dot.style.opacity = dp.toFixed(3);
+          dot.style.transform = `scale(${(0.2 + dp * 0.8).toFixed(3)})`;
+        });
+
+        if (dhPbiAnno) {
+          const ap = smoothstep(0.56, 0.9, pp);
+          dhPbiAnno.style.opacity = ap.toFixed(3);
+          dhPbiAnno.style.transform = `translateY(${((1 - ap) * -8).toFixed(1)}px)`;
+        }
+
+        if (dhPbiKpi) {
+          const kp = smoothstep(0.04, 0.48, pp);
+          dhPbiKpi.style.opacity = (0.25 + kp * 0.75).toFixed(3);
+          dhPbiKpi.style.transform = `translateY(${((1 - kp) * 10).toFixed(1)}px)`;
+        }
+      }
+    }
+
+    function resize() {
+      if (!initialized) return;
+      const w = viewportEl.clientWidth;
+      const h = viewportEl.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+      layoutHorizontalSpine();
+      layoutDataSpine();
+    }
+
+    function getViewportMetrics() {
+      if (useOverlayScroll && overlayScroll) {
+        const r = overlayScroll.getBoundingClientRect();
+        return { top: r.top, height: overlayScroll.clientHeight };
+      }
+      return { top: 0, height: window.innerHeight };
+    }
+
+    /**
+     * Reads real DOM positions of the 7 stages to compute continuous progress u in [0, 6.99]:
+     * - [0, 1): Stage 00 Intro assembly
+     * - [1, 2): Stage 01 Visual & Craft (Rauno Craft, cube right)
+     * - [2, 3): Stage 01.5 Creative H-Scroll (Pulsenova Gallery, targetH in [0, 1])
+     * - [3, 4): Stage 02 Data Intro (The Pudding opener, cube left)
+     * - [4, 5): Stage 02.5 Data H-Scroll (The Pudding Data Essay, targetD in [0, 1])
+     * - [5, 6): Stage 03 AI × Media (dark polarity, cube center)
+     * - [6, 7): Stage 04 Finale (light return, cube center)
+     */
+    function readScrollProgress() {
+      const vp = getViewportMetrics();
+      const r0 = stageEls[0].getBoundingClientRect();
+      const r1 = stageEls[1].getBoundingClientRect();
+      const rH = stageEls[2].getBoundingClientRect();
+      const r2 = stageEls[3].getBoundingClientRect();
+      const rD = stageEls[4].getBoundingClientRect();
+      const r3 = stageEls[5].getBoundingClientRect();
+      const r4 = stageEls[6].getBoundingClientRect();
+
+      const anchor = vp.top + vp.height * 0.28;
+
+      targetH = clamp01((vp.top - rH.top) / Math.max(1, rH.height - vp.height));
+      targetD = clamp01((vp.top - rD.top) / Math.max(1, rD.height - vp.height));
+
+      if (r1.top > anchor) {
+        const leadIn = vp.height * 0.65;
+        const startTop = vp.top + leadIn;
+        const endTop = anchor;
+        const totalSpan = Math.max(1, r1.top - r0.top + (startTop - endTop));
+        const traveled = startTop - r0.top;
+        targetU = clamp01(traveled / totalSpan);
+      } else if (rH.top > anchor) {
+        const span = Math.max(1, rH.top - r1.top);
+        targetU = 1 + clamp01((anchor - r1.top) / span);
+      } else if (r2.top > anchor) {
+        targetU = 2 + targetH;
+      } else if (rD.top > anchor) {
+        const span = Math.max(1, rD.top - r2.top);
+        targetU = 3 + clamp01((anchor - r2.top) / span);
+      } else if (r3.top > anchor) {
+        targetU = 4 + targetD;
+      } else if (r4.top > anchor) {
+        const span = Math.max(1, r4.top - r3.top);
+        targetU = 5 + clamp01((anchor - r3.top) / span);
+      } else {
+        const endTop4 = vp.top + vp.height - r4.height;
+        const maxTravel4 = Math.max(80, anchor - endTop4);
+        targetU = 6 + clamp01((anchor - r4.top) / maxTravel4);
+      }
+    }
+
+    function setClackVisible(show: boolean) {
+      if (show === clackFired) return;
+      clackFired = show;
+      if (show) {
+        gsap.to(kickerEl, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' });
+        gsap.to(clackBlocks, {
+          opacity: 1,
+          y: 0,
+          rotateX: 0,
+          scale: 1,
+          duration: 0.48,
+          stagger: 0.08,
+          ease: 'back.out(1.85)',
+          overwrite: 'auto',
+        });
+      } else {
+        gsap.to(kickerEl, { opacity: 0, y: 8, duration: 0.2 });
+        gsap.to(clackBlocks, {
+          opacity: 0,
+          y: 18,
+          rotateX: -32,
+          scale: 0.92,
+          duration: 0.22,
+          stagger: 0.025,
+          ease: 'power2.in',
+          overwrite: 'auto',
+        });
+      }
+    }
+
+    function syncHudState(u: number, h: number, d: number) {
+      const idx = u < 0.95 ? 0 : u < 1.95 ? 1 : u < 2.98 ? 2 : u < 3.95 ? 3 : u < 4.98 ? 4 : u < 5.92 ? 5 : 6;
+
+      if (progEl) {
+        if (idx === 0) {
+          const pct = Math.min(100, Math.round(clamp01(u / 0.78) * 100));
+          progEl.textContent = `00 ASSEMBLE · ${String(pct).padStart(2, '0')}%`;
+        } else if (idx === 1) {
+          progEl.textContent = '01 VISUAL · RAUNO CRAFT (RIGHT)';
+        } else if (idx === 2) {
+          progEl.textContent = `01.5 GALLERY · H-SCROLL ${String(Math.round(h * 100)).padStart(2, '0')}%`;
+        } else if (idx === 3) {
+          progEl.textContent = '02 DATA · FACE 03 DAT (LEFT)';
+        } else if (idx === 4) {
+          progEl.textContent = `02.5 DATA ESSAY · H-SCROLL ${String(Math.round(d * 100)).padStart(2, '0')}%`;
+        } else if (idx === 5) {
+          progEl.textContent = u < 5.48 ? '03 AI · FACE 05 AI (DARK)' : '03 MEDIA · FACE 06 MED (DARK)';
+        } else {
+          const disPct = Math.min(100, Math.round(smoothstep(6.08, 6.96, u) * 100));
+          progEl.textContent = `04 DISASSEMBLE · ${String(disPct).padStart(2, '0')}%`;
+        }
+      }
+
+      if (cueEl) {
+        cueEl.textContent =
+          u < 0.66
+            ? '向下滚动 · 唤醒黄蓝 3D 双管道并拼装魔方'
+            : '拼装完成 · 继续向下体验双横卷叙事与深墨反转';
+      }
+
+      if (idx !== activeStageIdx) {
+        activeStageIdx = idx;
+        stepPills.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+        ticketRows.forEach((row, i) => {
+          row.classList.toggle('is-printed', i <= idx);
+          row.classList.toggle('is-active', i === idx);
+        });
+        ticketFoot?.classList.toggle('is-printed', idx >= 6);
+
+        if (dotEl) {
+          const dotColors = ['#5B88C2', '#5B88C2', '#141518', '#24C49A', '#169C79', '#DFC052', '#DFC052'];
+          dotEl.style.background = dotColors[idx] || '#5B88C2';
+        }
+      }
+
+      const chIdx = h < 0.24 ? 0 : h < 0.56 ? 1 : h < 0.84 ? 2 : 3;
+      if (chIdx !== activeHbCh) {
+        activeHbCh = chIdx;
+        hbChBtns.forEach((btn, i) => btn.classList.toggle('is-active', i === chIdx));
+      }
+
+      const dhIdx = d < 0.24 ? 0 : d < 0.58 ? 1 : d < 0.86 ? 2 : 3;
+      if (dhIdx !== activeDhCh) {
+        activeDhCh = dhIdx;
+        dhChBtns.forEach((btn, i) => btn.classList.toggle('is-active', i === dhIdx));
+      }
+    }
+
+    function renderLoop() {
+      if (!running) return;
+      rafId = requestAnimationFrame(renderLoop);
+      const t = clock.getElapsedTime();
+
+      curU += (targetU - curU) * (reduced ? 0.35 : 0.095);
+      curH += (targetH - curH) * (reduced ? 0.35 : 0.095);
+      curD += (targetD - curD) * (reduced ? 0.35 : 0.095);
+      const u = curU;
+      const h = curH;
+      const d = curD;
+      const hVel = targetH - curH;
+
+      // 1. 计算桌面端动态左右偏移量（适配任意视口宽度并留足与安全区/小票间距，移动端归中偏上）
+      const isNarrow = viewportEl.clientWidth <= 900;
+      const dist = camera.position.z;
+      const visH = 2 * Math.tan((camera.fov * Math.PI) / 360) * dist;
+      const visW = visH * camera.aspect;
+      const sideOffsetRight = isNarrow ? 0 : Math.min(2.3, visW * 0.215);
+      const sideOffsetLeft = isNarrow ? 0 : Math.min(2.75, visW * 0.255);
+
+      // 1b. 驱动 Stage 01.5 创意横向画廊轨道
+      if (!isNarrow && hbTrack && hbViewport) {
+        const maxShiftPx = Math.max(0, hbTrack.scrollWidth - hbViewport.clientWidth);
+        hbTrack.style.transform = `translate3d(${(-h * maxShiftPx).toFixed(2)}px, 0, 0)`;
+
+        if (hbBar) hbBar.style.transform = `scaleX(${h.toFixed(4)})`;
+        if (hbPct) hbPct.textContent = `${String(Math.round(h * 100)).padStart(2, '0')}%`;
+        updateHorizontalSpine(u, h);
+
+        if (!reduced) {
+          const skewDeg = Math.max(-2.6, Math.min(2.6, hVel * -16));
+          hbSkewEls.forEach((el) => {
+            const pFactor = parseFloat(el.dataset.hbParallax || '0');
+            const px = pFactor ? (h - 0.58) * pFactor * 3.2 : 0;
+            el.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0) skewX(${skewDeg.toFixed(2)}deg)`;
+          });
+          hbParallaxEls.forEach((el) => {
+            if (el.hasAttribute('data-hb-skew')) return;
+            const pFactor = parseFloat(el.dataset.hbParallax || '0');
+            const px = (h - 0.58) * pFactor * 3.2;
+            el.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0)`;
+          });
+        }
+      }
+
+      // 1c. 驱动 Stage 02.5 数据横向叙事轨道（含 STEP 01 & STEP 04 屏幕正中央驻留演绎）
+      const dataTl = evalDataTimeline(d);
+      if (!isNarrow && dhTrack && dhViewport) {
+        dhTrack.style.transform = `translate3d(${(-dataTl.trackX).toFixed(2)}px, 0, 0)`;
+
+        if (dhBar) dhBar.style.transform = `scaleX(${d.toFixed(4)})`;
+        if (dhPct) dhPct.textContent = `${String(Math.round(d * 100)).padStart(2, '0')}%`;
+        updateDataSpine(u, dataTl.trackRatio);
+      }
+      updateDataBlockAnimations(isNarrow, dataTl.surveyP, dataTl.pbiP);
+
+      // 双横卷 / Stage 03 双翼展开 / Stage 04 魔方拆解态：自动收起右下小票与左竖轨，避免遮挡展板与飞散方砖
+      const inCreativePan = u >= 1.94 && u <= 3.04 && h > 0.03 && h < 0.96;
+      const inDataPan = u >= 3.94 && u <= 5.04 && d > 0.03 && d < 0.96;
+      const inStage3Wing = stage3WingState !== 'center' && u >= 4.75 && u <= 6.0;
+      const inDisassemble = u >= 6.16;
+      const shouldHscrollFocus = !isNarrow && (inCreativePan || inDataPan || inStage3Wing || inDisassemble);
+      if (shouldHscrollFocus !== isHscrollFocusApplied) {
+        isHscrollFocusApplied = shouldHscrollFocus;
+        journeyEl.classList.toggle('is-hscroll-focus', shouldHscrollFocus);
+      }
+
+      // 离开 Stage 03 纵向区间时自动收拢已展开的 AI / 新媒体翼，确保向下滚动顺畅不卡顿
+      if (stage3WingState !== 'center' && (u < 4.55 || u > 6.1)) {
+        window.dispatchEvent(new CustomEvent('yb-stage3-reset'));
+      }
+
+      // 2. Stage 00 拼装驱动（0 → 0.78） + Stage 04 随滚动逐块拆解并完整离场（6.02 → 6.86）
+      const assembleP = clamp01(u / 0.78);
+      const disassembleP = smoothstep(6.02, 6.86, u);
+      const unlockGap = Math.sin(Math.min(1, disassembleP * 2.4) * Math.PI) * 0.24;
+
+      rig.cubieRecords.forEach((rec) => {
+        if (disassembleP > 0.001) {
+          const dRaw = (disassembleP - rec.disassembleStart) / Math.max(0.05, rec.disassembleEnd - rec.disassembleStart);
+          const dLocal = clamp01(dRaw);
+          // 先慢后快的重力坠落曲线（easeInCubic 混入），让方块离场干脆利落不拖泥带水
+          const dEase = dLocal * dLocal * (2.4 - 1.4 * dLocal);
+
+          const sx = rec.targetLocalPos.x * (1 + unlockGap);
+          const sy = rec.targetLocalPos.y + rec.gy * unlockGap * 0.65;
+          const sz = rec.targetLocalPos.z + rec.gz * unlockGap;
+
+          rec.group.position.set(
+            lerp(sx, rec.disassembleLocalPos.x, dEase),
+            lerp(sy, rec.disassembleLocalPos.y, dEase),
+            lerp(sz, rec.disassembleLocalPos.z, dEase)
+          );
+          rec.group.rotation.set(
+            rec.disassembleRot.x * dEase,
+            rec.disassembleRot.y * dEase,
+            rec.disassembleRot.z * dEase
+          );
+          // 临近底部视口边缘时平稳缩小淡出，彻底杜绝被容器边硬截断
+          const exitShrink = 1 - smoothstep(0.76, 1.0, dLocal);
+          const baseSc = rec.gz === 1 ? lerp(1, 1.08, Math.min(1, dEase * 1.4)) : lerp(1, 0.78, dEase);
+          rec.group.scale.setScalar(Math.max(0.001, baseSc * exitShrink));
+          rec.group.visible = exitShrink > 0.01;
+        } else {
+          rec.group.visible = true;
+          const raw = (assembleP - rec.staggerStart) / (rec.staggerEnd - rec.staggerStart);
+          const local = clamp01(raw);
+          const eased = local >= 1 ? 1 : easeOutBack(local);
+          rec.group.position.lerpVectors(rec.startLocalPos, rec.targetLocalPos, eased);
+          const inv = 1 - local;
+          rec.group.rotation.set(rec.startRot.x * inv, rec.startRot.y * inv, rec.startRot.z * inv);
+          rec.group.scale.setScalar(0.65 + 0.35 * local);
+        }
+      });
+
+      if (assembleP >= 0.84 && !assembledFired) {
+        assembledFired = true;
+        gsap.killTweensOf(popProxy);
+        gsap.fromTo(popProxy, { s: 1.07 }, { s: 1, duration: 0.45, ease: 'elastic.out(1, 0.42)' });
+      } else if (assembleP < 0.65) {
+        assembledFired = false;
+      }
+      setClackVisible(u >= 0.56 && u < 0.96);
+
+      // Intro 3D 黄蓝管道绘制 + 进入 Stage 01 前彻底收退，避免半透明管道横穿文字与魔方
+      const yDraw = clamp01(assembleP / 0.92);
+      const bDraw = clamp01((assembleP - 0.04) / 0.88);
+      introYGeo.setDrawRange(0, Math.floor((introYCount * yDraw) / 3) * 3);
+      introBGeo.setDrawRange(0, Math.floor((introBCount * bDraw) / 3) * 3);
+      const introPipeFade = 1 - smoothstep(0.82, 1.12, u);
+      introYMat.opacity = introPipeFade;
+      introBMat.opacity = introPipeFade;
+      introPipeGroup.visible = introPipeFade > 0.01;
+      introPipeGroup.rotation.y = mouseX * 0.35;
+      introPipeGroup.position.y = Math.sin(t * 1.1) * 0.05 + (1 - introPipeFade) * 1.8;
+
+      // 3. 七段平滑切换权重（中心 → 右创意 → 左蓝框创意横卷 → 左数据开场 → 左薄荷框数据横卷 → 中心深墨 → 中心闭环）
+      const t01 = smoothstep(0.76, 1.24, u);
+      const t1h = smoothstep(1.74, 2.02, u); // Stage 01 创意魔方 → Stage 01.5 左侧蓝魔方框
+      const tH2 = smoothstep(3.01, 3.34, u); // 创意横卷结束 → Stage 02 数据魔方从左滑入
+      const t2d = smoothstep(3.74, 4.02, u); // Stage 02 数据魔方 → Stage 02.5 左侧薄荷魔方框
+      const tD3 = smoothstep(5.01, 5.34, u); // 数据横卷结束 → Stage 03 深墨极性归中
+      const t3b = smoothstep(5.38, 5.68, u); // Stage 03 中段：FACE 05 AI → FACE 06 MED
+      const t34 = smoothstep(5.82, 6.28, u);
+
+      // 实时锁位读取两个横卷首屏魔方槽的真实屏幕中心
+      const vpRect = viewportEl.getBoundingClientRect();
+      const measureSlot = (slotEl: HTMLElement | null, fallbackX: number, fallbackY: number) => {
+        if (isNarrow || !slotEl) return { x: fallbackX, y: fallbackY };
+        const sr = slotEl.getBoundingClientRect();
+        const nx = (sr.left + sr.width * 0.5 - (vpRect.left + vpRect.width * 0.5)) / Math.max(1, vpRect.width);
+        const ny = -(sr.top + sr.height * 0.5 - (vpRect.top + vpRect.height * 0.5)) / Math.max(1, vpRect.height);
+        return {
+          x: Math.max(-visW * 0.88, nx * visW),
+          y: Math.max(-visH * 0.35, Math.min(visH * 0.35, ny * visH)),
+        };
+      };
+
+      const hSlot = measureSlot(hbCubeSlot, isNarrow ? 0 : -sideOffsetLeft * 0.96, isNarrow ? 0.92 : 0.02);
+      const dSlot = measureSlot(dhCubeSlot, isNarrow ? 0 : -sideOffsetLeft * 0.96, isNarrow ? 0.92 : 0.02);
+
+      const stage3Weight = tD3 * (1 - t34);
+      const wingShiftX = isNarrow ? 0 : stage3WingProxy.side * visW * 0.43 * stage3Weight;
+
+      let posX = 0;
+      posX = lerp(posX, sideOffsetRight, t01);
+      posX = lerp(posX, hSlot.x, t1h);
+      posX = lerp(posX, -sideOffsetLeft, tH2);
+      posX = lerp(posX, dSlot.x, t2d);
+      posX = lerp(posX, 0, tD3);
+      posX += wingShiftX;
+
+      let posY = isNarrow ? 0.52 : -0.22;
+      posY = lerp(posY, isNarrow ? 0.92 : 0.08, t01);
+      posY = lerp(posY, hSlot.y, t1h);
+      posY = lerp(posY, isNarrow ? 0.92 : 0.08, tH2);
+      posY = lerp(posY, dSlot.y, t2d);
+      posY = lerp(posY, isNarrow ? 0.42 : 0.14, tD3);
+      posY = lerp(posY, isNarrow ? 0.18 : 0.12, t34);
+
+      const baseScale = isNarrow ? 0.56 : 0.9;
+      let scVal = baseScale;
+      scVal = lerp(scVal, isNarrow ? 0.5 : 0.72, t01);
+      scVal = lerp(scVal, isNarrow ? 0.46 : 0.78, t1h);
+      scVal = lerp(scVal, isNarrow ? 0.5 : 0.72, tH2);
+      scVal = lerp(scVal, isNarrow ? 0.46 : 0.78, t2d);
+      scVal = lerp(scVal, isNarrow ? 0.56 : 0.86, tD3);
+      scVal = lerp(scVal, isNarrow ? 0.54 : 0.74, t34);
+
+      const introRotY = -1.1 + assembleP * 0.78;
+      const introRotX = 0.45 - assembleP * 0.23;
+
+      let rotY = introRotY;
+      rotY = lerp(rotY, -Math.PI / 2 - 0.12, t01);
+      rotY = lerp(rotY, -Math.PI / 2 + 0.18 - h * 0.42, t1h);
+      rotY = lerp(rotY, -Math.PI - 0.12, tH2);
+      rotY = lerp(rotY, -Math.PI + 0.18 - d * 0.42, t2d);
+      rotY = lerp(rotY, -Math.PI * 2 - 0.1, tD3);
+      rotY = lerp(rotY, -Math.PI * 2 - 0.22 + Math.sin(t * 0.65) * 0.24 * (1 - disassembleP), t34);
+      // 拆解期间魔方自动回正面对镜头，让前排 9 块方砖与下方平面网格完全平行对齐
+      rotY = lerp(rotY, -Math.PI * 2, smoothstep(0.0, 0.35, disassembleP));
+
+      let rotX = introRotX;
+      rotX = lerp(rotX, 0.14, t01);
+      rotX = lerp(rotX, 0.18, t1h);
+      rotX = lerp(rotX, 0.14, tH2);
+      rotX = lerp(rotX, 0.18, t2d);
+      rotX = lerp(rotX, Math.PI / 2 - 0.14, tD3);
+      rotX = lerp(rotX, -Math.PI / 2 + 0.14, t3b);
+      rotX = lerp(rotX, stage3WingProxy.faceTarget, stage3WingProxy.faceMix * stage3Weight);
+      rotX = lerp(rotX, 0.16, t34);
+      rotX = lerp(rotX, 0.0, smoothstep(0.0, 0.35, disassembleP));
+
+      // 4. 魔方双层反向机械拧转（拆解期自动归零，避免子块错位）
+      const twist01 = Math.sin(t01 * Math.PI) * (Math.PI * 0.5);
+      const twist1h = Math.sin(t1h * Math.PI) * (Math.PI * 0.28);
+      const twistH2 = Math.sin(tH2 * Math.PI) * (Math.PI * 0.5);
+      const twist2d = Math.sin(t2d * Math.PI) * (Math.PI * 0.24);
+      const twistD3 = Math.sin(tD3 * Math.PI) * (Math.PI * 0.5);
+      const twist3b = Math.sin(t3b * Math.PI) * (Math.PI * 0.32);
+      const twist34 = Math.sin(t34 * Math.PI) * (Math.PI * 0.36);
+      const netTwist =
+        (twist01 - twist1h - twistH2 + twist2d + twistD3 - twist3b + twist34 + dataPulseProxy.twist) *
+        (1 - smoothstep(0.0, 0.22, disassembleP));
+
+      rig.layerTop.rotation.y = netTwist;
+      rig.layerMid.rotation.y = netTwist * 0.18;
+      rig.layerBot.rotation.y = -netTwist;
+
+      const hoverBob = Math.sin(t * 1.45) * 0.065 * (1 - disassembleP);
+      const mouseDamp = 1 - smoothstep(0.0, 0.45, disassembleP);
+      rig.cubeRoot.position.set(posX, posY + hoverBob, 0);
+      rig.cubeRoot.rotation.set(
+        rotX + mouseY * 0.75 * mouseDamp,
+        rotY + mouseX * mouseDamp,
+        (Math.sin(t * 0.8) * 0.025 + stage3WingProxy.rotZ * stage3Weight) * mouseDamp
+      );
+      rig.cubeRoot.scale.setScalar(scVal * popProxy.s);
+
+      // 5. 深墨极性反转（Stage 03：#ECEEF2 ↔ #141518）
+      const darkMix = smoothstep(4.92, 5.26, u) * (1 - smoothstep(5.84, 6.18, u));
+      if (darkBgEl) darkBgEl.style.opacity = darkMix.toFixed(3);
+
+      const shouldBeDark = darkMix > 0.45;
+      if (shouldBeDark !== isDarkApplied) {
+        isDarkApplied = shouldBeDark;
+        journeyEl.classList.toggle('is-dark', shouldBeDark);
+        document.documentElement.classList.toggle('is-recruiter-dark', shouldBeDark);
+      }
+
+      fog.color.copy(lightFogColor).lerp(darkFogColor, darkMix);
+      rimLight.color.copy(lightRimColor).lerp(darkRimColor, darkMix);
+      rimLight.intensity = lerp(0.98, 1.85, darkMix);
+      keyLight.intensity = lerp(1.55, 1.85, darkMix);
+      hemiLight.groundColor.copy(lightGroundColor).lerp(darkGroundColor, darkMix);
+      hemiLight.intensity = lerp(1.38, 0.96, darkMix);
+
+      // 接触阴影随魔方 X 移动，在深墨背景或双横卷离场期间自动隐藏
+      const hShadowFade = 1 - smoothstep(0.16, 0.32, h) * (1 - tH2);
+      const dShadowFade = 1 - smoothstep(0.16, 0.32, d) * (1 - tD3);
+      shadowPlane.position.x = posX;
+      shadowPlane.position.y = posY - 2.15 * scVal;
+      const baseShadow = clamp01((assembleP - 0.5) / 0.3);
+      shadowMat.opacity = baseShadow * hShadowFade * dShadowFade * (1 - darkMix * 0.9) * (1 - smoothstep(0.05, 0.55, disassembleP));
+
+      // 6. Finale 底端黄蓝双轨汇拢
+      const finaleDraw = smoothstep(5.96, 6.78, u);
+      finaleYGeo.setDrawRange(0, Math.floor((finaleYCount * finaleDraw) / 3) * 3);
+      finaleBGeo.setDrawRange(0, Math.floor((finaleBCount * finaleDraw) / 3) * 3);
+      finalePipeGroup.visible = finaleDraw > 0.01;
+      finalePipeGroup.rotation.y = mouseX * 0.25;
+
+      syncHudState(u, h, d);
+      renderer.render(scene, camera);
+    }
+
+    function syncActiveState() {
+      const overlayVisible = !recruiterRoot || !recruiterRoot.hidden;
+      const shouldRun = overlayVisible && inView;
+      if (shouldRun) {
+        initThree();
+        resize();
+        readScrollProgress();
+        if (!running) {
+          running = true;
+          renderLoop();
+        }
+      } else if (running) {
+        running = false;
+        cancelAnimationFrame(rafId);
+        if (isDarkApplied) {
+          isDarkApplied = false;
+          journeyEl.classList.remove('is-dark');
+          document.documentElement.classList.remove('is-recruiter-dark');
+        }
+      }
+    }
+
+    function scrollToStage(stageIdx: number) {
+      autoTween?.kill();
+      autoTween = null;
+      const target = stageEls[stageIdx];
+      if (!target) return;
+      if (useOverlayScroll && overlayScroll) {
+        const top =
+          target.getBoundingClientRect().top -
+          overlayScroll.getBoundingClientRect().top +
+          overlayScroll.scrollTop -
+          (stageIdx === 0 ? 12 : 0);
+        overlayScroll.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+      } else {
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+
+    // 绑定快跳（小票行 + 顶部胶囊 + 底部回顶）
+    journeyEl.querySelectorAll<HTMLElement>('[data-cj-jump]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(btn.dataset.cjJump || '0', 10);
+        if (!Number.isNaN(idx)) scrollToStage(idx);
+      });
+    });
+    topBtn?.addEventListener('click', () => scrollToStage(0));
+
+    // 横向叙事底部章节快跳（精准换算到纵向滚动位置）
+    journeyEl.querySelectorAll<HTMLButtonElement>('[data-hb-jump]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stopAutoCruise();
+        const ratio = parseFloat(btn.dataset.hbJump || '0');
+        if (Number.isNaN(ratio) || !hbStageEl) return;
+        const vp = getViewportMetrics();
+        const hScrollable = Math.max(0, hbStageEl.offsetHeight - vp.height);
+        const stageTop =
+          useOverlayScroll && overlayScroll
+            ? hbStageEl.getBoundingClientRect().top - overlayScroll.getBoundingClientRect().top + overlayScroll.scrollTop
+            : hbStageEl.getBoundingClientRect().top + window.scrollY;
+        const targetTop = stageTop + ratio * hScrollable;
+        if (useOverlayScroll && overlayScroll) {
+          overlayScroll.scrollTo({ top: targetTop, behavior: reduced ? 'auto' : 'smooth' });
+        } else {
+          window.scrollTo({ top: targetTop, behavior: reduced ? 'auto' : 'smooth' });
+        }
+      });
+    });
+
+    // Spread 03 巨幅黑图底部 3 个虚线卡片交互切换
+    hbPillarBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const detail = btn.dataset.hbDetail || '';
+        hbPillarBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (hbHeroDesc && detail) {
+          hbHeroDesc.textContent = detail;
+          if (!reduced) {
+            gsap.fromTo(hbHeroDesc, { opacity: 0.35, y: 6 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' });
+          }
+        }
+      });
+    });
+
+    // 横卷图片默认黑白 → Hover 慢速真实液体波浪漫涌恢复原色（带双谐波水波、弯月面高光、入水偏斜与无缝回退）
+    journeyEl.querySelectorAll<HTMLElement>('[data-hb-liquid-media]').forEach((card) => {
+      const waveClip = card.querySelector<SVGPathElement>('[data-hb-wave-clip]');
+      const waveCrest = card.querySelector<SVGPathElement>('[data-hb-wave-crest]');
+      const waveGlow = card.querySelector<SVGPathElement>('[data-hb-wave-glow]');
+      if (!waveClip) return;
+
+      const state = { level: 1.18, phase: Math.random() * Math.PI * 2, tilt: 0 };
+      const SEGMENTS = 16;
+
+      const renderWave = () => {
+        const lvl = state.level;
+        // 液面越靠近中部起伏越饱满，接近顶/底时自然收平
+        const env = Math.sin(clamp01((1.18 - lvl) / 1.36) * Math.PI);
+        const amp1 = 0.056 * env;
+        const amp2 = 0.022 * env;
+
+        let clipD = '';
+        let crestD = '';
+        for (let i = 0; i <= SEGMENTS; i++) {
+          const x = i / SEGMENTS;
+          const y =
+            lvl +
+            state.tilt * (x - 0.5) * env * 0.24 +
+            Math.sin(x * Math.PI * 2.15 + state.phase) * amp1 +
+            Math.sin(x * Math.PI * 4.2 - state.phase * 1.45) * amp2;
+          clipD += i === 0 ? `M 0 ${y.toFixed(4)}` : ` L ${x.toFixed(4)} ${y.toFixed(4)}`;
+          crestD += i === 0 ? `M 0 ${(y * 100).toFixed(2)}` : ` L ${(x * 100).toFixed(2)} ${(y * 100).toFixed(2)}`;
+        }
+        clipD += ' L 1 1.32 L 0 1.32 Z';
+        waveClip.setAttribute('d', clipD);
+
+        if (waveCrest && waveGlow) {
+          waveCrest.setAttribute('d', crestD);
+          waveGlow.setAttribute('d', crestD);
+          const vis = env > 0.04 ? Math.min(1, env * 1.35).toFixed(2) : '0';
+          waveCrest.style.opacity = vis;
+          waveGlow.style.opacity = vis;
+        }
+      };
+
+      renderWave();
+
+      const revealColor = (clientX?: number) => {
+        card.classList.add('is-color-on');
+        if (reduced) return;
+        let entryBias = 0;
+        if (typeof clientX === 'number') {
+          const r = card.getBoundingClientRect();
+          if (r.width > 0) entryBias = ((clientX - r.left) / r.width - 0.5) * 1.1;
+        }
+        gsap.killTweensOf(state);
+        state.tilt = entryBias;
+        const remainRatio = clamp01((state.level - -0.18) / 1.36);
+        const dur = Math.max(0.55, 1.38 * remainRatio);
+        gsap.to(state, {
+          level: -0.18,
+          phase: state.phase + 4.4 * Math.max(0.45, remainRatio),
+          tilt: 0,
+          duration: dur,
+          ease: 'power2.inOut',
+          onUpdate: renderWave,
+        });
+      };
+
+      const hideColor = () => {
+        card.classList.remove('is-color-on');
+        if (reduced) return;
+        gsap.killTweensOf(state);
+        const remainRatio = clamp01((1.18 - state.level) / 1.36);
+        const dur = Math.max(0.45, 1.08 * remainRatio);
+        gsap.to(state, {
+          level: 1.18,
+          phase: state.phase - 3.4 * Math.max(0.45, remainRatio),
+          tilt: 0,
+          duration: dur,
+          ease: 'power2.inOut',
+          onUpdate: renderWave,
+        });
+      };
+
+      if (isTouch) {
+        card.addEventListener('click', (e) => {
+          if ((e.target as HTMLElement)?.closest('button')) return;
+          if (card.classList.contains('is-color-on')) {
+            hideColor();
+          } else {
+            revealColor(e.clientX);
+          }
+        });
+      } else {
+        card.addEventListener('mouseenter', (e) => revealColor(e.clientX));
+        card.addEventListener('mouseleave', hideColor);
+      }
+    });
+
+    if (hbTrack) {
+      new ResizeObserver(() => layoutHorizontalSpine()).observe(hbTrack);
+      requestAnimationFrame(() => layoutHorizontalSpine());
+    }
+    if (dhTrack) {
+      new ResizeObserver(() => layoutDataSpine()).observe(dhTrack);
+      requestAnimationFrame(() => layoutDataSpine());
+    }
+
+    // 数据横卷底部章节快跳（精准换算到纵向滚动位置）
+    journeyEl.querySelectorAll<HTMLButtonElement>('[data-dh-jump]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stopAutoCruise();
+        const ratio = parseFloat(btn.dataset.dhJump || '0');
+        if (Number.isNaN(ratio) || !dhStageEl) return;
+        const vp = getViewportMetrics();
+        const dScrollable = Math.max(0, dhStageEl.offsetHeight - vp.height);
+        const stageTop =
+          useOverlayScroll && overlayScroll
+            ? dhStageEl.getBoundingClientRect().top - overlayScroll.getBoundingClientRect().top + overlayScroll.scrollTop
+            : dhStageEl.getBoundingClientRect().top + window.scrollY;
+        const targetTop = stageTop + ratio * dScrollable;
+        if (useOverlayScroll && overlayScroll) {
+          overlayScroll.scrollTo({ top: targetTop, behavior: reduced ? 'auto' : 'smooth' });
+        } else {
+          window.scrollTo({ top: targetTop, behavior: reduced ? 'auto' : 'smooth' });
+        }
+      });
+    });
+
+    // Stage 01 & 02 魔方交互联动：点击工具/标本/SQL/切片器时，3D 魔方轻拧回弹呼应
+    window.addEventListener('yb-data-tool-pulse', ((e: CustomEvent<{ dir?: number }>) => {
+      if (reduced || !running) return;
+      const dir = e.detail?.dir || 1;
+      gsap.killTweensOf(dataPulseProxy);
+      gsap.fromTo(
+        dataPulseProxy,
+        { twist: dir * 0.28 },
+        { twist: 0, duration: 0.72, ease: 'elastic.out(1, 0.45)' }
+      );
+      gsap.killTweensOf(popProxy);
+      gsap.fromTo(popProxy, { s: 1.045 }, { s: 1, duration: 0.45, ease: 'elastic.out(1, 0.42)' });
+    }) as EventListener);
+
+    // Stage 03 深墨双翼展开联动（左展 AI → 魔方退至右缘露 FACE 05；右展新媒体 → 魔方退至左缘露 FACE 06）
+    window.addEventListener('yb-stage3-wing', ((e: CustomEvent<{ wing?: 'center' | 'ai' | 'media' }>) => {
+      const wing = e.detail?.wing || 'center';
+      stage3WingState = wing;
+      gsap.killTweensOf(stage3WingProxy);
+      const dur = reduced ? 0.01 : 0.78;
+      if (wing === 'ai') {
+        gsap.to(stage3WingProxy, {
+          side: 1,
+          rotZ: -0.34,
+          faceTarget: Math.PI / 2 - 0.14,
+          faceMix: 1,
+          duration: dur,
+          ease: 'power3.inOut',
+        });
+      } else if (wing === 'media') {
+        gsap.to(stage3WingProxy, {
+          side: -1,
+          rotZ: 0.34,
+          faceTarget: -Math.PI / 2 + 0.14,
+          faceMix: 1,
+          duration: dur,
+          ease: 'power3.inOut',
+        });
+      } else {
+        gsap.to(stage3WingProxy, {
+          side: 0,
+          rotZ: 0,
+          faceMix: 0,
+          duration: reduced ? 0.01 : 0.68,
+          ease: 'power3.inOut',
+        });
+      }
+      if (!reduced) {
+        gsap.killTweensOf(dataPulseProxy);
+        gsap.fromTo(
+          dataPulseProxy,
+          { twist: wing === 'media' ? -0.42 : 0.42 },
+          { twist: 0, duration: 0.85, ease: 'power3.out' }
+        );
+      }
+    }) as EventListener);
+
+    // 自动巡航整卷演示（从当前位置丝滑扫过 00 → 01 → 横卷叙事 → 02 → 03深墨 → 04闭环）
+    function stopAutoCruise() {
+      if (!autoTween) return;
+      autoTween.kill();
+      autoTween = null;
+      if (autoBtn) autoBtn.textContent = '自动巡航 ▶';
+    }
+
+    autoBtn?.addEventListener('click', () => {
+      if (autoTween) {
+        stopAutoCruise();
+        return;
+      }
+      const startY = useOverlayScroll && overlayScroll ? overlayScroll.scrollTop : window.scrollY;
+      const endStage = stageEls[6];
+      const endTop =
+        useOverlayScroll && overlayScroll
+          ? endStage.getBoundingClientRect().top - overlayScroll.getBoundingClientRect().top + overlayScroll.scrollTop
+          : endStage.getBoundingClientRect().top + window.scrollY;
+      const distY = Math.abs(endTop - startY);
+      const fromY = distY < 120 ? (useOverlayScroll && overlayScroll ? journeyEl.offsetTop : journeyEl.getBoundingClientRect().top + window.scrollY) : startY;
+
+      if (autoBtn) autoBtn.textContent = '暂停巡航 ⏸';
+      const proxy = { y: fromY };
+      autoTween = gsap.to(proxy, {
+        y: endTop,
+        duration: 21,
+        ease: 'none',
+        onUpdate: () => {
+          if (useOverlayScroll && overlayScroll) {
+            overlayScroll.scrollTop = proxy.y;
+          } else {
+            window.scrollTo(0, proxy.y);
+          }
+          readScrollProgress();
+        },
+        onComplete: stopAutoCruise,
+      });
+    });
+
+    // 用户手动滚轮/触控时立即交还控制权；在横向叙事区额外支持触控板左右横滑映射
+    const scrollTarget: EventTarget = useOverlayScroll && overlayScroll ? overlayScroll : window;
+    scrollTarget.addEventListener('scroll', readScrollProgress, { passive: true });
+    window.addEventListener('wheel', stopAutoCruise, { passive: true });
+    const bindHorizontalWheel = (el: HTMLElement | null) => {
+      el?.addEventListener(
+        'wheel',
+        (e: WheelEvent) => {
+          if (window.innerWidth <= 900) return;
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+            e.preventDefault();
+            if (useOverlayScroll && overlayScroll) {
+              overlayScroll.scrollTop += e.deltaX;
+            } else {
+              window.scrollBy({ top: e.deltaX, behavior: 'auto' });
+            }
+          }
+        },
+        { passive: false }
+      );
+    };
+    bindHorizontalWheel(hbViewport);
+    bindHorizontalWheel(dhViewport);
+    window.addEventListener('touchstart', stopAutoCruise, { passive: true });
+    window.addEventListener('resize', resize);
+
+    if (!isTouch && !reduced) {
+      window.addEventListener('pointermove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 0.24;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 0.16;
+      });
+    }
+
+    // 词块中间胶囊轮换
+    window.setInterval(() => {
+      if (!clackFired || !slotTrack || !running) return;
+      slotStep = (slotStep + 1) % 4;
+      gsap.to(slotTrack, { y: -slotStep * 28, duration: 0.38, ease: 'back.out(1.6)' });
+    }, 2100);
+
+    // 可见性监听 + RecruiterOverlay hidden 属性监听
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        syncActiveState();
+      },
+      { root: useOverlayScroll ? overlayScroll : null, rootMargin: '220px 0px 220px 0px', threshold: 0 }
+    );
+    io.observe(journeyEl);
+
+    if (recruiterRoot) {
+      const mo = new MutationObserver(() => {
+        if (!recruiterRoot.hidden) {
+          requestAnimationFrame(() => syncActiveState());
+        } else {
+          stopAutoCruise();
+          syncActiveState();
+        }
+      });
+      mo.observe(recruiterRoot, { attributes: true, attributeFilter: ['hidden'] });
+    }
+  }
+</script>
