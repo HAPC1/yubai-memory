@@ -943,33 +943,37 @@ setupDynamicComicSheets();
 setupFlyingPaperCascade();
 
 /* ---------------------------------------------------------
-   4B. 故事页 23 张分镜双层视差（背景补全层 × 透明前景层）
+   4B. 故事页 23 张分镜双层视差 + 破框弹出（Pop-out）+ 微呼吸感
        - 滚动景深：GSAP ScrollTrigger scrub yPercent（全端 60fps）
-       - 桌面指针：IntersectionObserver 仅驱动视口内画面反向错位
+       - 破框/切入：前景在滚入瞬间带位移缩放切入（PRE03 / 15B / PICKUP 跨越漫画黑框）
+       - 微呼吸缓动：IntersectionObserver 切换 .is-inview，离屏自动暂停省电
+       - 桌面指针：仅驱动视口内画面与破框前景反向错位
    --------------------------------------------------------- */
 function setupLayeredParallax() {
   if (reduced) return;
 
   const frames = [...document.querySelectorAll('[data-parallax-frame]')];
-  if (!frames.length) return;
+  const popouts = [...document.querySelectorAll('[data-popout-fg]')];
+  if (!frames.length && !popouts.length) return;
 
   const qOpts = { duration: 0.55, ease: 'power3.out' };
   const pointerItems = [];
+  const ioTargets = new Map();
 
   frames.forEach((frame) => {
     const bg = frame.querySelector('[data-parallax-bg]');
     const fg = frame.querySelector('[data-parallax-fg]');
+    const cutin = frame.querySelector('[data-parallax-cutin]');
     if (!bg || !fg) return;
 
     const strength = Number(frame.getAttribute('data-parallax-strength') || '1');
     const enableScroll = frame.getAttribute('data-parallax-scroll') !== 'false';
     const enablePointer = frame.getAttribute('data-parallax-pointer') !== 'false';
+    const triggerEl = frame.closest('[data-gaze-stage], section') || frame;
 
-    // 滚动驱动纵向景深视差（纯 yPercent，避免回流）
     if (enableScroll) {
-      const triggerEl = frame.closest('[data-gaze-stage], section') || frame;
       const bgShift = Math.min(4.2, 3.0 * strength);
-      const fgShift = Math.min(3.4, 2.4 * strength);
+      const fgShift = Math.min(3.6, 2.5 * strength);
 
       gsap.fromTo(
         bg,
@@ -1002,50 +1006,143 @@ function setupLayeredParallax() {
       );
     }
 
-    if (enablePointer) {
-      pointerItems.push({
-        frame,
-        strength,
-        visible: false,
-        bgX: gsap.quickTo(bg, 'x', qOpts),
-        bgY: gsap.quickTo(bg, 'y', qOpts),
-        fgX: gsap.quickTo(fg, 'x', qOpts),
-        fgY: gsap.quickTo(fg, 'y', qOpts),
-      });
+    const entryRaw = cutin?.getAttribute('data-parallax-cutin');
+    if (cutin && entryRaw) {
+      try {
+        const entry = JSON.parse(entryRaw);
+        gsap.fromTo(
+          cutin,
+          {
+            x: entry.x || 0,
+            y: entry.y || 0,
+            scale: entry.scale || 1,
+            rotation: entry.rotate || 0,
+          },
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            rotation: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: triggerEl,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse',
+            },
+          },
+        );
+      } catch (_) {}
     }
+
+    const item = {
+      el: frame,
+      strength,
+      visible: false,
+      bgX: enablePointer ? gsap.quickTo(bg, 'x', qOpts) : null,
+      bgY: enablePointer ? gsap.quickTo(bg, 'y', qOpts) : null,
+      fgX: enablePointer ? gsap.quickTo(fg, 'x', qOpts) : null,
+      fgY: enablePointer ? gsap.quickTo(fg, 'y', qOpts) : null,
+    };
+    if (enablePointer) pointerItems.push(item);
+    ioTargets.set(frame, item);
   });
 
-  if (!pointerItems.length) return;
+  popouts.forEach((el) => {
+    const strength = Number(el.getAttribute('data-popout-strength') || '1.15');
+    const triggerEl = el.closest('[data-gaze-stage], section') || el;
+    const entryRaw = el.getAttribute('data-popout-entry');
 
-  // 仅对视口内的分层画框响应指针视差，避免离屏开销
+    gsap.fromTo(
+      el,
+      { yPercent: 3.6 },
+      {
+        yPercent: -4.2,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: triggerEl,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.45,
+        },
+      },
+    );
+
+    if (entryRaw) {
+      try {
+        const entry = JSON.parse(entryRaw);
+        gsap.fromTo(
+          el,
+          {
+            x: entry.x || 0,
+            y: entry.y || 0,
+            scale: entry.scale || 0.93,
+            rotation: entry.rotate || 0,
+            opacity: 0.01,
+          },
+          {
+            x: 0,
+            y: 0,
+            scale: 1.03,
+            rotation: 0,
+            opacity: 1,
+            duration: 0.78,
+            ease: 'back.out(1.35)',
+            scrollTrigger: {
+              trigger: triggerEl,
+              start: 'top 78%',
+              toggleActions: 'play none none reverse',
+            },
+          },
+        );
+      } catch (_) {}
+    }
+
+    const item = {
+      el,
+      strength,
+      visible: false,
+      bgX: null,
+      bgY: null,
+      fgX: gsap.quickTo(el, 'x', qOpts),
+      fgY: gsap.quickTo(el, 'y', qOpts),
+    };
+    pointerItems.push(item);
+    ioTargets.set(el, item);
+  });
+
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const item = pointerItems.find((it) => it.frame === entry.target);
+          const item = ioTargets.get(entry.target);
           if (!item) return;
           item.visible = entry.isIntersecting;
-          if (!item.visible) {
-            item.bgX(0);
-            item.bgY(0);
-            item.fgX(0);
-            item.fgY(0);
+          entry.target.classList.toggle('is-inview', entry.isIntersecting);
+          if (!entry.isIntersecting) {
+            item.bgX?.(0);
+            item.bgY?.(0);
+            item.fgX?.(0);
+            item.fgY?.(0);
           }
         });
       },
       { rootMargin: '120px 0px' },
     );
-    pointerItems.forEach((item) => io.observe(item.frame));
+    ioTargets.forEach((_, target) => io.observe(target));
   } else {
-    pointerItems.forEach((item) => (item.visible = true));
+    ioTargets.forEach((item, target) => {
+      item.visible = true;
+      target.classList.add('is-inview');
+    });
   }
 
   const resetPointerLayers = () => {
     pointerItems.forEach((item) => {
-      item.bgX(0);
-      item.bgY(0);
-      item.fgX(0);
-      item.fgY(0);
+      item.bgX?.(0);
+      item.bgY?.(0);
+      item.fgX?.(0);
+      item.fgY?.(0);
     });
   };
 
@@ -1060,10 +1157,10 @@ function setupLayeredParallax() {
         const item = pointerItems[i];
         if (!item.visible) continue;
         const s = item.strength;
-        item.bgX(-nx * 10 * s);
-        item.bgY(-ny * 7 * s);
-        item.fgX(nx * 12 * s);
-        item.fgY(ny * 8 * s);
+        item.bgX?.(-nx * 10 * s);
+        item.bgY?.(-ny * 7 * s);
+        item.fgX?.(nx * 13 * s);
+        item.fgY?.(ny * 9 * s);
       }
     },
     { passive: true },

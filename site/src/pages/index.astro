@@ -494,7 +494,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
           <!-- 底部超大弧切主格 PRE-03：全身弹射起身冲向房门 -->
           <article class="c-panel panel-pre-main" data-gaze-panel data-sheet-panel="center">
             <div class="c-panel-art" data-gaze-art data-gaze-depth="0.95">
-              <ParallaxLayerImage class="panel-bg-photo" src={preMindscapeSpread.main.image} alt={preMindscapeSpread.main.title} loading="lazy" />
+              <ParallaxLayerImage class="panel-bg-photo" src={preMindscapeSpread.main.image} alt={preMindscapeSpread.main.title} loading="lazy" popoutDesktop={true} />
               <div class="comic-sfx-tag comic-sfx-tag--yellow sfx-sheet-br" data-sfx>{preMindscapeSpread.main.sfx}</div>
               <div class="sheet-caption-bar">
                 <strong>{preMindscapeSpread.main.title}</strong>
@@ -523,8 +523,23 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
           </svg>
         </div>
 
-        <!-- 破框跨格遮挡道具：JOJO 帆布包从 PRE-02 直接跨过曲线脊线压在 PRE-03 之上 -->
+        <!-- 破框跨格遮挡道具 + PRE-03 主角前景破框弹出层（桌面端跨越漫画黑框） -->
         <div class="popout-props-layer" aria-hidden="true">
+          <div
+            class="popout-fg-break popout-fg-break--pre03"
+            data-popout-fg="pre03"
+            data-popout-entry='{"x":-20,"y":38,"scale":0.93,"rotate":-1.4}'
+            data-popout-strength="1.15"
+            data-breath-mode="breathe"
+          >
+            <img
+              class="popout-fg-img"
+              src="/assets/v2/layers/PRE03-fg.webp"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <img
             class="popout-prop popout-prop--pre-tote"
             src="/assets/prop-tote-jojo.webp"
@@ -1011,6 +1026,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
               width={1024}
               height={1024}
               loading="lazy"
+              popoutDesktop={true}
             />
             <div class="panel-photo-wash panel-photo-wash--hud" aria-hidden="true"></div>
 
@@ -1048,8 +1064,23 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
         <!-- P15 右上安全区浮叠画中画 3D 翻面小分镜格（15-C 纸张腾空瞬间） -->
         <MicroInsetCard item={p15MicroInset} variantClass="micro-inset--p15" />
 
-        <!-- P15 破框跨曲线脊线遮挡道具：JOJO 帆布包 + 飞纸压过曲线脊线跨进 15-B！ -->
+        <!-- P15 破框跨曲线脊线遮挡道具 + 15-B 扑倒前景破框弹出层 -->
         <div class="popout-props-layer" aria-hidden="true">
+          <div
+            class="popout-fg-break popout-fg-break--15b"
+            data-popout-fg="15b"
+            data-popout-entry='{"x":34,"y":-22,"scale":0.92,"rotate":2.2}'
+            data-popout-strength="1.15"
+            data-breath-mode="float"
+          >
+            <img
+              class="popout-fg-img"
+              src="/assets/v2/layers/15B-fg.webp"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <img
             class="popout-prop popout-prop--p15-tote"
             src="/assets/prop-tote-jojo.webp"

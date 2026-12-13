@@ -82,6 +82,27 @@ const {
     </div>
   </div>
 
+  <div class="pickup-arena-shell">
+    {
+      image === '/assets/v2/PICKUP.webp' && (
+        <div
+          class="pickup-popout-fg"
+          data-popout-fg="pickup"
+          data-popout-entry='{"x":26,"y":28,"scale":0.93,"rotate":-1.5}'
+          data-popout-strength="1.15"
+          data-breath-mode="float"
+          aria-hidden="true"
+        >
+          <img
+            class="popout-fg-img"
+            src="/assets/v2/layers/PICKUP-fg.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )
+    }
   <div class="pickup-arena">
     {
       image ? (
@@ -91,6 +112,7 @@ const {
           alt="散落在地面的履历文件"
           loading="lazy"
           decoding="async"
+          popoutDesktop={image === '/assets/v2/PICKUP.webp'}
         />
       ) : (
         placeholder && (
@@ -122,6 +144,7 @@ const {
         </button>
       ))
     }
+  </div>
   </div>
 
   <!-- 移动端快捷拾取兜底列表（保证 >= 44x44px 触控热区） -->
@@ -314,6 +337,53 @@ const {
   .tray-chip--mint { background: var(--pastel-mint); color: var(--ink-primary); }
   .tray-chip--butter { background: var(--pastel-butter); color: var(--ink-primary); }
   .tray-chip--lilac { background: var(--pastel-lilac); color: var(--ink-primary); }
+
+  .pickup-arena-shell {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .pickup-popout-fg {
+    position: absolute;
+    inset: -3.5% -2.5%;
+    z-index: 6;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .pickup-popout-fg .popout-fg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 16px 28px rgba(13, 12, 15, 0.34));
+    will-change: transform;
+  }
+
+  .pickup-popout-fg.is-inview .popout-fg-img {
+    animation: popout-float 5.2s ease-in-out infinite;
+  }
+
+  @keyframes popout-float {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(0, -6px, 0) rotate(0.5deg); }
+  }
+
+  @media (max-width: 860px) {
+    .pickup-popout-fg {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pickup-popout-fg,
+    .pickup-popout-fg .popout-fg-img {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
 
   .pickup-arena {
     position: relative;

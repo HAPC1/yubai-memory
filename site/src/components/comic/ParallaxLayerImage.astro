@@ -12,6 +12,8 @@ interface Props {
   strength?: number;
   scrollParallax?: boolean;
   pointerParallax?: boolean;
+  /** 桌面端由外部破框层接管前景时设为 true（移动端自动回退到框内前景） */
+  popoutDesktop?: boolean;
 }
 
 const {
@@ -25,10 +27,13 @@ const {
   strength,
   scrollParallax = true,
   pointerParallax = true,
+  popoutDesktop = false,
 } = Astro.props;
 
 const pair = getStoryLayerPair(src);
 const effectiveStrength = strength ?? pair?.strength ?? 1;
+const breathMode = pair?.breath ?? 'breathe';
+const entryJson = pair?.entry ? JSON.stringify(pair.entry) : undefined;
 ---
 
 {
@@ -39,6 +44,7 @@ const effectiveStrength = strength ?? pair?.strength ?? 1;
       data-parallax-strength={effectiveStrength}
       data-parallax-scroll={scrollParallax ? 'true' : 'false'}
       data-parallax-pointer={pointerParallax ? 'true' : 'false'}
+      data-breath-mode={breathMode}
     >
       <img
         class="plx-layer plx-layer--bg"
@@ -50,17 +56,29 @@ const effectiveStrength = strength ?? pair?.strength ?? 1;
         decoding={decoding}
         data-parallax-bg
       />
-      <img
-        class="plx-layer plx-layer--fg"
-        src={pair.fg}
-        alt=""
-        width={width}
-        height={height}
-        loading={loading}
-        decoding={decoding}
-        aria-hidden="true"
+      <div
+        class:list={[
+          'plx-fg-stage',
+          { 'plx-fg-stage--desktop-popout': popoutDesktop },
+        ]}
         data-parallax-fg
-      />
+        aria-hidden="true"
+      >
+        <div
+          class:list={['plx-fg-cutin', `plx-motion--${breathMode}`]}
+          data-parallax-cutin={entryJson}
+        >
+          <img
+            class="plx-layer plx-layer--fg"
+            src={pair.fg}
+            alt=""
+            width={width}
+            height={height}
+            loading={loading}
+            decoding={decoding}
+          />
+        </div>
+      </div>
     </div>
   ) : (
     <img
@@ -85,7 +103,8 @@ const effectiveStrength = strength ?? pair?.strength ?? 1;
     pointer-events: none;
   }
 
-  .plx-frame > .plx-layer {
+  .plx-frame > .plx-layer--bg,
+  .plx-fg-stage {
     position: absolute;
     inset: -6%;
     width: 112%;
@@ -103,16 +122,79 @@ const effectiveStrength = strength ?? pair?.strength ?? 1;
     z-index: 1;
   }
 
-  .plx-frame > .plx-layer--fg {
+  .plx-fg-stage {
     z-index: 2;
-    filter: drop-shadow(0 8px 18px rgba(13, 12, 15, 0.24));
+  }
+
+  .plx-fg-cutin {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-position: inherit;
+    will-change: transform;
+  }
+
+  .plx-fg-cutin > .plx-layer--fg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: inherit;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 10px 20px rgba(13, 12, 15, 0.26));
+    will-change: transform;
+  }
+
+  /* 桌面端由外部未裁切破框层渲染前景，避免重复叠影 */
+  @media (min-width: 861px) {
+    .plx-fg-stage--desktop-popout {
+      display: none;
+    }
+  }
+
+  /* 微呼吸与微漂浮缓动：仅在视口内（.is-inview）运行，离屏自动暂停省电 */
+  .plx-frame.is-inview .plx-motion--breathe > .plx-layer--fg {
+    animation: plx-breathe 4.6s ease-in-out infinite;
+  }
+
+  .plx-frame.is-inview .plx-motion--float > .plx-layer--fg {
+    animation: plx-float 5.2s ease-in-out infinite;
+  }
+
+  @keyframes plx-breathe {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(0, -3.5px, 0) scale(1.012);
+    }
+  }
+
+  @keyframes plx-float {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(0, -5px, 0) rotate(0.45deg);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .plx-frame > .plx-layer {
+    .plx-frame > .plx-layer--bg,
+    .plx-fg-stage {
       inset: 0;
       width: 100%;
       height: 100%;
+      transform: none !important;
+      will-change: auto;
+    }
+    .plx-fg-cutin,
+    .plx-fg-cutin > .plx-layer--fg {
+      animation: none !important;
       transform: none !important;
       will-change: auto;
     }
