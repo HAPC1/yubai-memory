@@ -1,5 +1,6 @@
 ---
 import StoryboardSlot from './StoryboardSlot.astro';
+import ParallaxLayerImage from './ParallaxLayerImage.astro';
 import type { MicroInsetSpec } from '../../data/comicProto';
 
 interface Props {
@@ -26,7 +27,7 @@ const { item, variantClass, polaroid = false, p13Reveal = false } = Astro.props;
       <div class="micro-inset-media">
         {
           item.image ? (
-            <img src={item.image} alt={item.title} loading="lazy" />
+            <ParallaxLayerImage src={item.image} alt={item.title} loading="lazy" scrollParallax={false} />
           ) : (
             <StoryboardSlot
               filename={item.placeholder.filename}

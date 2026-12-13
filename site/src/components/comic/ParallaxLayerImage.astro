@@ -1,0 +1,120 @@
+---
+import { getStoryLayerPair } from '../../data/storyLayers';
+
+interface Props {
+  src: string;
+  alt?: string;
+  class?: string;
+  width?: number;
+  height?: number;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'async' | 'sync' | 'auto';
+  strength?: number;
+  scrollParallax?: boolean;
+  pointerParallax?: boolean;
+}
+
+const {
+  src,
+  alt = '',
+  class: className = '',
+  width,
+  height,
+  loading = 'lazy',
+  decoding = 'async',
+  strength,
+  scrollParallax = true,
+  pointerParallax = true,
+} = Astro.props;
+
+const pair = getStoryLayerPair(src);
+const effectiveStrength = strength ?? pair?.strength ?? 1;
+---
+
+{
+  pair ? (
+    <div
+      class:list={['plx-frame', className]}
+      data-parallax-frame
+      data-parallax-strength={effectiveStrength}
+      data-parallax-scroll={scrollParallax ? 'true' : 'false'}
+      data-parallax-pointer={pointerParallax ? 'true' : 'false'}
+    >
+      <img
+        class="plx-layer plx-layer--bg"
+        src={pair.bg}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        decoding={decoding}
+        data-parallax-bg
+      />
+      <img
+        class="plx-layer plx-layer--fg"
+        src={pair.fg}
+        alt=""
+        width={width}
+        height={height}
+        loading={loading}
+        decoding={decoding}
+        aria-hidden="true"
+        data-parallax-fg
+      />
+    </div>
+  ) : (
+    <img
+      class={className || undefined}
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding={decoding}
+    />
+  )
+}
+
+<style>
+  .plx-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .plx-frame > .plx-layer {
+    position: absolute;
+    inset: -6%;
+    width: 112%;
+    height: 112%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: inherit;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+  }
+
+  .plx-frame > .plx-layer--bg {
+    z-index: 1;
+  }
+
+  .plx-frame > .plx-layer--fg {
+    z-index: 2;
+    filter: drop-shadow(0 8px 18px rgba(13, 12, 15, 0.24));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plx-frame > .plx-layer {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: none !important;
+      will-change: auto;
+    }
+  }
+</style>

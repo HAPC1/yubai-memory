@@ -941,6 +941,141 @@ setupSantioniHoldMoveDesk();
 setupP15TwoPanels();
 setupDynamicComicSheets();
 setupFlyingPaperCascade();
+
+/* ---------------------------------------------------------
+   4B. 故事页 23 张分镜双层视差（背景补全层 × 透明前景层）
+       - 滚动景深：GSAP ScrollTrigger scrub yPercent（全端 60fps）
+       - 桌面指针：IntersectionObserver 仅驱动视口内画面反向错位
+   --------------------------------------------------------- */
+function setupLayeredParallax() {
+  if (reduced) return;
+
+  const frames = [...document.querySelectorAll('[data-parallax-frame]')];
+  if (!frames.length) return;
+
+  const qOpts = { duration: 0.55, ease: 'power3.out' };
+  const pointerItems = [];
+
+  frames.forEach((frame) => {
+    const bg = frame.querySelector('[data-parallax-bg]');
+    const fg = frame.querySelector('[data-parallax-fg]');
+    if (!bg || !fg) return;
+
+    const strength = Number(frame.getAttribute('data-parallax-strength') || '1');
+    const enableScroll = frame.getAttribute('data-parallax-scroll') !== 'false';
+    const enablePointer = frame.getAttribute('data-parallax-pointer') !== 'false';
+
+    // 滚动驱动纵向景深视差（纯 yPercent，避免回流）
+    if (enableScroll) {
+      const triggerEl = frame.closest('[data-gaze-stage], section') || frame;
+      const bgShift = Math.min(4.2, 3.0 * strength);
+      const fgShift = Math.min(3.4, 2.4 * strength);
+
+      gsap.fromTo(
+        bg,
+        { yPercent: -bgShift },
+        {
+          yPercent: bgShift,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: triggerEl,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.45,
+          },
+        },
+      );
+
+      gsap.fromTo(
+        fg,
+        { yPercent: fgShift },
+        {
+          yPercent: -fgShift,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: triggerEl,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.45,
+          },
+        },
+      );
+    }
+
+    if (enablePointer) {
+      pointerItems.push({
+        frame,
+        strength,
+        visible: false,
+        bgX: gsap.quickTo(bg, 'x', qOpts),
+        bgY: gsap.quickTo(bg, 'y', qOpts),
+        fgX: gsap.quickTo(fg, 'x', qOpts),
+        fgY: gsap.quickTo(fg, 'y', qOpts),
+      });
+    }
+  });
+
+  if (!pointerItems.length) return;
+
+  // 仅对视口内的分层画框响应指针视差，避免离屏开销
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const item = pointerItems.find((it) => it.frame === entry.target);
+          if (!item) return;
+          item.visible = entry.isIntersecting;
+          if (!item.visible) {
+            item.bgX(0);
+            item.bgY(0);
+            item.fgX(0);
+            item.fgY(0);
+          }
+        });
+      },
+      { rootMargin: '120px 0px' },
+    );
+    pointerItems.forEach((item) => io.observe(item.frame));
+  } else {
+    pointerItems.forEach((item) => (item.visible = true));
+  }
+
+  const resetPointerLayers = () => {
+    pointerItems.forEach((item) => {
+      item.bgX(0);
+      item.bgY(0);
+      item.fgX(0);
+      item.fgY(0);
+    });
+  };
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!fineDesktop.matches || e.pointerType !== 'mouse') return;
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+
+      for (let i = 0; i < pointerItems.length; i++) {
+        const item = pointerItems[i];
+        if (!item.visible) continue;
+        const s = item.strength;
+        item.bgX(-nx * 10 * s);
+        item.bgY(-ny * 7 * s);
+        item.fgX(nx * 12 * s);
+        item.fgY(ny * 8 * s);
+      }
+    },
+    { passive: true },
+  );
+
+  document.addEventListener('pointerleave', resetPointerLayers);
+  fineDesktop.addEventListener('change', (ev) => {
+    if (!ev.matches) resetPointerLayers();
+  });
+}
+
 setupSantioniGaze();
+setupLayeredParallax();
 setupVinylProgress();
 setupBridgeAndEvolution();

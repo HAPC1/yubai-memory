@@ -7,6 +7,7 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import RecruiterOverlay from '../components/RecruiterOverlay.astro';
 import ComicPanel from '../components/comic/ComicPanel.astro';
+import ParallaxLayerImage from '../components/comic/ParallaxLayerImage.astro';
 import PanelTag from '../components/comic/PanelTag.astro';
 import NarrativePill from '../components/comic/NarrativePill.astro';
 import PaperPickupLock from '../components/comic/PaperPickupLock.astro';
@@ -275,7 +276,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
             <!-- Panel 14-A · 顶部 V 型独立漫画框：房间角落特写 -->
             <article class="c-panel panel-14a" data-gaze-panel>
               <div class="c-panel-art art-14a" data-gaze-art>
-                <img
+                <ParallaxLayerImage
                   class="panel-bg-photo panel-bg-photo--14a"
                   src={page14Data.topV.image}
                   alt="正午斜光下的黑胶唱片墙、桌面文件与极简小座钟"
@@ -477,7 +478,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
           <!-- 左上小格 PRE-01：椅子猛然顶开 -->
           <article class="c-panel panel-pre-tl" data-gaze-panel data-sheet-panel="left">
             <div class="c-panel-art" data-gaze-art data-gaze-depth="0.8">
-              <img class="panel-bg-photo" src={preMindscapeSpread.topLeft.image} alt={preMindscapeSpread.topLeft.title} loading="lazy" />
+              <ParallaxLayerImage class="panel-bg-photo" src={preMindscapeSpread.topLeft.image} alt={preMindscapeSpread.topLeft.title} loading="lazy" />
               <div class="comic-sfx-tag comic-sfx-tag--cobalt sfx-sheet-br" data-sfx>{preMindscapeSpread.topLeft.sfx}</div>
             </div>
           </article>
@@ -485,7 +486,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
           <!-- 右上小格 PRE-02：抓门后挂钩 JOJO 帆布包 -->
           <article class="c-panel panel-pre-tr" data-gaze-panel data-sheet-panel="right">
             <div class="c-panel-art" data-gaze-art data-gaze-depth="0.85">
-              <img class="panel-bg-photo" src={preMindscapeSpread.topRight.image} alt={preMindscapeSpread.topRight.title} loading="lazy" />
+              <ParallaxLayerImage class="panel-bg-photo" src={preMindscapeSpread.topRight.image} alt={preMindscapeSpread.topRight.title} loading="lazy" />
               <div class="comic-sfx-tag comic-sfx-tag--yellow sfx-sheet-br" data-sfx>{preMindscapeSpread.topRight.sfx}</div>
             </div>
           </article>
@@ -493,7 +494,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
           <!-- 底部超大弧切主格 PRE-03：全身弹射起身冲向房门 -->
           <article class="c-panel panel-pre-main" data-gaze-panel data-sheet-panel="center">
             <div class="c-panel-art" data-gaze-art data-gaze-depth="0.95">
-              <img class="panel-bg-photo" src={preMindscapeSpread.main.image} alt={preMindscapeSpread.main.title} loading="lazy" />
+              <ParallaxLayerImage class="panel-bg-photo" src={preMindscapeSpread.main.image} alt={preMindscapeSpread.main.title} loading="lazy" />
               <div class="comic-sfx-tag comic-sfx-tag--yellow sfx-sheet-br" data-sfx>{preMindscapeSpread.main.sfx}</div>
               <div class="sheet-caption-bar">
                 <strong>{preMindscapeSpread.main.title}</strong>
@@ -552,7 +553,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
         data-stage-section="脑内影画记忆"
       >
         <div class="ms-bg-layer" aria-hidden="true">
-          <img
+          <ParallaxLayerImage
             class="ms-portrait-img"
             src={page16Finisher.image}
             alt="主角 2D 影画特写"
@@ -671,7 +672,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
                 data-sheet-panel={idx === 0 ? 'top' : idx === 1 ? 'left' : 'right'}
               >
                 <div class="c-panel-art" data-gaze-art data-gaze-depth={0.85 + idx * 0.1}>
-                  <img class="panel-bg-photo" src={beat.image} alt={beat.title} loading="lazy" />
+                  <ParallaxLayerImage class="panel-bg-photo" src={beat.image} alt={beat.title} loading="lazy" />
                   <div class={`comic-sfx-tag comic-sfx-tag--${beat.tone} sfx-sheet-br`} data-sfx>{beat.sfx}</div>
                   <div class="sheet-caption-bar">
                     <strong>{beat.title}</strong>
@@ -740,7 +741,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
         <div class="sd-bg-slot" aria-hidden="true">
           {
             deskExploreData.bgImage ? (
-              <img src={deskExploreData.bgImage} alt="" loading="lazy" />
+              <ParallaxLayerImage src={deskExploreData.bgImage} alt="" loading="lazy" />
             ) : (
               <StoryboardSlot
                 filename={deskExploreData.bgPlaceholder.filename}
@@ -870,7 +871,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
                 data-sheet-panel={idx === 0 ? 'top' : idx === 1 ? 'left' : 'right'}
               >
                 <div class="c-panel-art" data-gaze-art data-gaze-depth={0.85 + idx * 0.12}>
-                  <img class="panel-bg-photo" src={p.image} alt={p.title} loading="lazy" />
+                  <ParallaxLayerImage class="panel-bg-photo" src={p.image} alt={p.title} loading="lazy" />
                   <div class="comic-sfx-tag comic-sfx-tag--alert sfx-sheet-br" data-sfx>{p.sfx}</div>
                   <div class="sheet-caption-bar">
                     <strong>{p.title}</strong>
@@ -930,7 +931,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
         <!-- Panel 15-A · 左斜切独立漫画框：手忙脚乱收拾东西 -->
         <article class="c-panel panel-15a" data-gaze-panel data-p15-panel="left">
           <div class="c-panel-art art-15a" data-gaze-art>
-            <img
+            <ParallaxLayerImage
               class="pack-bg-img"
               src={page15Data.left.image}
               alt="深木桌上摊开的 4 份色标简历资料"
@@ -1003,7 +1004,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
         <!-- Panel 15-B · 右斜切独立漫画框：3D 画风视频分镜位（衔接三渲二 P5R 总攻击特写） -->
         <article class="c-panel panel-15b" data-gaze-panel data-p15-panel="right">
           <div class="c-panel-art art-15b" data-gaze-art data-video-slot>
-            <img
+            <ParallaxLayerImage
               class="panel-bg-photo panel-bg-photo--15b"
               src={page15Data.right.image}
               alt="倾斜广角扑倒抢救飞散的 4 份无字文件"
@@ -1097,7 +1098,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
 
             <article class="c-panel panel-exit-1" data-gaze-panel data-sheet-panel="left">
               <div class="c-panel-art" data-gaze-art data-gaze-depth="0.85">
-                <img class="panel-bg-photo" src={exitEndData.standUp.image} alt={exitEndData.standUp.title} loading="lazy" />
+                <ParallaxLayerImage class="panel-bg-photo" src={exitEndData.standUp.image} alt={exitEndData.standUp.title} loading="lazy" />
                 <div class="comic-sfx-tag comic-sfx-tag--cobalt sfx-sheet-br" data-sfx>{exitEndData.standUp.sfx}</div>
                 <div class="sheet-caption-bar">
                   <strong>{exitEndData.standUp.title}</strong>
@@ -1108,7 +1109,7 @@ const ogImageUrl = new URL('/assets/v2/13B.jpg', Astro.site ?? 'https://yubai.ha
 
             <article class="c-panel panel-exit-2" data-gaze-panel data-sheet-panel="right">
               <div class="c-panel-art" data-gaze-art data-gaze-depth="0.95">
-                <img class="panel-bg-photo" src={exitEndData.walkOut.image} alt={exitEndData.walkOut.title} loading="lazy" />
+                <ParallaxLayerImage class="panel-bg-photo" src={exitEndData.walkOut.image} alt={exitEndData.walkOut.title} loading="lazy" />
                 <div class="comic-sfx-tag comic-sfx-tag--yellow sfx-sheet-br" data-sfx>{exitEndData.walkOut.sfx}</div>
                 <div class="sheet-caption-bar sheet-caption-bar--dark">
                   <strong>{exitEndData.walkOut.title}</strong>

@@ -1,5 +1,6 @@
 ---
 import StoryboardSlot from './StoryboardSlot.astro';
+import ParallaxLayerImage from './ParallaxLayerImage.astro';
 
 interface PickupItem {
   id: string;
@@ -84,7 +85,7 @@ const {
   <div class="pickup-arena">
     {
       image ? (
-        <img
+        <ParallaxLayerImage
           class="pickup-bg"
           src={image}
           alt="散落在地面的履历文件"
